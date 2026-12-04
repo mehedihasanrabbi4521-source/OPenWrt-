@@ -1,3 +1,4 @@
+
 name: Build OpenWrt Android APK
 
 on:
@@ -12,42 +13,12 @@ permissions:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout source
         uses: actions/checkout@v4
-
-      - name: Find and Extract New ZIP
-        shell: bash
-        run: |
-          ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
-
-          if [ -z "$ZIP" ]; then
-            echo "ERROR: No ZIP file found!"
-            exit 1
-          fi
-
-          echo "Using ZIP: $ZIP"
-
-          mkdir -p /tmp/openwrt-source
-          unzip -oq "$ZIP" -d /tmp/openwrt-source
-
-          rsync -a \
-            --exclude='.github/' \
-            --exclude='.git/' \
-            /tmp/openwrt-source/ ./
-
-          if [ ! -f package.json ]; then
-            echo "ERROR: package.json not found!"
-            exit 1
-          fi
-
-          if [ ! -f scripts/patch-android.js ]; then
-            echo "ERROR: Android patch script not found!"
-            exit 1
-          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -60,48 +31,56 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Read App Version
+        id: version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Building OpenWrt Control Center v$VERSION"
+
       - name: Install Dependencies
         run: npm install
 
-      - name: Create Android Project
+      - name: Add Android Platform
         run: npx cap add android
 
-      - name: Apply Native Android Configuration
+      - name: Patch Android
         run: node scripts/patch-android.js
 
-      - name: Set App Version
+      - name: Set Android Version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          python3 - <<'PY'
-          import re
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'android/app/build.gradle';
+          let gradle = fs.readFileSync(file, 'utf8');
 
-          path = "android/app/build.gradle"
+          const version = process.env.VERSION;
+          const parts = version.split('.').map(Number);
 
-          with open(path, "r") as f:
-              data = f.read()
+          if (parts.length !== 3 || parts.some(n => !Number.isInteger(n))) {
+            throw new Error('Invalid app version: ' + version);
+          }
 
-          data, code_count = re.subn(
-              r'\bversionCode\s+\d+',
-              'versionCode 100',
-              data,
-              count=1
-          )
+          const versionCode =
+            parts[0] * 10000 + parts[1] * 100 + parts[2];
 
-          data, name_count = re.subn(
-              r'\bversionName\s+[\'"][^\'"]+[\'"]',
-              'versionName "1.4.0"',
-              data,
-              count=1
-          )
+          gradle = gradle.replace(
+            /versionCode\s+\d+/,
+            `versionCode ${versionCode}`
+          );
 
-          if code_count != 1 or name_count != 1:
-              raise SystemExit("ERROR: Could not set Android version!")
+          gradle = gradle.replace(
+            /versionName\s+["'][^"']*["']/,
+            `versionName "${version}"`
+          );
 
-          with open(path, "w") as f:
-              f.write(data)
+          fs.writeFileSync(file, gradle);
 
-          print("Version Name: 1.4.0")
-          print("Version Code: 100")
-          PY
+          console.log('Android Version:', version);
+          console.log('Android Version Code:', versionCode);
+          NODE
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -112,10 +91,18 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK Artifact
+      - name: Rename APK
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk \
+          release/OpenWrt-Control-Center-v${VERSION}.apk
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OpenWrt-Control-Center-v1.4.0
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: OpenWrt-Control-Center-v${{ steps.version.outputs.version }}-APK
+          path: release/*.apk
           if-no-files-found: error
           retention-days: 30
