@@ -1,0 +1,90 @@
+
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          ZIP=$(find . -maxdepth 1 -iname '*.zip' -type f | head -1)
+          if [ -z "$ZIP" ]; then
+            echo "ZIP file not found"
+            exit 1
+          fi
+          mkdir -p /tmp/project
+          unzip -q "$ZIP" -d /tmp/project
+          DIR=$(find /tmp/project -name package.json -type f -printf '%h\n' | head -1)
+          if [ -z "$DIR" ]; then
+            echo "package.json missing"
+            exit 1
+          fi
+          rsync -a "$DIR/" ./
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Read Version
+        id: version
+        run: |
+          echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Add Android
+        run: npx cap add android
+
+      - name: Patch Android
+        run: node scripts/patch-android.js
+
+      - name: Set Version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'android/app/build.gradle';
+          let s = fs.readFileSync(file, 'utf8');
+          const p = process.env.VERSION.split('.').map(Number);
+          if (p.length !== 3 || p.some(n => !Number.isInteger(n))) throw Error('Invalid version');
+          s = s.replace(/versionCode\s+\d+/, `versionCode ${p[0]*10000+p[1]*100+p[2]}`);
+          s = s.replace(/versionName\s+["'][^"']*["']/, `versionName "${process.env.VERSION}"`);
+          fs.writeFileSync(file, s);
+          NODE
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenWrt-Control-Center-v${{ steps.version.outputs.version }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
