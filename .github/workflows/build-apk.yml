@@ -1,21 +1,47 @@
 name: Build Android APK
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, master]
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Extract Project ZIP
+        run: |
+          if [ ! -f package.json ]; then
+            ZIP=$(find . -maxdepth 3 -type f -iname "*.zip" | head -n 1)
+
+            if [ -z "$ZIP" ]; then
+              echo "ERROR: Project ZIP not found!"
+              exit 1
+            fi
+
+            mkdir -p "$RUNNER_TEMP/project"
+            unzip -q "$ZIP" -d "$RUNNER_TEMP/project"
+
+            PKG=$(find "$RUNNER_TEMP/project" -name package.json | head -n 1)
+
+            if [ -z "$PKG" ]; then
+              echo "ERROR: package.json not found inside ZIP!"
+              exit 1
+            fi
+
+            ROOT=$(dirname "$PKG")
+            cp -a "$ROOT"/. .
+          fi
+
+          test -f package.json
+          echo "Project files ready"
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
