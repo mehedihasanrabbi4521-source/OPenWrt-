@@ -1,0 +1,121 @@
+
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build OpenWrt APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Extract Project ZIP
+        shell: bash
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
+
+          if [ -n "$ZIP_FILE" ]; then
+            echo "Found ZIP: $ZIP_FILE"
+            mkdir -p /tmp/openwrt-source
+            unzip -q "$ZIP_FILE" -d /tmp/openwrt-source
+
+            PROJECT_DIR=$(find /tmp/openwrt-source -name package.json -type f -printf '%h\n' | head -n 1)
+
+            if [ -z "$PROJECT_DIR" ]; then
+              echo "ERROR: package.json not found inside ZIP"
+              exit 1
+            fi
+
+            rsync -a --exclude='.github/' "$PROJECT_DIR/" "$GITHUB_WORKSPACE/"
+          fi
+
+          if [ ! -f package.json ]; then
+            echo "ERROR: package.json not found in project root"
+            exit 1
+          fi
+
+          echo "Project source ready"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Read App Version
+        id: version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Building version $VERSION"
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Add Android Platform
+        run: npx cap add android
+
+      - name: Patch Android
+        run: node scripts/patch-android.js
+
+      - name: Set Android Version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'android/app/build.gradle';
+          let gradle = fs.readFileSync(file, 'utf8');
+          const p = process.env.VERSION.split('.').map(Number);
+
+          if (p.length !== 3 || p.some(n => !Number.isInteger(n))) {
+            throw new Error('Invalid version');
+          }
+
+          const code = p[0] * 10000 + p[1] * 100 + p[2];
+
+          gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${code}`);
+          gradle = gradle.replace(/versionName\s+["'][^"']*["']/, `versionName "${process.env.VERSION}"`);
+
+          fs.writeFileSync(file, gradle);
+          console.log(`Version: ${process.env.VERSION}, Code: ${code}`);
+          NODE
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/debug/app-debug.apk \
+          "release/OpenWrt-Control-Center-v${VERSION}.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenWrt-Control-Center-v${{ steps.version.outputs.version }}
+          path: release/*.apk
+          if-no-files-found: error
+          retention-days: 30
