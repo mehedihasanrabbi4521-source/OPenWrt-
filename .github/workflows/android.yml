@@ -1,29 +1,55 @@
-name: Build Android APK
+name: Build OpenWrt Android APK
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Find and Extract New ZIP
+        shell: bash
         run: |
           ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
+
           if [ -z "$ZIP" ]; then
-            echo "ZIP file not found!"
+            echo "ERROR: No ZIP file found!"
             exit 1
           fi
-          unzip -oq "$ZIP" -d .
-          test -f package.json || exit 1
 
-      - name: Setup Node
+          echo "Using ZIP: $ZIP"
+
+          mkdir -p /tmp/openwrt-source
+          unzip -oq "$ZIP" -d /tmp/openwrt-source
+
+          rsync -a \
+            --exclude='.github/' \
+            --exclude='.git/' \
+            /tmp/openwrt-source/ ./
+
+          if [ ! -f package.json ]; then
+            echo "ERROR: package.json not found!"
+            exit 1
+          fi
+
+          if [ ! -f scripts/patch-android.js ]; then
+            echo "ERROR: Android patch script not found!"
+            exit 1
+          fi
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -40,8 +66,42 @@ jobs:
       - name: Create Android Project
         run: npx cap add android
 
-      - name: Patch Android
+      - name: Apply Native Android Configuration
         run: node scripts/patch-android.js
+
+      - name: Set App Version
+        run: |
+          python3 - <<'PY'
+          import re
+
+          path = "android/app/build.gradle"
+
+          with open(path, "r") as f:
+              data = f.read()
+
+          data, code_count = re.subn(
+              r'\bversionCode\s+\d+',
+              'versionCode 100',
+              data,
+              count=1
+          )
+
+          data, name_count = re.subn(
+              r'\bversionName\s+[\'"][^\'"]+[\'"]',
+              'versionName "1.4.0"',
+              data,
+              count=1
+          )
+
+          if code_count != 1 or name_count != 1:
+              raise SystemExit("ERROR: Could not set Android version!")
+
+          with open(path, "w") as f:
+              f.write(data)
+
+          print("Version Name: 1.4.0")
+          print("Version Code: 100")
+          PY
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -52,9 +112,10 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OpenWrt-Control-Center-APK
+          name: OpenWrt-Control-Center-v1.4.0
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 30
