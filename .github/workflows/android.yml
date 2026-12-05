@@ -1,21 +1,43 @@
 
-name: Build Android APK v1.9.0
+name: Build OpenWrt APK v1.9.0
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
       - master
-  workflow_dispatch:
 
 jobs:
   build:
-    name: Build OpenWrt Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract application ZIP
+        run: |
+          if [ ! -f package.json ]; then
+            ZIP_FILE="openwrt-control-mobile-v1_9_0.zip"
+
+            if [ ! -f "$ZIP_FILE" ]; then
+              echo "ERROR: Application ZIP not found!"
+              ls -la
+              exit 1
+            fi
+
+            unzip -o "$ZIP_FILE" -d .
+          fi
+
+          if [ ! -f package.json ]; then
+            echo "ERROR: package.json still missing!"
+            find . -maxdepth 3 -name package.json
+            exit 1
+          fi
+
+          echo "Application source found:"
+          cat package.json
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -34,7 +56,7 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Apply Android patches
+      - name: Patch Android
         run: node scripts/patch-android.js
 
       - name: Sync Capacitor
