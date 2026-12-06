@@ -1,24 +1,48 @@
 
-name: Build OpenWrt Control Center v2.0.0
+name: Build Android APK
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build OpenWrt Control Center v2.0.0
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Source
+      - name: Checkout Repository
         uses: actions/checkout@v4
+
+      - name: Find App Directory
+        run: |
+          APP_DIR="$(python3 - <<'PY'
+          import os, json, sys
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in
+                         (".git", "node_modules")]
+              if "package.json" in files:
+                  path = os.path.join(root, "package.json")
+                  try:
+                      with open(path) as f:
+                          data = json.load(f)
+                      if data.get("name") == "openwrt-control-center-mobile":
+                          print(root)
+                          sys.exit(0)
+                  except Exception:
+                      pass
+
+          sys.exit("ERROR: App package.json not found!")
+          PY
+          )"
+
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+          echo "Found app directory: $APP_DIR"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -33,30 +57,39 @@ jobs:
 
       - name: Show App Version
         run: |
-          node -e "console.log('Building version:', require('./package.json').version)"
+          cd "$APP_DIR"
+          node -e "console.log('App Version:', require('./package.json').version)"
 
       - name: Install Dependencies
-        run: npm install
+        run: |
+          cd "$APP_DIR"
+          npm install
 
       - name: Add Android Platform
-        run: npx cap add android
+        run: |
+          cd "$APP_DIR"
+          npx cap add android
 
       - name: Patch Android Native Files
-        run: node scripts/patch-android.js
+        run: |
+          cd "$APP_DIR"
+          node scripts/patch-android.js
 
       - name: Sync Capacitor
-        run: npx cap sync android
+        run: |
+          cd "$APP_DIR"
+          npx cap sync android
 
       - name: Build APK
         run: |
-          cd android
+          cd "$APP_DIR/android"
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OpenWrt-Control-Center-v2.0.0-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: OpenWrt-Control-Center-v2.0.0
+          path: ${{ env.APP_DIR }}/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
