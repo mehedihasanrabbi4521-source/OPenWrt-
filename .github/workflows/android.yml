@@ -17,8 +17,34 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract uploaded ZIP
+        shell: bash
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: No ZIP file found in repository root"
+            exit 1
+          fi
+
+          echo "Found ZIP: $ZIP_FILE"
+          mkdir -p project
+          unzip -oq "$ZIP_FILE" -d project
+
+          PACKAGE_JSON=$(find project -type f -name package.json | head -n 1)
+
+          if [ -z "$PACKAGE_JSON" ]; then
+            echo "ERROR: package.json not found inside ZIP"
+            exit 1
+          fi
+
+          PROJECT_DIR=$(dirname "$PACKAGE_JSON")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+          echo "Project directory: $PROJECT_DIR"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -31,8 +57,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Verify project files
+      - name: Verify project
         run: |
+          cd "$PROJECT_DIR"
           test -f package.json
           test -f capacitor.config.json
           test -f scripts/patch-android.js
@@ -41,22 +68,31 @@ jobs:
           test -f native/MainActivity.java
           test -d resources/android-res
           test -d www
+          echo "All project files verified"
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          cd "$PROJECT_DIR"
+          npm install --no-audit --no-fund
 
       - name: Add Android platform
-        run: npx cap add android
+        run: |
+          cd "$PROJECT_DIR"
+          npx cap add android
 
       - name: Apply Android patches
-        run: node scripts/patch-android.js
+        run: |
+          cd "$PROJECT_DIR"
+          node scripts/patch-android.js
 
       - name: Sync Capacitor
-        run: npx cap sync android
+        run: |
+          cd "$PROJECT_DIR"
+          npx cap sync android
 
       - name: Build APK
         run: |
-          cd android
+          cd "$PROJECT_DIR/android"
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
@@ -64,6 +100,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: OpenWrt-Control-Center-v2.6.0
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ env.PROJECT_DIR }}/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
