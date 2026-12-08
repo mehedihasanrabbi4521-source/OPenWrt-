@@ -1,12 +1,15 @@
 
-name: Build OpenWrt Control Center v2.2.0
+name: Build OpenWrt Control Center v2.4.0
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
       - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -18,20 +21,20 @@ jobs:
 
       - name: Extract uploaded ZIP
         run: |
-          ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
+          ZIP="openwrt-control-mobile-v2_4_0.zip"
+          test -f "$ZIP"
+          mkdir -p source
+          unzip -o "$ZIP" -d source
 
-          if [ -n "$ZIP" ]; then
-            echo "Extracting $ZIP"
-            unzip -o "$ZIP" -d .
-          fi
-
-      - name: Verify project files
+      - name: Verify project
         run: |
+          cd source
           test -f package.json
           test -f capacitor.config.json
-          test -f www/index.html
           test -f scripts/patch-android.js
-          echo "Project files verified"
+          test -d www
+          echo "Version:"
+          node -p "require('./package.json').version"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -42,24 +45,26 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
 
       - name: Install dependencies
+        working-directory: source
         run: npm install
 
       - name: Add Android platform
-        run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
+        working-directory: source
+        run: npx cap add android
 
-      - name: Patch Android project
+      - name: Apply Android patches
+        working-directory: source
         run: node scripts/patch-android.js
 
-      - name: Sync Capacitor
+      - name: Sync Android
+        working-directory: source
         run: npx cap sync android
 
       - name: Build APK
+        working-directory: source
         run: |
           cd android
           chmod +x gradlew
@@ -68,6 +73,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OpenWrt-Control-Center-v2.2.0
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: OpenWrt-Control-Center-v2.4.0
+          path: source/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 30
