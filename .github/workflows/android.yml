@@ -1,45 +1,30 @@
 
-name: Build OpenWrt Control Center v2.4.0
+name: Build Android APK
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
       - master
-  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: Build OpenWrt Control Center
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout source
         uses: actions/checkout@v4
-
-      - name: Extract uploaded ZIP
-        run: |
-          ZIP="openwrt-control-mobile-v2_4_0.zip"
-          test -f "$ZIP"
-          mkdir -p source
-          unzip -o "$ZIP" -d source
-
-      - name: Verify project
-        run: |
-          cd source
-          test -f package.json
-          test -f capacitor.config.json
-          test -f scripts/patch-android.js
-          test -d www
-          echo "Version:"
-          node -p "require('./package.json').version"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -47,33 +32,37 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Verify project files
+        run: |
+          test -f package.json
+          test -f capacitor.config.json
+          test -f scripts/patch-android.js
+          test -d native
+          test -d resources/android-res
+          test -d www
+
       - name: Install dependencies
-        working-directory: source
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Add Android platform
-        working-directory: source
         run: npx cap add android
 
       - name: Apply Android patches
-        working-directory: source
         run: node scripts/patch-android.js
 
-      - name: Sync Android
-        working-directory: source
+      - name: Sync Capacitor
         run: npx cap sync android
 
       - name: Build APK
-        working-directory: source
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OpenWrt-Control-Center-v2.4.0
-          path: source/android/app/build/outputs/apk/debug/app-debug.apk
+          name: OpenWrt-Control-Center-v2.6.0-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
