@@ -1,24 +1,37 @@
 
-name: Build Android APK
+name: Build OpenWrt Control Center v2.2.0
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
       - master
-  workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   build:
-    name: Build OpenWrt Control Center v2.2.0
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract uploaded ZIP
+        run: |
+          ZIP=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
+
+          if [ -n "$ZIP" ]; then
+            echo "Extracting $ZIP"
+            unzip -o "$ZIP" -d .
+          fi
+
+      - name: Verify project files
+        run: |
+          test -f package.json
+          test -f capacitor.config.json
+          test -f www/index.html
+          test -f scripts/patch-android.js
+          echo "Project files verified"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -31,20 +44,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Verify project files
-        run: |
-          test -f package.json
-          test -f capacitor.config.json
-          test -f scripts/patch-android.js
-          test -f native/MainActivity.java
-          test -d www
-          test -d resources/android-res
-
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm install
 
       - name: Add Android platform
-        run: npx cap add android
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
 
       - name: Patch Android project
         run: node scripts/patch-android.js
@@ -56,7 +63,7 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -64,4 +71,3 @@ jobs:
           name: OpenWrt-Control-Center-v2.2.0
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 30
