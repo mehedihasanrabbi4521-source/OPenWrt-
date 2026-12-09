@@ -2,104 +2,92 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
       - master
+    paths:
+      - 'openwrt-control-mobile-v2_9_0.zip'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: Build OpenWrt Control Center v2.6.0
+    name: Build OpenWrt Control Center v2.9.0
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract uploaded ZIP
-        shell: bash
-        run: |
-          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
-
-          if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: No ZIP file found in repository root"
-            exit 1
-          fi
-
-          echo "Found ZIP: $ZIP_FILE"
-          mkdir -p project
-          unzip -oq "$ZIP_FILE" -d project
-
-          PACKAGE_JSON=$(find project -type f -name package.json | head -n 1)
-
-          if [ -z "$PACKAGE_JSON" ]; then
-            echo "ERROR: package.json not found inside ZIP"
-            exit 1
-          fi
-
-          PROJECT_DIR=$(dirname "$PACKAGE_JSON")
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-
-          echo "Project directory: $PROJECT_DIR"
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: 20
 
-      - name: Setup Java
+      - name: Setup Java JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Verify project
+      - name: Verify ZIP
         run: |
-          cd "$PROJECT_DIR"
-          test -f package.json
-          test -f capacitor.config.json
-          test -f scripts/patch-android.js
-          test -f native/NativeCore.java
-          test -f native/NativePlugin.java
-          test -f native/MainActivity.java
-          test -d resources/android-res
-          test -d www
-          echo "All project files verified"
+          test -f openwrt-control-mobile-v2_9_0.zip
+          unzip -t openwrt-control-mobile-v2_9_0.zip
 
-      - name: Install dependencies
+      - name: Extract ZIP
         run: |
-          cd "$PROJECT_DIR"
-          npm install --no-audit --no-fund
+          mkdir -p app-src
+          unzip -q openwrt-control-mobile-v2_9_0.zip -d app-src
 
-      - name: Add Android platform
-        run: |
-          cd "$PROJECT_DIR"
-          npx cap add android
+          test -f app-src/package.json
+          test -f app-src/capacitor.config.json
+          test -f app-src/scripts/patch-android.js
+          test -f app-src/native/MainActivity.java
+          test -d app-src/www
 
-      - name: Apply Android patches
-        run: |
-          cd "$PROJECT_DIR"
-          node scripts/patch-android.js
+          echo "ZIP structure verified."
 
-      - name: Sync Capacitor
+      - name: Verify App Version
+        working-directory: app-src
         run: |
-          cd "$PROJECT_DIR"
-          npx cap sync android
+          node -e "
+          const p = require('./package.json');
+          console.log('App:', p.name);
+          console.log('Version:', p.version);
+          if (p.version !== '2.9.0') process.exit(1);
+          "
 
-      - name: Build APK
+      - name: Install npm dependencies
+        working-directory: app-src
+        run: npm install --no-audit --no-fund
+
+      - name: Add Capacitor Android
+        working-directory: app-src
+        run: npx cap add android
+
+      - name: Apply Native Android Patches
+        working-directory: app-src
+        run: node scripts/patch-android.js
+
+      - name: Sync Capacitor Android
+        working-directory: app-src
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: app-src/android
         run: |
-          cd "$PROJECT_DIR/android"
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OpenWrt-Control-Center-v2.6.0
-          path: ${{ env.PROJECT_DIR }}/android/app/build/outputs/apk/debug/app-debug.apk
+          name: OpenWrt-Control-Center-v2.9.0
+          path: app-src/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
