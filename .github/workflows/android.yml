@@ -12,7 +12,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: apk-${{ github.ref }}
@@ -139,10 +139,23 @@ jobs:
           cd "$RUNNER_TEMP/apk"
           sha256sum ./*.apk > SHA256SUMS.txt
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: OpenWrt-Control-Center-v${{ env.VERSION }}
-          path: ${{ runner.temp }}/apk/*.apk
-          retention-days: 1
-          if-no-files-found: error
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          APK="$PROJECT/android/app/build/outputs/apk/debug/app-debug.apk"
+          test -f "$APK"
+
+          TAG="v${VERSION}-build.${GITHUB_RUN_NUMBER}"
+
+          gh release create "$TAG" \
+            "$APK#OpenWrt-Control-Center-v${VERSION}.apk" \
+            --title "OpenWrt Control Center v${VERSION}" \
+            --notes "Automated Android APK build." \
+            --target "$GITHUB_SHA"
+
+          echo "APK published successfully."
+          gh release view "$TAG" --json url --jq '.url'
