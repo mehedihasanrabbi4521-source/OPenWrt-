@@ -1,14 +1,11 @@
 
-name: Build Android APK
+name: Build OpenWrt Control Center APK
 
 on:
   push:
     branches:
       - main
       - master
-    paths:
-      - 'openwrt-control-mobile-v2_9_0.zip'
-      - '.github/workflows/android.yml'
   workflow_dispatch:
 
 permissions:
@@ -16,11 +13,11 @@ permissions:
 
 jobs:
   build:
-    name: Build OpenWrt Control Center v2.9.0
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -28,66 +25,59 @@ jobs:
         with:
           node-version: 20
 
-      - name: Setup Java JDK
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Verify ZIP
+      - name: Find and Extract ZIP
+        shell: bash
         run: |
-          test -f openwrt-control-mobile-v2_9_0.zip
-          unzip -t openwrt-control-mobile-v2_9_0.zip
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)
 
-      - name: Extract ZIP
-        run: |
-          mkdir -p app-src
-          unzip -q openwrt-control-mobile-v2_9_0.zip -d app-src
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: No ZIP file found in repository root!"
+            exit 1
+          fi
 
-          test -f app-src/package.json
-          test -f app-src/capacitor.config.json
-          test -f app-src/scripts/patch-android.js
-          test -f app-src/native/MainActivity.java
-          test -d app-src/www
+          echo "Using ZIP: $ZIP_FILE"
 
-          echo "ZIP structure verified."
+          mkdir -p "$RUNNER_TEMP/owcc-app"
+          unzip -q "$ZIP_FILE" -d "$RUNNER_TEMP/owcc-app"
 
-      - name: Verify App Version
-        working-directory: app-src
-        run: |
-          node -e "
-          const p = require('./package.json');
-          console.log('App:', p.name);
-          console.log('Version:', p.version);
-          if (p.version !== '2.9.0') process.exit(1);
-          "
+          if [ ! -f "$RUNNER_TEMP/owcc-app/package.json" ]; then
+            echo "ERROR: package.json not found in ZIP root!"
+            exit 1
+          fi
 
-      - name: Install npm dependencies
-        working-directory: app-src
+      - name: Install Dependencies
+        working-directory: ${{ runner.temp }}/owcc-app
         run: npm install --no-audit --no-fund
 
-      - name: Add Capacitor Android
-        working-directory: app-src
+      - name: Create Android Project
+        working-directory: ${{ runner.temp }}/owcc-app
         run: npx cap add android
 
       - name: Apply Native Android Patches
-        working-directory: app-src
+        working-directory: ${{ runner.temp }}/owcc-app
         run: node scripts/patch-android.js
 
-      - name: Sync Capacitor Android
-        working-directory: app-src
+      - name: Sync Capacitor
+        working-directory: ${{ runner.temp }}/owcc-app
         run: npx cap sync android
 
-      - name: Build Debug APK
-        working-directory: app-src/android
+      - name: Build APK
+        working-directory: ${{ runner.temp }}/owcc-app
         run: |
+          cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew --no-daemon assembleDebug
 
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: OpenWrt-Control-Center-v2.9.0
-          path: app-src/android/app/build/outputs/apk/debug/app-debug.apk
+          name: OpenWrt-Control-Center-v3.0.0
+          path: ${{ runner.temp }}/owcc-app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
