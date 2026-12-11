@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  actions: read
 
 concurrency:
   group: apk-${{ github.ref }}
@@ -220,14 +219,8 @@ jobs:
           sha256sum ./*.apk > SHA256SUMS.txt
 
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v7
-        with:
-          name: OpenWrt-Control-Center-v${{ env.VERSION }}-apk
-          path: ${{ runner.temp }}/apk/
-          if-no-files-found: error
 
-      - name: Publish GitHub Release
+      - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}
