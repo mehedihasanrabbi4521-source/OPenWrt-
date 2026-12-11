@@ -14,7 +14,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: apk-${{ github.ref }}
@@ -156,16 +156,22 @@ jobs:
           echo "APK validated: $(du -h "$A" | cut -f1)"
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
-      - uses: actions/upload-artifact@v7
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
         with:
-          name: OpenWrt-Control-Center-v${{ env.VERSION }}-apk
-          path: ${{ runner.temp }}/apk/
-          if-no-files-found: error
+          tag_name: v${{ env.VERSION }}
+          name: OpenWrt Control Center v${{ env.VERSION }}
+          body: |
+            ## OpenWrt Control Center v${{ env.VERSION }}
 
-      - name: Keep the build logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: build-logs
-          path: ${{ runner.temp }}/logs/
-          if-no-files-found: ignore
+            Android APK Release.
+
+            - APK: Debug build
+            - Platform: Android
+            - Version: ${{ env.VERSION }}
+          files: |
+            ${{ runner.temp }}/apk/*.apk
+            ${{ runner.temp }}/apk/SHA256SUMS.txt
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          make_latest: true
