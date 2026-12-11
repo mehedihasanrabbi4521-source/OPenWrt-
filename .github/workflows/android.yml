@@ -12,7 +12,8 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 concurrency:
   group: apk-${{ github.ref }}
@@ -218,6 +219,7 @@ jobs:
           cd "$RUNNER_TEMP/apk"
           sha256sum ./*.apk > SHA256SUMS.txt
 
+
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
@@ -225,10 +227,16 @@ jobs:
           path: ${{ runner.temp }}/apk/
           if-no-files-found: error
 
-      - name: Upload build logs
-        if: always()
-        uses: actions/upload-artifact@v7
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: build-logs
-          path: ${{ runner.temp }}/logs/
-          if-no-files-found: ignore
+          tag_name: v${{ env.VERSION }}
+          name: OpenWrt Control Center v${{ env.VERSION }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          make_latest: true
+          files: |
+            ${{ runner.temp }}/apk/*.apk
+            ${{ runner.temp }}/apk/SHA256SUMS.txt
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
