@@ -161,7 +161,9 @@ jobs:
           for f in classes.dex AndroidManifest.xml $(cd "$PROJECT/www" && find . -type f -printf 'assets/public/%P\n'); do
             grep -qxF "$f" <<<"$LIST" || { echo "::error::APK is missing $f"; exit 1; }
           done
-          unzip -p "$A" assets/public/app.js | grep -q "APP_VERSION = \"$VERSION\"" || { echo "::error::APK web app version is not $VERSION"; exit 1; }
+          unzip -p "$A" assets/public/app.js > "$RUNNER_TEMP/app-in-apk.js"
+          # minified code has no spaces around "=", so both forms are accepted
+          grep -qE "APP_VERSION ?= ?[\"']${VERSION//./\\.}[\"']" "$RUNNER_TEMP/app-in-apk.js" || { echo "::error::APK web app version is not $VERSION"; exit 1; }
           CODE=$(python3 -c 'import sys; a,b,c=(int(x) for x in sys.argv[1].split("-")[0].split(".")); print(a*10000+b*100+c)' "$VERSION")
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -n 1)
           INFO=$("$AAPT" dump badging "$A" | head -n 1)
