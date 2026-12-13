@@ -1,17 +1,24 @@
+
 name: Build Android APK
 
-# Upload openwrt-control-center-vX.Y.Z.zip (do not unpack it) to the repository root; this file must be at .github/workflows/android.yml.
-# The workflow unpacks the ZIP itself and builds a debug APK (Actions tab > run > Artifacts).
+# Keep old ZIP files. Upload the newest versioned ZIP to repository root.
+# Workflow automatically selects the highest version.
 
 on:
   push:
     branches: [main, master]
+
   workflow_dispatch:
     inputs:
       zip:
-        description: "ZIP file name in the repository root (empty = newest version found)"
+        description: "ZIP file name (empty = newest version found)"
         required: false
         default: ""
+      publish:
+        description: "Publish APK to GitHub Releases"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: write
@@ -24,67 +31,143 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
     steps:
       - uses: actions/checkout@v7
 
-      - name: Find, check and unpack the source ZIP
+      - name: Find, check and unpack source ZIP
         env:
           WANTED: ${{ inputs.zip }}
         run: |
           set -euo pipefail
+
           mkdir -p "$RUNNER_TEMP/logs" "$RUNNER_TEMP/unzipped"
+
           if [ -n "$WANTED" ]; then
-            case "$WANTED" in */*) echo "::error::Give only the file name, not a path"; exit 1;; esac
+            case "$WANTED" in
+              */*)
+                echo "::error::Give only the file name"
+                exit 1
+                ;;
+            esac
+
             ZIP="$WANTED"
-            [ -f "$ZIP" ] || { echo "::error::$ZIP is not in the repository root"; exit 1; }
+
+            [ -f "$ZIP" ] || {
+              echo "::error::$ZIP not found"
+              exit 1
+            }
           else
-            # highest version number found in the file names wins (v4.5.0 beats v4.0.0 and v3_1_0); ties fall back to name order
-            ZIP=$(find . -maxdepth 1 -type f -iname '*.zip' -printf '%f\n' | python3 -c "
+            ZIP=$(find . -maxdepth 1 -type f -iname '*.zip' \
+              -printf '%f\n' | python3 -c "
           import re, sys
+
           best = None
+
           for n in sys.stdin.read().splitlines():
               m = re.search(r'(\d+)[._-](\d+)[._-](\d+)', n)
-              k = (tuple(int(x) for x in m.groups()) if m else (0, 0, 0), n)
+              k = (tuple(int(x) for x in m.groups()) if m else (0,0,0), n)
               best = k if best is None or k > best else best
+
           print(best[1] if best else '')
           ")
           fi
 
           if [ -n "$ZIP" ]; then
             echo "Using $ZIP"
-            unzip -tq "$ZIP" || { echo "::error::$ZIP is damaged or not a ZIP file. Upload it again."; exit 1; }
+
+            unzip -tq "$ZIP" || {
+              echo "::error::ZIP is damaged"
+              exit 1
+            }
+
             python3 - "$ZIP" <<'PY'
           import stat, sys, zipfile
+
           z = zipfile.ZipFile(sys.argv[1])
           total = 0
+
           for i in z.infolist():
               n = i.filename.replace("\\", "/")
-              if n.startswith("/") or ".." in n.split("/") or (len(n) > 1 and n[1] == ":"):
-                  sys.exit(f"::error::Unsafe path inside the ZIP: {i.filename}")
+
+              if n.startswith("/") or ".." in n.split("/") or (len(n)>1 and n[1]==":"):
+                  sys.exit("Unsafe ZIP path: " + n)
+
               if stat.S_ISLNK(i.external_attr >> 16):
-                  sys.exit(f"::error::The ZIP contains a symbolic link: {i.filename}")
+                  sys.exit("ZIP symbolic link detected")
+
               total += i.file_size
+
           if total > 200 * 1024 * 1024:
-              sys.exit("::error::The ZIP unpacks to more than 200 MB")
-          print(f"{len(z.infolist())} entries, {total} bytes - OK")
+              sys.exit("ZIP exceeds 200 MB")
+
+          print("ZIP validation successful")
           PY
+
             unzip -q "$ZIP" -d "$RUNNER_TEMP/unzipped"
             SEARCH="$RUNNER_TEMP/unzipped"
+
           else
-            echo "No ZIP in the repository root - building the checked-out files."
-            SEARCH="$GITHUB_WORKSPACE"
+            echo "::error::No source ZIP found"
+            exit 1
           fi
 
-          PKG=$(find "$SEARCH" -name package.json -not -path '*/node_modules/*' -not -path '*/__MACOSX/*' -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
-          [ -n "$PKG" ] || { echo "::error::No package.json found. Upload the project ZIP to the repository root."; exit 1; }
+          PKG=$(find "$SEARCH" -name package.json \
+            -not -path '*/node_modules/*' \
+            -not -path '*/__MACOSX/*' \
+            -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
+
+          [ -n "$PKG" ] || {
+            echo "::error::package.json not found"
+            exit 1
+          }
+
           PROJECT=$(dirname "$PKG")
-          for f in capacitor.config.json scripts/patch-android.js www/index.html www/core45.js www/nothing.css www/fonts/owdot.ttf native/MainActivity.java native/NativeCore.java native/NativePlugin.java resources/android-res; do
-            [ -e "$PROJECT/$f" ] || { echo "::error::Required file is missing from the project: $f"; exit 1; }
+
+          for f in \
+            capacitor.config.json \
+            scripts/patch-android.js \
+            www/index.html \
+            www/core45.js \
+            www/engine.js \
+            www/compat.js \
+            www/lock.js \
+            www/themes5.js \
+            www/themes5.css \
+            www/appearance5.js \
+            www/automation.js \
+            www/nettools.js \
+            www/dash5.js \
+            www/plugins.js \
+            www/assistant.js \
+            www/readonly.js \
+            www/fleet.js \
+            www/heat5.js \
+            www/tablet5.js \
+            www/nothing.css \
+            www/fonts/owdot.ttf \
+            native/MainActivity.java \
+            native/NativeCore.java \
+            native/NativePlugin.java \
+            resources/android-res
+          do
+            [ -e "$PROJECT/$f" ] || {
+              echo "::error::Required file missing: $f"
+              exit 1
+            }
           done
-          VERSION=$(python3 -c 'import json,sys,re; v=json.load(open(sys.argv[1]))["version"]; print(v if re.fullmatch(r"[0-9A-Za-z.+-]+", v) else sys.exit("bad version"))' "$PKG")
+
+          VERSION=$(python3 -c '
+          import json,sys,re
+          v=json.load(open(sys.argv[1]))["version"]
+          print(v if re.fullmatch(r"[0-9A-Za-z.+-]+",v) else sys.exit("Invalid version"))
+          ' "$PKG")
+
           echo "PROJECT=$PROJECT" >> "$GITHUB_ENV"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "Project: $PROJECT (version $VERSION)"
+
+          echo "Project: $PROJECT"
+          echo "Version: $VERSION"
 
       - uses: actions/setup-node@v6
         with:
@@ -100,78 +183,198 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT"
-          if [ -f package-lock.json ]; then CMD="npm ci"; else CMD="npm install --no-audit --no-fund"; fi
+
+          if [ -f package-lock.json ]; then
+            CMD="npm ci"
+          else
+            CMD="npm install --no-audit --no-fund"
+          fi
+
           $CMD 2>&1 | tee "$RUNNER_TEMP/logs/npm.log"
 
-      - name: Create and patch the Android project
+      - name: Minify web assets
+        run: |
+          cd "$PROJECT"
+
+          if (
+            cd "$RUNNER_TEMP" &&
+            mkdir -p minify &&
+            cd minify &&
+            npm init -y >/dev/null 2>&1 &&
+            npm i terser --no-audit --no-fund --silent
+          ) && NODE_PATH="$RUNNER_TEMP/minify/node_modules" \
+            node scripts/minify-www.js www; then
+
+            echo "Web assets minified"
+
+          else
+            echo "::warning::Minification failed - continuing build"
+          fi
+
+      - name: Create and patch Android project
         run: |
           set -euo pipefail
           cd "$PROJECT"
-          rm -rf android
-          npx cap add android 2>&1 | tee "$RUNNER_TEMP/logs/cap-add.log"
-          node scripts/patch-android.js 2>&1 | tee "$RUNNER_TEMP/logs/patch.log"
-          npx cap sync android 2>&1 | tee "$RUNNER_TEMP/logs/cap-sync.log"
 
-      # Optional: keep one signing key so a new APK installs over the old one.
-      # Settings > Secrets and variables > Actions > DEBUG_KEYSTORE_BASE64 = base64 of a standard Android debug.keystore.
-      - name: Use my signing key (if provided)
+          rm -rf android
+
+          npx cap add android \
+            2>&1 | tee "$RUNNER_TEMP/logs/cap-add.log"
+
+          node scripts/patch-android.js \
+            2>&1 | tee "$RUNNER_TEMP/logs/patch.log"
+
+          npx cap sync android \
+            2>&1 | tee "$RUNNER_TEMP/logs/cap-sync.log"
+
+      # Optional persistent signing key
+      - name: Use my signing key
         env:
           KS: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
           set -euo pipefail
+
           if [ -n "$KS" ]; then
             mkdir -p "$HOME/.android"
-            printf '%s' "$KS" | base64 -d > "$HOME/.android/debug.keystore"
-            echo "Signing with the provided key."
+            printf '%s' "$KS" | base64 -d \
+              > "$HOME/.android/debug.keystore"
+
+            echo "Using provided signing key"
           else
-            echo "No signing key provided - Gradle makes a new debug key for this run."
+            echo "Using generated debug signing key"
           fi
 
-      - name: Build the debug APK
+      - name: Build debug APK
         run: |
           set -euo pipefail
           cd "$PROJECT/android"
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/logs/gradle.log"
 
-      - name: Name the APK
+          chmod +x gradlew
+
+          ./gradlew assembleDebug \
+            --no-daemon \
+            --stacktrace \
+            2>&1 | tee "$RUNNER_TEMP/logs/gradle.log"
+
+      - name: Validate and name APK
         run: |
           set -euo pipefail
+
           APK="$PROJECT/android/app/build/outputs/apk/debug/app-debug.apk"
-          [ -f "$APK" ] || { echo "::error::The build finished without an APK"; exit 1; }
+
+          [ -f "$APK" ] || {
+            echo "::error::APK not generated"
+            exit 1
+          }
+
           mkdir -p "$RUNNER_TEMP/apk"
-          cp "$APK" "$RUNNER_TEMP/apk/OpenWrt-Control-Center-v$VERSION-debug.apk"
+
+          cp "$APK" \
+            "$RUNNER_TEMP/apk/OpenWrt-Control-Center-v$VERSION-debug.apk"
+
           A="$RUNNER_TEMP/apk/OpenWrt-Control-Center-v$VERSION-debug.apk"
-          unzip -tq "$A" >/dev/null || { echo "::error::The APK is not a valid ZIP"; exit 1; }
+
+          unzip -tq "$A" >/dev/null
+
           LIST=$(unzip -Z1 "$A")
-          for f in classes.dex AndroidManifest.xml $(cd "$PROJECT/www" && find . -type f -printf 'assets/public/%P\n'); do
-            grep -qxF "$f" <<<"$LIST" || { echo "::error::APK is missing $f"; exit 1; }
+
+          for f in classes.dex AndroidManifest.xml \
+            $(cd "$PROJECT/www" && find . -type f -printf 'assets/public/%P\n')
+          do
+            grep -qxF "$f" <<<"$LIST" || {
+              echo "::error::APK missing $f"
+              exit 1
+            }
           done
-          unzip -p "$A" assets/public/app.js | grep -q "APP_VERSION = \"$VERSION\"" || { echo "::error::APK web app version is not $VERSION"; exit 1; }
-          CODE=$(python3 -c 'import sys; a,b,c=(int(x) for x in sys.argv[1].split("-")[0].split(".")); print(a*10000+b*100+c)' "$VERSION")
-          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -n 1)
+
+          unzip -p "$A" assets/public/app.js \
+            | grep -q "APP_VERSION = \"$VERSION\"" || {
+              echo "::error::Web app version mismatch"
+              exit 1
+            }
+
+          CODE=$(python3 -c '
+          import sys
+          a,b,c=(int(x) for x in sys.argv[1].split("-")[0].split("."))
+          print(a*10000+b*100+c)
+          ' "$VERSION")
+
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt \
+            | sort -V | tail -n 1)
+
           INFO=$("$AAPT" dump badging "$A" | head -n 1)
+
           echo "$INFO"
-          grep -q "versionCode='$CODE'" <<<"$INFO" && grep -q "versionName='$VERSION'" <<<"$INFO" || { echo "::error::APK version is not $VERSION ($CODE)"; exit 1; }
-          echo "APK validated: $(du -h "$A" | cut -f1)"
+
+          grep -q "package: name='com.openwrt.controlcenter'" <<<"$INFO" || {
+            echo "::error::Package ID mismatch"
+            exit 1
+          }
+
+          grep -q "versionCode='$CODE'" <<<"$INFO" &&
+          grep -q "versionName='$VERSION'" <<<"$INFO" || {
+            echo "::error::APK version mismatch"
+            exit 1
+          }
+
+          echo "APK validated successfully"
+
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
-      - name: Publish APK to GitHub Releases
-        uses: softprops/action-gh-release@v2
+      - name: Publish to GitHub Releases
+        if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          TAG="v$VERSION"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Release $TAG already exists."
+            echo "Increase version in package.json for a new release."
+            exit 1
+          fi
+
+          NOTES="$RUNNER_TEMP/notes.md"
+
+          if [ -f "$PROJECT/RELEASE_NOTES.md" ]; then
+            cp "$PROJECT/RELEASE_NOTES.md" "$NOTES"
+          else
+            echo "OpenWrt Control Center $TAG" > "$NOTES"
+          fi
+
+          {
+            echo
+            echo "SHA-256:"
+            echo '```'
+            cat "$RUNNER_TEMP/apk/SHA256SUMS.txt"
+            echo '```'
+          } >> "$NOTES"
+
+          gh release create "$TAG" \
+            "$RUNNER_TEMP"/apk/*.apk \
+            "$RUNNER_TEMP/apk/SHA256SUMS.txt" \
+            --title "OpenWrt Control Center $TAG" \
+            --notes-file "$NOTES" \
+            --target "${GITHUB_SHA}" || {
+              echo "::error::Release publishing failed. Check GitHub Actions write permissions."
+              exit 1
+            }
+
+          echo "Release published: $TAG"
+
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'workflow_dispatch' && !inputs.publish
         with:
-          tag_name: v${{ env.VERSION }}
-          name: OpenWrt Control Center v${{ env.VERSION }}
-          body: |
-            ## OpenWrt Control Center v${{ env.VERSION }}
+          name: OpenWrt-Control-Center-v${{ env.VERSION }}-apk
+          path: ${{ runner.temp }}/apk/
+          if-no-files-found: error
 
-            Android APK Release.
-
-            - APK: Debug build
-            - Platform: Android
-            - Version: ${{ env.VERSION }}
-          files: |
-            ${{ runner.temp }}/apk/*.apk
-            ${{ runner.temp }}/apk/SHA256SUMS.txt
-          overwrite_files: true
-          fail_on_unmatched_files: true
-          make_latest: true
+      - name: Keep build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs
+          path: ${{ runner.temp }}/logs/
+          if-no-files-found: ignore
