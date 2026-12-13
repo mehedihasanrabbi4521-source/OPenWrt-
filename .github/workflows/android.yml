@@ -83,7 +83,7 @@ jobs:
           PKG=$(find "$SEARCH" -name package.json -not -path '*/node_modules/*' -not -path '*/__MACOSX/*' -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
           [ -n "$PKG" ] || { echo "::error::No package.json found. Upload the project ZIP to the repository root."; exit 1; }
           PROJECT=$(dirname "$PKG")
-          for f in capacitor.config.json scripts/patch-android.js www/index.html www/core45.js www/engine.js www/compat.js www/lock.js www/themes5.js www/themes5.css www/appearance5.js www/automation.js www/nettools.js www/dash5.js www/plugins.js www/assistant.js www/readonly.js www/fleet.js www/heat5.js www/tablet5.js www/nothing.css www/fonts/owdot.ttf native/MainActivity.java native/NativeCore.java native/NativePlugin.java resources/android-res; do
+          for f in capacitor.config.json $(printf "www/fonts/%s.ttf " dmsans montserrat opensans sourcesans3 firasans-r firasans-b bitter gelasio crimsontext-r crimsontext-b cardo-r cardo-b anonymouspro-r anonymouspro-b) scripts/patch-android.js www/index.html www/core45.js www/engine.js www/compat.js www/lock.js www/themes5.js www/themes5.css www/appearance5.js www/automation.js www/nettools.js www/dash5.js www/plugins.js www/assistant.js www/readonly.js www/fleet.js www/heat5.js www/tablet5.js www/nothing.css www/fonts/owdot.ttf www/fonts.css www/settings55.js www/fonts/dmsans.ttf www/fonts/licenses/dmsans-OFL.txt native/MainActivity.java native/NativeCore.java native/NativePlugin.java resources/android-res; do
             [ -e "$PROJECT/$f" ] || { echo "::error::Required file is missing from the project: $f"; exit 1; }
           done
           VERSION=$(python3 -c 'import json,sys,re; v=json.load(open(sys.argv[1]))["version"]; print(v if re.fullmatch(r"[0-9A-Za-z.+-]+", v) else sys.exit("bad version"))' "$PKG")
@@ -91,12 +91,12 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "Project: $PROJECT (version $VERSION)"
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: 22
           package-manager-cache: false
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -108,23 +108,13 @@ jobs:
           if [ -f package-lock.json ]; then CMD="npm ci"; else CMD="npm install --no-audit --no-fund"; fi
           $CMD 2>&1 | tee "$RUNNER_TEMP/logs/npm.log"
 
-      - name: Minify web assets (safe temporary copy)
+      - name: Minify web assets (smaller APK; skipped with a warning if it fails)
         run: |
-          set -euo pipefail
           cd "$PROJECT"
-          if (cd "$RUNNER_TEMP" && mkdir -p minify && cd minify && npm init -y >/dev/null 2>&1 && npm i terser --no-audit --no-fund --silent); then
-            WORK="$RUNNER_TEMP/www-minify"
-            rm -rf "$WORK"
-            cp -a www "$WORK"
-            if NODE_PATH="$RUNNER_TEMP/minify/node_modules" node scripts/minify-www.js "$WORK"; then
-              rm -rf www
-              mv "$WORK" www
-              echo "web assets minified successfully"
-            else
-              echo "::warning::Minification failed; original web assets kept unchanged"
-            fi
+          if (cd "$RUNNER_TEMP" && mkdir -p minify && cd minify && npm init -y >/dev/null 2>&1 && npm i terser --no-audit --no-fund --silent) && NODE_PATH="$RUNNER_TEMP/minify/node_modules" node scripts/minify-www.js www; then
+            echo "web assets minified"
           else
-            echo "::warning::Terser installation failed; original web assets kept unchanged"
+            echo "::warning::Minification failed or was skipped - the build continues (some files may already be minified; each is still valid)"
           fi
 
       - name: Create and patch the Android project
@@ -171,8 +161,7 @@ jobs:
           for f in classes.dex AndroidManifest.xml $(cd "$PROJECT/www" && find . -type f -printf 'assets/public/%P\n'); do
             grep -qxF "$f" <<<"$LIST" || { echo "::error::APK is missing $f"; exit 1; }
           done
-          # Terser may inline/remove the APP_VERSION identifier; validate the version literal instead.
-          unzip -p "$A" assets/public/app.js | grep -Fq "$VERSION" || { echo "::error::APK web app version is not $VERSION"; exit 1; }
+          unzip -p "$A" assets/public/app.js | grep -q "APP_VERSION = \"$VERSION\"" || { echo "::error::APK web app version is not $VERSION"; exit 1; }
           CODE=$(python3 -c 'import sys; a,b,c=(int(x) for x in sys.argv[1].split("-")[0].split(".")); print(a*10000+b*100+c)' "$VERSION")
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt | sort -V | tail -n 1)
           INFO=$("$AAPT" dump badging "$A" | head -n 1)
@@ -182,42 +171,32 @@ jobs:
           echo "APK validated: $(du -h "$A" | cut -f1)"
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
-
       - name: Publish to GitHub Releases
         if: github.event_name == 'workflow_dispatch' && inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-
           TAG="v$VERSION"
-
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::Release $TAG already exists. Increase version in package.json."
-            exit 1
+            echo "::error::Release $TAG already exists. Raise the version in package.json (or delete that release yourself) - it is never overwritten automatically."; exit 1
           fi
-
           NOTES="$RUNNER_TEMP/notes.md"
+          if [ -f "$PROJECT/RELEASE_NOTES.md" ]; then cp "$PROJECT/RELEASE_NOTES.md" "$NOTES"; else echo "OpenWrt Control Center $TAG" > "$NOTES"; fi
+          { echo; echo "SHA-256:"; echo '```'; cat "$RUNNER_TEMP/apk/SHA256SUMS.txt"; echo '```'; } >> "$NOTES"
+          gh release create "$TAG" "$RUNNER_TEMP"/apk/*.apk "$RUNNER_TEMP/apk/SHA256SUMS.txt" --title "OpenWrt Control Center $TAG" --notes-file "$NOTES" --target "${GITHUB_SHA}" || { echo "::error::Could not publish the release. Check Settings > Actions > General > Workflow permissions (Read and write)."; exit 1; }
 
-          if [ -f "$PROJECT/RELEASE_NOTES.md" ]; then
-            cp "$PROJECT/RELEASE_NOTES.md" "$NOTES"
-          else
-            echo "OpenWrt Control Center $TAG" > "$NOTES"
-          fi
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'workflow_dispatch' || !inputs.publish
+        with:
+          name: OpenWrt-Control-Center-v${{ env.VERSION }}-apk
+          path: ${{ runner.temp }}/apk/
+          if-no-files-found: error
 
-          {
-            echo
-            echo "## SHA-256 Checksum"
-            echo '```'
-            cat "$RUNNER_TEMP/apk/SHA256SUMS.txt"
-            echo '```'
-          } >> "$NOTES"
-
-          gh release create "$TAG" \
-            "$RUNNER_TEMP"/apk/*.apk \
-            "$RUNNER_TEMP/apk/SHA256SUMS.txt" \
-            --title "OpenWrt Control Center $TAG" \
-            --notes-file "$NOTES" \
-            --target "$GITHUB_SHA"
-
-          echo "GitHub Release published successfully: $TAG"
+      - name: Keep the build logs (only when something failed)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs
+          path: ${{ runner.temp }}/logs/
+          if-no-files-found: ignore
