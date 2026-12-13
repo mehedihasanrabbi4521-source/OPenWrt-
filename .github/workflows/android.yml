@@ -182,32 +182,42 @@ jobs:
           echo "APK validated: $(du -h "$A" | cut -f1)"
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
+
       - name: Publish to GitHub Releases
         if: github.event_name == 'workflow_dispatch' && inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+
           TAG="v$VERSION"
+
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::Release $TAG already exists. Raise the version in package.json (or delete that release yourself) - it is never overwritten automatically."; exit 1
+            echo "::error::Release $TAG already exists. Increase version in package.json."
+            exit 1
           fi
+
           NOTES="$RUNNER_TEMP/notes.md"
-          if [ -f "$PROJECT/RELEASE_NOTES.md" ]; then cp "$PROJECT/RELEASE_NOTES.md" "$NOTES"; else echo "OpenWrt Control Center $TAG" > "$NOTES"; fi
-          { echo; echo "SHA-256:"; echo '```'; cat "$RUNNER_TEMP/apk/SHA256SUMS.txt"; echo '```'; } >> "$NOTES"
-          gh release create "$TAG" "$RUNNER_TEMP"/apk/*.apk "$RUNNER_TEMP/apk/SHA256SUMS.txt" --title "OpenWrt Control Center $TAG" --notes-file "$NOTES" --target "${GITHUB_SHA}" || { echo "::error::Could not publish the release. Check Settings > Actions > General > Workflow permissions (Read and write)."; exit 1; }
 
-      - uses: actions/upload-artifact@v7
-        if: github.event_name != 'workflow_dispatch' || !inputs.publish
-        with:
-          name: OpenWrt-Control-Center-v${{ env.VERSION }}-apk
-          path: ${{ runner.temp }}/apk/
-          if-no-files-found: error
+          if [ -f "$PROJECT/RELEASE_NOTES.md" ]; then
+            cp "$PROJECT/RELEASE_NOTES.md" "$NOTES"
+          else
+            echo "OpenWrt Control Center $TAG" > "$NOTES"
+          fi
 
-      - name: Keep the build logs (only when something failed)
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: build-logs
-          path: ${{ runner.temp }}/logs/
-          if-no-files-found: ignore
+          {
+            echo
+            echo "## SHA-256 Checksum"
+            echo '```'
+            cat "$RUNNER_TEMP/apk/SHA256SUMS.txt"
+            echo '```'
+          } >> "$NOTES"
+
+          gh release create "$TAG" \
+            "$RUNNER_TEMP"/apk/*.apk \
+            "$RUNNER_TEMP/apk/SHA256SUMS.txt" \
+            --title "OpenWrt Control Center $TAG" \
+            --notes-file "$NOTES" \
+            --target "$GITHUB_SHA"
+
+          echo "GitHub Release published successfully: $TAG"
