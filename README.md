@@ -8,7 +8,7 @@ The application includes router connectivity monitoring, WAN status detection, n
 
 Download Latest APK
 
-""Download Latest APK" (https://img.shields.io/badge/Download-Latest%20APK-brightgreen?style=for-the-badge&logo=android)" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+[![Download Latest APK](https://img.shields.io/badge/Download-Latest%20APK-brightgreen?style=for-the-badge&logo=android)](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
 
 Current Version: v5.5.2
 
