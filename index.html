@@ -68,6 +68,12 @@
     details p{color:var(--muted);font-size:14px;margin-bottom:0}
     footer{padding:30px 0 45px;border-top:1px solid #ffffff14;color:var(--muted);font-size:13px}
     footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+    .release-card{min-width:0}
+    .release-card .release-date{font-size:12px;color:var(--muted);margin:5px 0 12px}
+    .release-card .release-notes{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font:13px/1.65 inherit;max-height:260px;overflow:auto;margin:12px 0}
+    .release-card .asset-link{display:inline-flex;margin-top:10px}
+    .api-status{font-size:12px;color:var(--muted);margin-top:12px}
     @media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0 40px;gap:32px}.device{max-width:470px}.grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:560px){.wrap{width:min(100% - 28px,1100px)}.navlinks{display:none}.hero{padding-top:45px}.grid,.release,.faq{grid-template-columns:1fr}.downloadband{align-items:flex-start;flex-direction:column}.card{padding:19px}}
   </style>
@@ -111,10 +117,10 @@
       <h1>Your OpenWrt router.<br><span class="gradient">At your fingertips.</span></h1>
       <p class="lead">Monitor and manage your OpenWrt router from your Android device. Get clearer internet status, WAN information and network traffic insights — including improved detection for Wi-Fi client (repeater) uplinks.</p>
       <div class="actions">
-        <a class="btn primary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">↓ Download latest APK</a>
+        <a class="btn primary" id="hero-download" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">↓ Download latest APK</a>
         <a class="btn secondary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-">View source code ↗</a>
       </div>
-      <div class="small">Latest release: <strong>v5.5.2</strong> · Free download · Android</div>
+      <div class="small">Latest release: <strong id="hero-version">Loading…</strong> · Free download · Android</div>
     </div>
     <aside class="device" aria-label="Illustrative router connection status">
       <svg class="routericon" viewBox="0 0 260 170" role="img" aria-label="Router illustration">
@@ -159,33 +165,8 @@
         <h2>What's new</h2>
         <p>Recent changes from the two latest documented releases.</p>
       </div>
-      <div class="release">
-        <article class="card">
-          <div class="version">Latest release · v5.5.2</div>
-          <h3>More accurate upstream detection</h3>
-          <ul>
-            <li>Internet status follows the system's default route.</li>
-            <li>WAN address detection follows the active upstream.</li>
-            <li>Traffic monitoring follows the default-route connection.</li>
-            <li>Supports Wi-Fi client (repeater) uplink detection.</li>
-            <li>VPN tunnels are excluded from upstream identification.</li>
-          </ul>
-          <p class="small">Tested successfully on real OpenWrt routers.</p>
-          <a class="btn primary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/tag/v5.5.2">View v5.5.2 release ↗</a>
-        </article>
-        <article class="card">
-          <div class="version">Previous release · v5.5.1</div>
-          <h3>Navigation and personalization</h3>
-          <ul>
-            <li>Unified phone and in-app Back navigation.</li>
-            <li>New Theme and Language section.</li>
-            <li>Light and Dark theme variants.</li>
-            <li>10 bundled fonts and Bengali font handling.</li>
-            <li>App Security settings with PIN and biometric options.</li>
-            <li>Family device list integration.</li>
-          </ul>
-          <a class="btn secondary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/tag/v5.5.1">View v5.5.1 release ↗</a>
-        </article>
+      <div id="release-list" class="release" aria-live="polite">
+        <article class="card"><div class="version">Loading releases…</div><h3>Checking GitHub Releases</h3><p class="muted">The latest versions and release notes will appear here automatically.</p></article>
       </div>
     </div>
   </section>
@@ -197,7 +178,7 @@
           <h2>Get OpenWrt Control Center</h2>
           <p>Download the latest Android APK from the project's official GitHub Releases.</p>
         </div>
-        <a class="btn primary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">↓ Download APK</a>
+        <a class="btn primary" id="bottom-download" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">↓ Download APK</a>
       </div>
     </div>
   </section>
@@ -221,5 +202,132 @@
     <div><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-">GitHub Repository</a> · <a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues">Report an issue</a> · <a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases">All releases</a></div>
   </div>
 </footer>
+
+<script>
+(() => {
+  const owner = "mehedihasanrabbi4521-source";
+  const repo = "OPenWrt-";
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/releases?per_page=8`;
+  const releaseBase = `https://github.com/${owner}/${repo}/releases`;
+  const fallbackLatest = `${releaseBase}/latest`;
+
+  const versionEl = document.getElementById("hero-version");
+  const releaseList = document.getElementById("release-list");
+  const statusEl = document.createElement("p");
+  statusEl.className = "api-status";
+  statusEl.setAttribute("role", "status");
+  releaseList.insertAdjacentElement("afterend", statusEl);
+
+  function formatDate(value) {
+    if (!value) return "Date not available";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Date not available";
+    return new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" }).format(date);
+  }
+
+  function makeReleaseCard(release, index) {
+    const card = document.createElement("article");
+    card.className = "card release-card";
+
+    const label = document.createElement("div");
+    label.className = "version";
+    label.textContent = index === 0 ? `Latest release · ${release.tag_name}` : release.tag_name || "Release";
+    card.appendChild(label);
+
+    const heading = document.createElement("h3");
+    heading.textContent = release.name || release.tag_name || "Release notes";
+    card.appendChild(heading);
+
+    const date = document.createElement("div");
+    date.className = "release-date";
+    date.textContent = `Published ${formatDate(release.published_at)}`;
+    card.appendChild(date);
+
+    const notes = document.createElement("p");
+    notes.className = "release-notes";
+    notes.textContent = (release.body || "No release notes were provided. Visit the release page for details.").trim();
+    card.appendChild(notes);
+
+    const releaseLink = document.createElement("a");
+    releaseLink.className = "btn secondary";
+    releaseLink.href = release.html_url || fallbackLatest;
+    releaseLink.target = "_blank";
+    releaseLink.rel = "noopener";
+    releaseLink.textContent = "View release ↗";
+    card.appendChild(releaseLink);
+
+    const apk = Array.isArray(release.assets)
+      ? release.assets.find(asset => /\.apk$/i.test(asset.name || ""))
+      : null;
+
+    if (apk && apk.browser_download_url) {
+      const apkLink = document.createElement("a");
+      apkLink.className = "btn primary asset-link";
+      apkLink.href = apk.browser_download_url;
+      apkLink.textContent = `↓ Download APK${Number.isFinite(apk.download_count) ? ` · ${apk.download_count.toLocaleString()} downloads` : ""}`;
+      apkLink.target = "_blank";
+      apkLink.rel = "noopener";
+      card.appendChild(apkLink);
+    } else if (index === 0) {
+      const noApk = document.createElement("p");
+      noApk.className = "small";
+      noApk.textContent = "No APK asset was found in this release. Open the release page to see available files.";
+      card.appendChild(noApk);
+    }
+
+    return card;
+  }
+
+  async function loadReleases() {
+    try {
+      const response = await fetch(apiUrl, {
+        headers: { "Accept": "application/vnd.github+json" },
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      const releases = await response.json();
+      const published = releases.filter(item => !item.draft && !item.prerelease);
+
+      if (!published.length) throw new Error("No published releases were found.");
+
+      const latest = published[0];
+      versionEl.textContent = latest.tag_name || latest.name || "Latest";
+      const latestApk = Array.isArray(latest.assets)
+        ? latest.assets.find(asset => /\.apk$/i.test(asset.name || ""))
+        : null;
+      const downloadUrl = latestApk?.browser_download_url || latest.html_url || fallbackLatest;
+
+      ["hero-download", "bottom-download"].forEach(id => {
+        const button = document.getElementById(id);
+        if (button) button.href = downloadUrl;
+      });
+
+      releaseList.replaceChildren(...published.slice(0, 6).map(makeReleaseCard));
+      statusEl.textContent = `Release information loaded from GitHub · Updated ${new Date().toLocaleString()}`;
+    } catch (error) {
+      console.error("Unable to load GitHub releases:", error);
+      versionEl.textContent = "See GitHub Releases";
+      statusEl.textContent = "Live release information could not be loaded. The download links still open the GitHub Releases page.";
+      releaseList.innerHTML = "";
+      const card = document.createElement("article");
+      card.className = "card";
+      const heading = document.createElement("h3");
+      heading.textContent = "View the latest release on GitHub";
+      const paragraph = document.createElement("p");
+      paragraph.className = "muted";
+      paragraph.textContent = "GitHub's release service may be temporarily unavailable. Use the official Releases page to see the latest version and APK.";
+      const link = document.createElement("a");
+      link.className = "btn primary";
+      link.href = fallbackLatest;
+      link.textContent = "Open GitHub Releases ↗";
+      card.append(heading, paragraph, link);
+      releaseList.appendChild(card);
+    }
+  }
+
+  loadReleases();
+})();
+</script>
+
 </body>
 </html>
