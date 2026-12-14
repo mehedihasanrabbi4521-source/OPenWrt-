@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#07111f">
   <meta name="description" content="OpenWrt Control Center is a free Android app for OpenWrt router management, internet status, WAN address and network traffic monitoring, with improved Wi-Fi repeater upstream detection.">
   <meta name="keywords" content="OpenWrt Android app, OpenWrt APK download, OpenWrt router manager, network monitoring, WAN status, Wi-Fi repeater, OpenWrt Control Center">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OpenWrt Control Center | Free Android App">
+  <meta name="twitter:description" content="A free Android companion for monitoring and managing OpenWrt routers. Download the latest release.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OpenWrt Control Center — OpenWrt management on Android">
   <meta property="og:description" content="A free Android companion for monitoring and managing OpenWrt routers. Download the latest release.">
@@ -77,7 +80,7 @@
     @media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0 40px;gap:32px}.device{max-width:470px}.grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:560px){.wrap{width:min(100% - 28px,1100px)}.navlinks{display:none}.hero{padding-top:45px}.grid,.release,.faq{grid-template-columns:1fr}.downloadband{align-items:flex-start;flex-direction:column}.card{padding:19px}}
   </style>
-  <script type="application/ld+json">
+  <script id="software-schema" type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"SoftwareApplication",
@@ -87,7 +90,7 @@
     "description":"A free Android application for OpenWrt router management and network monitoring, including default-route-based internet and WAN detection.",
     "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
     "downloadUrl":"https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest",
-    "softwareVersion":"5.5.2"
+    "softwareVersion":""
   }
   </script>
 </head>
@@ -133,7 +136,7 @@
       <div class="mocksub">OpenWrt connection overview</div>
       <div class="status">
         <div class="statusrow"><span>Application</span><strong>Android</strong></div>
-        <div class="statusrow"><span>Latest version</span><strong>v5.5.2</strong></div>
+        <div class="statusrow"><span>Latest version</span><strong id="device-version">Loading…</strong></div>
         <div class="statusrow"><span>Upstream detection</span><span class="pill">Improved</span></div>
       </div>
     </aside>
@@ -163,7 +166,7 @@
     <div class="wrap">
       <div class="sectionhead">
         <h2>What's new</h2>
-        <p>Recent changes from the two latest documented releases.</p>
+        <p>All published releases, version details and changelogs are loaded directly from GitHub.</p>
       </div>
       <div id="release-list" class="release" aria-live="polite">
         <article class="card"><div class="version">Loading releases…</div><h3>Checking GitHub Releases</h3><p class="muted">The latest versions and release notes will appear here automatically.</p></article>
@@ -188,8 +191,8 @@
       <div class="sectionhead"><h2>Frequently asked questions</h2></div>
       <div class="faq">
         <details><summary>Is the app free?</summary><p>Yes. OpenWrt Control Center is free to download from GitHub Releases.</p></details>
-        <details><summary>Does it work with Wi-Fi repeater uplinks?</summary><p>Version 5.5.2 improves upstream detection when the OpenWrt router uses a Wi-Fi client (repeater) connection.</p></details>
-        <details><summary>Does it count a VPN tunnel as the upstream?</summary><p>No. Version 5.5.2 excludes VPN tunnels from upstream connection identification.</p></details>
+        <details><summary>Does it work with Wi-Fi repeater uplinks?</summary><p>Wi-Fi client (repeater) upstream detection is supported. Check the latest release notes for improvements and compatibility details.</p></details>
+        <details><summary>How does upstream detection work?</summary><p>Check the latest release notes for current details about default-route detection, Wi-Fi client uplinks and VPN handling.</p></details>
         <details><summary>Where can I get the source code?</summary><p>The source code and issue tracker are available in the project's GitHub repository.</p></details>
       </div>
     </div>
@@ -205,33 +208,86 @@
 
 <script>
 (() => {
+  "use strict";
   const owner = "mehedihasanrabbi4521-source";
   const repo = "OPenWrt-";
-  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/releases?per_page=8`;
+  const apiBase = `https://api.github.com/repos/${owner}/${repo}/releases`;
   const releaseBase = `https://github.com/${owner}/${repo}/releases`;
   const fallbackLatest = `${releaseBase}/latest`;
+  const perPage = 100;
 
   const versionEl = document.getElementById("hero-version");
+  const deviceVersionEl = document.getElementById("device-version");
   const releaseList = document.getElementById("release-list");
   const statusEl = document.createElement("p");
   statusEl.className = "api-status";
   statusEl.setAttribute("role", "status");
   releaseList.insertAdjacentElement("afterend", statusEl);
 
+  const setMeta = (selector, value, attribute = "content") => {
+    const element = document.querySelector(selector);
+    if (element && value) element.setAttribute(attribute, value);
+  };
+
+  function plainText(markdown) {
+    return String(markdown || "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+      .replace(/^\s*[-*+]\s+/gm, "")
+      .replace(/^\s*\d+\.\s+/gm, "")
+      .replace(/[>*_~]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   function formatDate(value) {
     if (!value) return "Date not available";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "Date not available";
-    return new Intl.DateTimeFormat(undefined, { year: "numeric", month: "short", day: "numeric" }).format(date);
+    return new Intl.DateTimeFormat(undefined, {
+      year: "numeric", month: "short", day: "numeric"
+    }).format(date);
   }
 
-  function makeReleaseCard(release, index) {
+  function updateMetadata(latest) {
+    const version = latest.tag_name || latest.name || "Latest release";
+    const notes = plainText(latest.body);
+    const description = (notes || "A free Android application for OpenWrt router management and network monitoring.").slice(0, 155);
+    document.title = `OpenWrt Control Center ${version} | Free Android App`;
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', `OpenWrt Control Center ${version}`);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[name="twitter:title"]', `OpenWrt Control Center ${version}`);
+    setMeta('meta[name="twitter:description"]', description);
+
+    const schema = document.getElementById("software-schema");
+    if (schema) {
+      try {
+        const data = JSON.parse(schema.textContent);
+        data.softwareVersion = version;
+        data.description = description;
+        const apk = (latest.assets || []).find(asset => /\.apk$/i.test(asset.name || ""));
+        data.downloadUrl = apk?.browser_download_url || latest.html_url || fallbackLatest;
+        schema.textContent = JSON.stringify(data);
+      } catch (error) {
+        console.warn("Could not update software metadata", error);
+      }
+    }
+  }
+
+  function makeReleaseCard(release, index, stableLatest) {
     const card = document.createElement("article");
     card.className = "card release-card";
 
     const label = document.createElement("div");
     label.className = "version";
-    label.textContent = index === 0 ? `Latest release · ${release.tag_name}` : release.tag_name || "Release";
+    const tags = [];
+    if (release.id === stableLatest?.id) tags.push("Latest stable");
+    if (release.prerelease) tags.push("Pre-release");
+    label.textContent = `${tags.length ? tags.join(" · ") + " · " : ""}${release.tag_name || "Release"}`;
     card.appendChild(label);
 
     const heading = document.createElement("h3");
@@ -252,7 +308,7 @@
     releaseLink.className = "btn secondary";
     releaseLink.href = release.html_url || fallbackLatest;
     releaseLink.target = "_blank";
-    releaseLink.rel = "noopener";
+    releaseLink.rel = "noopener noreferrer";
     releaseLink.textContent = "View release ↗";
     card.appendChild(releaseLink);
 
@@ -260,68 +316,89 @@
       ? release.assets.find(asset => /\.apk$/i.test(asset.name || ""))
       : null;
 
-    if (apk && apk.browser_download_url) {
+    if (apk?.browser_download_url) {
       const apkLink = document.createElement("a");
       apkLink.className = "btn primary asset-link";
       apkLink.href = apk.browser_download_url;
-      apkLink.textContent = `↓ Download APK${Number.isFinite(apk.download_count) ? ` · ${apk.download_count.toLocaleString()} downloads` : ""}`;
       apkLink.target = "_blank";
-      apkLink.rel = "noopener";
+      apkLink.rel = "noopener noreferrer";
+      apkLink.textContent = `↓ Download APK${Number.isFinite(apk.download_count) ? ` · ${apk.download_count.toLocaleString()} downloads` : ""}`;
       card.appendChild(apkLink);
-    } else if (index === 0) {
+    } else {
       const noApk = document.createElement("p");
       noApk.className = "small";
-      noApk.textContent = "No APK asset was found in this release. Open the release page to see available files.";
+      noApk.textContent = "No APK asset attached to this release.";
       card.appendChild(noApk);
     }
 
     return card;
   }
 
-  async function loadReleases() {
-    try {
-      const response = await fetch(apiUrl, {
+  async function fetchAllPublishedReleases() {
+    const all = [];
+    for (let page = 1; ; page += 1) {
+      const url = `${apiBase}?per_page=${perPage}&page=${page}`;
+      const response = await fetch(url, {
         headers: { "Accept": "application/vnd.github+json" },
         cache: "no-store"
       });
       if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-      const releases = await response.json();
-      const published = releases.filter(item => !item.draft && !item.prerelease);
+      const batch = await response.json();
+      if (!Array.isArray(batch)) throw new Error("Unexpected GitHub API response");
+      all.push(...batch.filter(item => !item.draft && item.published_at));
+      if (batch.length < perPage) break;
+    }
+    return all;
+  }
 
-      if (!published.length) throw new Error("No published releases were found.");
+  function showFallback(error) {
+    console.error("Unable to load GitHub releases:", error);
+    if (versionEl) versionEl.textContent = "See GitHub Releases";
+    if (deviceVersionEl) deviceVersionEl.textContent = "See releases";
+    statusEl.textContent = "Live release information could not be loaded. Please use the official GitHub Releases page.";
+    releaseList.replaceChildren();
+    const card = document.createElement("article");
+    card.className = "card";
+    const heading = document.createElement("h3");
+    heading.textContent = "View releases on GitHub";
+    const paragraph = document.createElement("p");
+    paragraph.className = "muted";
+    paragraph.textContent = "GitHub's release service may be temporarily unavailable or its API rate limit may have been reached.";
+    const link = document.createElement("a");
+    link.className = "btn primary";
+    link.href = fallbackLatest;
+    link.textContent = "Open GitHub Releases ↗";
+    card.append(heading, paragraph, link);
+    releaseList.appendChild(card);
+    ["hero-download", "bottom-download"].forEach(id => {
+      const button = document.getElementById(id);
+      if (button) button.href = fallbackLatest;
+    });
+  }
 
-      const latest = published[0];
-      versionEl.textContent = latest.tag_name || latest.name || "Latest";
-      const latestApk = Array.isArray(latest.assets)
-        ? latest.assets.find(asset => /\.apk$/i.test(asset.name || ""))
-        : null;
-      const downloadUrl = latestApk?.browser_download_url || latest.html_url || fallbackLatest;
+  async function loadReleases() {
+    try {
+      const releases = await fetchAllPublishedReleases();
+      if (!releases.length) throw new Error("No published releases were found.");
 
+      // GitHub's latest stable release excludes prereleases; use that for the primary APK button.
+      const stableLatest = releases.find(item => !item.prerelease) || releases[0];
+      const version = stableLatest.tag_name || stableLatest.name || "Latest";
+      if (versionEl) versionEl.textContent = version;
+      if (deviceVersionEl) deviceVersionEl.textContent = version;
+      updateMetadata(stableLatest);
+
+      const latestApk = (stableLatest.assets || []).find(asset => /\.apk$/i.test(asset.name || ""));
+      const downloadUrl = latestApk?.browser_download_url || stableLatest.html_url || fallbackLatest;
       ["hero-download", "bottom-download"].forEach(id => {
         const button = document.getElementById(id);
         if (button) button.href = downloadUrl;
       });
 
-      releaseList.replaceChildren(...published.slice(0, 6).map(makeReleaseCard));
-      statusEl.textContent = `Release information loaded from GitHub · Updated ${new Date().toLocaleString()}`;
+      releaseList.replaceChildren(...releases.map((release, index) => makeReleaseCard(release, index, stableLatest)));
+      statusEl.textContent = `${releases.length} published release${releases.length === 1 ? "" : "s"} loaded directly from GitHub · Updated ${new Date().toLocaleString()}.`;
     } catch (error) {
-      console.error("Unable to load GitHub releases:", error);
-      versionEl.textContent = "See GitHub Releases";
-      statusEl.textContent = "Live release information could not be loaded. The download links still open the GitHub Releases page.";
-      releaseList.innerHTML = "";
-      const card = document.createElement("article");
-      card.className = "card";
-      const heading = document.createElement("h3");
-      heading.textContent = "View the latest release on GitHub";
-      const paragraph = document.createElement("p");
-      paragraph.className = "muted";
-      paragraph.textContent = "GitHub's release service may be temporarily unavailable. Use the official Releases page to see the latest version and APK.";
-      const link = document.createElement("a");
-      link.className = "btn primary";
-      link.href = fallbackLatest;
-      link.textContent = "Open GitHub Releases ↗";
-      card.append(heading, paragraph, link);
-      releaseList.appendChild(card);
+      showFallback(error);
     }
   }
 
