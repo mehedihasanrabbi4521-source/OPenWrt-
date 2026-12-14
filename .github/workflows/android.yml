@@ -136,6 +136,10 @@ jobs:
           if [ -n "$KS" ]; then
             mkdir -p "$HOME/.android"
             printf '%s' "$KS" | base64 -d > "$HOME/.android/debug.keystore"
+            # GitHub runners set XDG_CONFIG_HOME, and the Android Gradle plugin would then ignore ~/.android
+            # and sign with a new random key. ANDROID_USER_HOME takes priority over both.
+            echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+            echo "SIGN_KEY=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
             echo "Signing with the provided key."
           else
             echo "No signing key provided - Gradle makes a new debug key for this run."
@@ -170,6 +174,16 @@ jobs:
           echo "$INFO"
           grep -q "package: name='com.openwrt.controlcenter'" <<<"$INFO" || { echo "::error::APK package id is not com.openwrt.controlcenter"; exit 1; }
           grep -q "versionCode='$CODE'" <<<"$INFO" && grep -q "versionName='$VERSION'" <<<"$INFO" || { echo "::error::APK version is not $VERSION ($CODE)"; exit 1; }
+          # if a key was provided, the APK must really carry it (otherwise updates cannot install over the old app)
+          if [ -n "${SIGN_KEY:-}" ]; then
+            SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+            CERTS=$("$SIGNER" verify --print-certs "$A")
+            KEYS=$(keytool -list -v -keystore "$SIGN_KEY" -storepass android -alias androiddebugkey)
+            GOT=$(sed -n 's/.*certificate SHA-256 digest: *//p' <<<"$CERTS" | sed -n 1p | tr -d ': \r' | tr 'A-F' 'a-f')
+            WANT=$(sed -n 's/.*SHA256: *//p' <<<"$KEYS" | sed -n 1p | tr -d ': \r' | tr 'A-F' 'a-f')
+            [ -n "$WANT" ] && [ "$GOT" = "$WANT" ] || { echo "::error::The APK was NOT signed with your key (APK $GOT, key $WANT)"; exit 1; }
+            echo "Signed with your key. Certificate SHA-256: $GOT"
+          fi
           echo "APK validated: $(du -h "$A" | cut -f1)"
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
