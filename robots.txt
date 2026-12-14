@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mehedihasanrabbi4521-source.github.io/OPenWrt-/sitemap.xml
