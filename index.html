@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071321">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Download OpenWrt Control Center, a free Android app for managing and monitoring OpenWrt routers. Check internet status, WAN details, network traffic and Wi-Fi repeater uplinks.">
+  <meta name="keywords" content="OpenWrt Control Center, OpenWrt Android app, OpenWrt APK, OpenWrt router manager, router monitoring, WAN status, Wi-Fi repeater, network traffic">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="OpenWrt Control Center">
+  <link rel="canonical" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/">
+  <link rel="icon" href="https://raw.githubusercontent.com/mehedihasanrabbi4521-source/OPenWrt-/main/www/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="preconnect" href="https://github.com" crossorigin>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenWrt Control Center">
+  <meta property="og:url" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/">
+  <meta property="og:title" content="OpenWrt Control Center — Manage Your Router from Android">
+  <meta property="og:description" content="A free Android companion for OpenWrt router management, connection status and network monitoring. Explore the latest APK and previous releases.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/mehedihasanrabbi4521-source/OPenWrt-/main/www/favicon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="OpenWrt Control Center — Android App">
+  <meta name="twitter:description" content="Manage and monitor your OpenWrt router from Android. Download the latest APK and browse previous releases.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/mehedihasanrabbi4521-source/OPenWrt-/main/www/favicon.png">
+  <title>OpenWrt Control Center | Free Android App for OpenWrt Routers</title>
+
+  <script type="application/ld+json" id="site-schema">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"WebSite",
+        "@id":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/#website",
+        "url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/",
+        "name":"OpenWrt Control Center",
+        "description":"Official website for the OpenWrt Control Center Android application."
+      },
+      {
+        "@type":"SoftwareApplication",
+        "@id":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/#application",
+        "name":"OpenWrt Control Center",
+        "applicationCategory":"UtilitiesApplication",
+        "operatingSystem":"Android",
+        "description":"A free Android application for managing and monitoring OpenWrt routers, including internet status, WAN information, network traffic and Wi-Fi client uplink detection.",
+        "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+        "downloadUrl":"https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest",
+        "installUrl":"https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#06111f;--surface:#0d1b2d;--surface2:#11243a;--line:#233a55;
+      --text:#f2f7ff;--muted:#a9bbd0;--blue:#66a5ff;--mint:#54e0bd;
+      --purple:#a99aff;--shadow:0 24px 70px #0006;--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:
+      radial-gradient(ellipse at 82% -8%,#17416c 0,transparent 38%),
+      radial-gradient(ellipse at -8% 34%,#103b42 0,transparent 34%),var(--bg);
+      color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+    .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:#071321df;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff14}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em}
+    .brandmark{width:40px;height:40px;display:block;flex:none}
+    .navlinks{display:flex;align-items:center;gap:25px;color:var(--muted);font-size:14px}
+    .navlinks a:hover,.textlink:hover{color:var(--mint)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 17px;border:1px solid transparent;border-radius:13px;font-weight:750;font-size:14px;transition:transform .18s ease,filter .18s ease,border-color .18s ease}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .btn.primary{color:#04151d;background:linear-gradient(110deg,#70aaff,#55e0bd);box-shadow:0 12px 32px #43bca633}
+    .btn.secondary{background:#ffffff08;border-color:var(--line);color:var(--text)}
+    .hero{padding:82px 0 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid #54e0bd55;border-radius:99px;background:#54e0bd0e;color:#9af3dc;font-size:12px;font-weight:800;letter-spacing:.055em}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+    h1{font-size:clamp(42px,6.1vw,70px);line-height:1.035;letter-spacing:-.06em;margin:23px 0 20px}
+    .gradient{background:linear-gradient(100deg,#80b5ff,#59e5c2 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:650px;color:var(--muted);font-size:18px;line-height:1.7}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 14px}
+    .microcopy{font-size:13px;color:var(--muted)}
+    .microcopy strong{color:var(--text)}
+    .visual{position:relative;padding:30px;border:1px solid #5d8bb455;border-radius:30px;background:linear-gradient(145deg,#142b47,#0b1829 72%);box-shadow:var(--shadow);overflow:hidden}
+    .visual:before{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-100px;background:#438cff35;filter:blur(55px);border-radius:50%}
+    .router{width:min(100%,290px);display:block;margin:4px auto 20px;position:relative}
+    .visual-title{text-align:center;font-size:21px;font-weight:850;letter-spacing:-.03em;position:relative}
+    .visual-sub{text-align:center;color:var(--muted);font-size:13px;position:relative}
+    .statusbox{margin-top:24px;padding:15px 17px;border:1px solid var(--line);border-radius:16px;background:#071321c9;position:relative}
+    .statusrow{display:flex;justify-content:space-between;gap:14px;padding:7px 0;color:var(--muted);font-size:13px}
+    .statusrow strong{color:var(--text)}
+    .tag{display:inline-flex;padding:3px 9px;border-radius:99px;background:#54e0bd1c;color:#8ff0d6;font-size:11px;font-weight:800}
+    section{padding:62px 0}
+    .sectionhead{max-width:700px;margin-bottom:28px}
+    h2{font-size:clamp(29px,4vw,40px);line-height:1.13;letter-spacing:-.045em;margin:0 0 12px}
+    .sectionhead p,.muted{color:var(--muted);margin:0}
+    .featuregrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .card{min-width:0;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#13263dee,#0c1929ee)}
+    .iconbox{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#438cff1b;color:#91bdff;font-size:20px;margin-bottom:15px}
+    .card h3{font-size:17px;line-height:1.35;margin:0 0 8px}
+    .card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+    .release-tools{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+    .release-tools p{font-size:13px;color:var(--muted);margin:0}
+    .releasegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .release-card{display:flex;flex-direction:column;align-items:flex-start}
+    .release-meta{font-size:12px;color:var(--muted);margin:5px 0 12px}
+    .release-notes{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font-size:13px;line-height:1.65;max-height:220px;overflow:auto;margin:0 0 16px;width:100%}
+    .release-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+    .release-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:850;color:#8ff0d6;margin-bottom:7px}
+    .release-empty{grid-column:1/-1}
+    .api-status{font-size:12px;color:var(--muted);margin:14px 0 0}
+    .downloadband{padding:34px;border:1px solid #438cff66;border-radius:24px;background:linear-gradient(110deg,#16385d,#12413f);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .downloadband h2{margin:0}
+    .downloadband p{color:#c4d7e9;margin:8px 0 0}
+    .faqgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    details{padding:18px 20px;border:1px solid var(--line);border-radius:15px;background:#ffffff06}
+    summary{font-weight:750;cursor:pointer}
+    details p{font-size:14px;color:var(--muted);margin:10px 0 0}
+    footer{padding:30px 0 44px;border-top:1px solid #ffffff14;color:var(--muted);font-size:13px}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .foot strong{color:var(--text)}
+    .footlinks{display:flex;flex-wrap:wrap;gap:15px}
+    .textlink{color:#c5d5e7}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:34px;padding:60px 0 48px}.visual{max-width:520px}.featuregrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.wrap{width:min(100% - 28px,1120px)}.nav{height:66px}.navlinks{display:none}.brand{font-size:14px}.brandmark{width:35px;height:35px}.nav>.btn{min-height:40px;padding:8px 12px;font-size:12px}.hero{padding-top:46px}h1{font-size:clamp(40px,12vw,56px)}.lead{font-size:16px}.featuregrid,.releasegrid,.faqgrid{grid-template-columns:1fr}.downloadband{align-items:flex-start;flex-direction:column;padding:25px}.card{padding:19px}.release-tools{align-items:flex-start;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="OpenWrt Control Center home">
+      <svg class="brandmark" viewBox="0 0 100 100" role="img" aria-label="OpenWrt Control Center logo">
+        <defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#438cff"/><stop offset="1" stop-color="#39d6b0"/></linearGradient></defs>
+        <rect x="8" y="46" width="84" height="34" rx="10" fill="#18243d" stroke="url(#brandGradient)" stroke-width="3"/>
+        <circle cx="26" cy="63" r="4" fill="#39d6b0"/><circle cx="40" cy="63" r="4" fill="#438cff"/><circle cx="54" cy="63" r="4" fill="#a99aff"/>
+        <path d="M30 36a28 28 0 0 1 40 0M38 27a16 16 0 0 1 24 0" fill="none" stroke="url(#brandGradient)" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span>OpenWrt Control Center</span>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#features">Features</a><a href="#releases">Releases</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn secondary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> FREE &amp; OPEN SOURCE · ANDROID</span>
+      <h1>Take control of your router.<br><span class="gradient">Wherever you are.</span></h1>
+      <p class="lead">Monitor and manage your OpenWrt router from your Android device. Check internet connectivity, WAN information and network traffic, with improved detection for Wi-Fi client (repeater) uplinks.</p>
+      <div class="actions">
+        <a class="btn primary" id="hero-download" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest" aria-label="Download the latest OpenWrt Control Center APK">↓ Download latest APK</a>
+        <a class="btn secondary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-">View source code ↗</a>
+      </div>
+      <p class="microcopy">Latest stable release: <strong id="hero-version">v5.5.2</strong> · Free Android download</p>
+      <noscript><p class="microcopy">JavaScript is disabled. The latest release page and the v5.5.2 release information remain available below.</p></noscript>
+    </div>
+    <aside class="visual" aria-label="Illustration of an OpenWrt router connection overview">
+      <svg class="router" viewBox="0 0 280 180" role="img" aria-label="Illustration of a wireless router">
+        <defs><linearGradient id="routerGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#438cff"/><stop offset="1" stop-color="#39d6b0"/></linearGradient></defs>
+        <path d="M86 68a54 54 0 0 1 108 0M108 47a32 32 0 0 1 64 0" fill="none" stroke="url(#routerGradient)" stroke-width="9" stroke-linecap="round"/>
+        <rect x="25" y="82" width="230" height="78" rx="23" fill="#101d30" stroke="url(#routerGradient)" stroke-width="4"/>
+        <circle cx="82" cy="121" r="9" fill="#39d6b0"/><circle cx="116" cy="121" r="9" fill="#438cff"/><circle cx="150" cy="121" r="9" fill="#a99aff"/>
+      </svg>
+      <div class="visual-title">Your network, at a glance</div>
+      <div class="visual-sub">OpenWrt connection overview</div>
+      <div class="statusbox">
+        <div class="statusrow"><span>Platform</span><strong>Android</strong></div>
+        <div class="statusrow"><span>Latest version</span><strong id="device-version">v5.5.2</strong></div>
+        <div class="statusrow"><span>Repeater uplink</span><span class="tag">Improved</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sectionhead">
+        <h2>Useful insight into your OpenWrt network</h2>
+        <p>Practical router information and everyday controls in a clean Android interface.</p>
+      </div>
+      <div class="featuregrid">
+        <article class="card"><div class="iconbox">⌁</div><h3>Internet connection status</h3><p>Checks the connection carrying the system default route for clearer upstream status.</p></article>
+        <article class="card"><div class="iconbox">⇄</div><h3>WAN information</h3><p>WAN address detection follows the active upstream connection.</p></article>
+        <article class="card"><div class="iconbox">▥</div><h3>Network traffic</h3><p>Traffic information follows the interface carrying the default route.</p></article>
+        <article class="card"><div class="iconbox">⌁</div><h3>Wi-Fi repeater uplink</h3><p>Improved handling when a Wi-Fi client connection provides the router's upstream.</p></article>
+        <article class="card"><div class="iconbox">◈</div><h3>VPN-aware detection</h3><p>VPN tunnels are not incorrectly treated as the upstream internet connection.</p></article>
+        <article class="card"><div class="iconbox">☼</div><h3>Personalized interface</h3><p>Theme and language settings, Light and Dark variants, and bundled font choices.</p></article>
+        <article class="card"><div class="iconbox">↶</div><h3>Consistent navigation</h3><p>Improved Back navigation across the device Back button and in-app navigation.</p></article>
+        <article class="card"><div class="iconbox">▣</div><h3>Application security</h3><p>App lock options include PIN and supported biometric authentication.</p></article>
+        <article class="card"><div class="iconbox">বাংলা</div><h3>Bengali typography</h3><p>Includes Bengali text display improvements and language-related options.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="releases">
+    <div class="wrap">
+      <div class="sectionhead">
+        <h2>Releases &amp; version history</h2>
+        <p>Browse the latest version and previous published versions. New GitHub releases are added here automatically; older releases remain listed.</p>
+      </div>
+      <div class="release-tools">
+        <p id="release-summary">Showing published releases from the official GitHub repository.</p>
+        <a class="textlink" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases">View all releases on GitHub ↗</a>
+      </div>
+      <div id="release-list" class="releasegrid" aria-live="polite">
+        <article class="card release-card">
+          <div class="release-label">Latest release · Static fallback</div>
+          <h3>OpenWrt Control Center v5.5.2</h3>
+          <p class="release-meta">Published release · Version v5.5.2</p>
+          <p class="release-notes">Internet status, WAN address and traffic detection follow the system default route, including Wi-Fi client/repeater uplinks. VPN tunnels are not treated as the upstream connection.</p>
+          <div class="release-actions">
+            <a class="btn primary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">Download / view latest release ↗</a>
+            <a class="btn secondary" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases">Version history ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="api-status" id="api-status" role="status">Release history will update automatically when GitHub is reachable. The latest release link remains available if the API cannot be reached.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="downloadband">
+        <div><h2>Ready to manage your router?</h2><p>Get the latest OpenWrt Control Center Android APK from the official GitHub release.</p></div>
+        <a class="btn primary" id="bottom-download" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">↓ Download latest APK</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sectionhead"><h2>Frequently asked questions</h2><p>Quick answers about the app and its downloads.</p></div>
+      <div class="faqgrid">
+        <details><summary>Is OpenWrt Control Center free?</summary><p>Yes. The app is free to download from the project's official GitHub Releases page.</p></details>
+        <details><summary>Does it support Wi-Fi repeater uplinks?</summary><p>The app includes improved detection when a Wi-Fi client connection is used as the router's upstream. Check release notes for version-specific details.</p></details>
+        <details><summary>Where can I download older versions?</summary><p>Open the Releases &amp; version history section on this website or visit the official GitHub Releases page to access previous published versions.</p></details>
+        <details><summary>Will new app versions appear here automatically?</summary><p>Yes. The website checks the public GitHub Releases API and displays published releases, including previous versions. If the API is temporarily unavailable, the built-in latest-release link still works.</p></details>
+        <details><summary>Where is the source code?</summary><p>The source code, issue tracker and release history are available in the project's GitHub repository.</p></details>
+        <details><summary>Is this an official OpenWrt project?</summary><p>No. OpenWrt Control Center is an independent third-party Android application and is not an official OpenWrt project.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>OpenWrt Control Center</strong><br>Independent third-party Android application. Not affiliated with or endorsed by the OpenWrt project.</div>
+    <div class="footlinks">
+      <a class="textlink" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-">GitHub repository</a>
+      <a class="textlink" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues">Report an issue</a>
+      <a class="textlink" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases">All releases</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const owner = "mehedihasanrabbi4521-source";
+  const repo = "OPenWrt-";
+  const apiBase = `https://api.github.com/repos/${owner}/${repo}/releases`;
+  const releaseBase = `https://github.com/${owner}/${repo}/releases`;
+  const fallbackLatest = `${releaseBase}/latest`;
+  const releaseList = document.getElementById("release-list");
+  const statusEl = document.getElementById("api-status");
+  const summaryEl = document.getElementById("release-summary");
+
+  function formatDate(value) {
+    if (!value) return "Publication date unavailable";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Publication date unavailable";
+    return `Published ${new Intl.DateTimeFormat(undefined, {
+      year: "numeric", month: "short", day: "numeric"
+    }).format(date)}`;
+  }
+
+  function safeExternalLink(url, text, className) {
+    const link = document.createElement("a");
+    link.className = className;
+    link.href = url;
+    link.textContent = text;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function makeReleaseCard(release, latestStable) {
+    const card = document.createElement("article");
+    card.className = "card release-card";
+
+    const label = document.createElement("div");
+    label.className = "release-label";
+    const isLatest = release.id === latestStable?.id;
+    label.textContent = isLatest ? "Latest stable release" : (release.prerelease ? "Pre-release" : "Previous release");
+    card.appendChild(label);
+
+    const heading = document.createElement("h3");
+    heading.textContent = release.name || release.tag_name || "GitHub release";
+    card.appendChild(heading);
+
+    const meta = document.createElement("p");
+    meta.className = "release-meta";
+    meta.textContent = `${release.tag_name || "Version not specified"} · ${formatDate(release.published_at)}`;
+    card.appendChild(meta);
+
+    const notes = document.createElement("p");
+    notes.className = "release-notes";
+    notes.textContent = (release.body || "No release notes were provided. Open the GitHub release page for details.").trim();
+    card.appendChild(notes);
+
+    const actions = document.createElement("div");
+    actions.className = "release-actions";
+    actions.appendChild(safeExternalLink(release.html_url || fallbackLatest, "Release details ↗", "btn secondary"));
+
+    const apk = Array.isArray(release.assets)
+      ? release.assets.find(asset => /\.apk$/i.test(asset.name || ""))
+      : null;
+
+    if (apk?.browser_download_url) {
+      const count = Number.isFinite(apk.download_count) ? ` · ${apk.download_count.toLocaleString()} downloads` : "";
+      actions.appendChild(safeExternalLink(apk.browser_download_url, `↓ Download APK${count}`, "btn primary"));
+    } else if (isLatest) {
+      actions.appendChild(safeExternalLink(fallbackLatest, "↓ Open latest release", "btn primary"));
+    }
+
+    card.appendChild(actions);
+    return card;
+  }
+
+  async function fetchAllReleases() {
+    const all = [];
+    for (let page = 1; page <= 20; page += 1) {
+      const response = await fetch(`${apiBase}?per_page=100&page=${page}`, {
+        headers: { "Accept": "application/vnd.github+json" },
+        cache: "no-store"
+      });
+      if (!response.ok) throw new Error(`GitHub API request failed (${response.status})`);
+      const batch = await response.json();
+      if (!Array.isArray(batch)) throw new Error("Unexpected GitHub API response");
+      all.push(...batch.filter(item => !item.draft && item.published_at));
+      if (batch.length < 100) break;
+    }
+    return all;
+  }
+
+  async function loadReleases() {
+    try {
+      const releases = await fetchAllReleases();
+      if (!releases.length) throw new Error("No published releases returned by GitHub.");
+
+      // The first non-prerelease entry is the latest stable release in GitHub's newest-first response.
+      const latestStable = releases.find(item => !item.prerelease) || releases[0];
+      const latestApk = (latestStable.assets || []).find(asset => /\.apk$/i.test(asset.name || ""));
+      const latestDownload = latestApk?.browser_download_url || latestStable.html_url || fallbackLatest;
+
+      document.getElementById("hero-version").textContent = latestStable.tag_name || latestStable.name || "Latest";
+      document.getElementById("device-version").textContent = latestStable.tag_name || latestStable.name || "Latest";
+      document.getElementById("hero-download").href = latestDownload;
+      document.getElementById("bottom-download").href = latestDownload;
+
+      // Display every published release returned by the paginated API; old versions are not discarded.
+      releaseList.replaceChildren(...releases.map(release => makeReleaseCard(release, latestStable)));
+      summaryEl.textContent = `${releases.length} published release${releases.length === 1 ? "" : "s"} loaded from GitHub. New releases and previous versions are shown automatically.`;
+      statusEl.textContent = `Release list last updated ${new Date().toLocaleString()}.`;
+    } catch (error) {
+      // Keep the static v5.5.2 fallback and working GitHub release links visible.
+      console.warn("Could not refresh GitHub release history:", error);
+      statusEl.textContent = "Live release history could not be refreshed right now. The latest-release and version-history links still work; try again later.";
+      document.getElementById("hero-download").href = fallbackLatest;
+      document.getElementById("bottom-download").href = fallbackLatest;
+    }
+  }
+
+  loadReleases();
+})();
+</script>
+</body>
+</html>
