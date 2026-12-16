@@ -1,8 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
-    <loc>https://mehedihasanrabbi4521-source.github.io/OPenWrt-/</loc>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/features.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/getting-started.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/compatibility.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/hotspot-management.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/payment-gateway.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/security.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/faq.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://mehedihasanrabbi4521-source.github.io/OpenWrt-/changelog.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
