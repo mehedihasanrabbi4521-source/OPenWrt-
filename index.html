@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6f1">
-  <meta name="description" content="Download OpenWrt Control Center, a free Android app for monitoring and managing OpenWrt routers. Check internet connectivity, WAN information, network traffic and Wi-Fi repeater uplinks.">
+  <meta name="theme-color" content="#f5f4eb">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore OpenWrt Control Center, a free Android app for OpenWrt router monitoring. Check internet connectivity, WAN details, network traffic and Wi-Fi repeater uplinks. Download the latest APK and view every release.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="OpenWrt Control Center">
   <link rel="canonical" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/">
@@ -14,14 +15,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenWrt Control Center">
   <meta property="og:url" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/">
-  <meta property="og:title" content="OpenWrt Control Center for Android | OpenWrt Router Manager">
+  <meta property="og:title" content="OpenWrt Control Center – OpenWrt Router Monitor for Android">
   <meta property="og:description" content="Monitor your OpenWrt router from Android. Check internet status, WAN information, network traffic and Wi-Fi repeater uplinks. Download the latest APK.">
   <meta property="og:image" content="https://raw.githubusercontent.com/mehedihasanrabbi4521-source/OPenWrt-/main/www/favicon.png">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="OpenWrt Control Center for Android">
+  <meta name="twitter:title" content="OpenWrt Control Center – OpenWrt Router Monitor for Android">
   <meta name="twitter:description" content="A free Android companion for OpenWrt router monitoring and management. Download the latest APK and browse version history.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/mehedihasanrabbi4521-source/OPenWrt-/main/www/favicon.png">
-  <title>OpenWrt Control Center for Android – Free OpenWrt Router Manager</title>
+  <title>OpenWrt Control Center – OpenWrt Router Monitor for Android</title>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -65,8 +66,22 @@
     ]
   }
   </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"Is OpenWrt Control Center free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The app is free to download from the project's GitHub Releases page."}},
+      {"@type":"Question","name":"Is this an official OpenWrt application?","acceptedAnswer":{"@type":"Answer","text":"No. OpenWrt Control Center is an independent third-party Android application and is not affiliated with or endorsed by the OpenWrt project."}},
+      {"@type":"Question","name":"Does it support Wi-Fi repeater uplinks?","acceptedAnswer":{"@type":"Answer","text":"The app includes improved detection when a Wi-Fi client connection is used as the router's upstream. Check release notes for version-specific details."}},
+      {"@type":"Question","name":"Where can I download older versions?","acceptedAnswer":{"@type":"Answer","text":"Use the Releases and version history section on this website or visit the project's GitHub Releases page."}},
+      {"@type":"Question","name":"Will new versions appear on this website automatically?","acceptedAnswer":{"@type":"Answer","text":"The website checks the public GitHub Releases API and displays published releases. If the API is temporarily unavailable, direct GitHub release links remain available."}}
+    ]
+  }
+  </script>
   <style>
-    :root{--ink:#14251f;--muted:#64736c;--paper:#f4f6f1;--white:#fff;--line:#dce4dc;--green:#b9f36a;--green-dark:#244d37;--dark:#10251d;--lime:#d6ff91;--shadow:0 24px 70px #1a39221c}
+    :root{--ink:#14251f;--muted:#64736c;--paper:#f4f6f1;--white:#fff;--line:#dce4dc;--green:#b9f36a;--green-dark:#244d37;--dark:#10251d;--lime:#d6ff91;--shadow:0 24px 70px #1a39221c;--card:#fff;--section:#eaf0e7;--stage:#dce8d8;--stage-note:#fff}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:90px}
     body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -77,7 +92,7 @@
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
     .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em}
     .brand-icon{width:39px;height:39px;border-radius:12px;background:var(--dark);display:grid;place-items:center;color:var(--lime);font-size:22px}
-    .navlinks{display:flex;gap:27px;color:#53645b;font-size:14px;font-weight:650}
+    .navlinks{display:flex;gap:27px;color:var(--muted);font-size:14px;font-weight:650}
     .navlinks a:hover{color:#2b754a}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;font-weight:800;font-size:14px;transition:transform .18s,box-shadow .18s}
     .btn:hover{transform:translateY(-2px)}
@@ -151,6 +166,53 @@
     @media(max-width:850px){.hero{grid-template-columns:1fr;gap:38px;padding:54px 0 60px}.stage{max-width:620px;width:100%;margin:auto}.features{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:600px){.wrap{width:min(100% - 30px,1160px)}.nav{height:66px}.navlinks{display:none}.brand{font-size:13px}.brand-icon{width:34px;height:34px}.nav>.btn{padding:10px 12px;font-size:12px}.hero{padding:43px 0 49px}h1{font-size:clamp(42px,12vw,57px)}.lead{font-size:16px}.stage{min-height:385px;padding:16px}.phone{width:218px}.screen{min-height:330px}.stage-note{right:9px;bottom:12px}.trustline .wrap{justify-content:flex-start;gap:10px 20px}section{padding:58px 0}.section-top,.release-head{align-items:flex-start;flex-direction:column}.features,.steps,.release-grid,.faq{grid-template-columns:1fr}.feature{min-height:0}.download-panel{padding:26px;align-items:flex-start;flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+    /* Premium visual refinement */
+    :root{
+      --ink:#17271e;--muted:#66766b;--paper:#f5f4eb;--white:#fffef8;
+      --line:#e0e3d5;--green:#a8d86b;--green-dark:#315b3d;--dark:#172d22;
+      --lime:#d7f2a4;--card:#fffef9;--section:#e9eee2;--stage:#e0e9d7;
+      --stage-note:#fffef8;--shadow:0 26px 80px #263e2919
+    }
+    body{letter-spacing:-.012em}
+    .top{background:color-mix(in srgb,var(--paper) 91%,transparent);border-color:var(--line)}
+    .brand-icon{background:linear-gradient(145deg,#1b3827,#294e35);color:#d7f2a4;box-shadow:0 7px 18px #24452a28}
+    .navlinks a{transition:color .2s}
+    .btn{border-radius:14px;letter-spacing:-.015em}
+    .btn.dark{background:linear-gradient(135deg,#1a3525,#294d34);box-shadow:0 10px 24px #193c252b}
+    .btn.lime{background:linear-gradient(110deg,#b9e783,#d4ed9d)}
+    .hero{padding-top:82px;padding-bottom:88px}
+    .kicker{background:color-mix(in srgb,var(--green) 13%,var(--paper));border-color:color-mix(in srgb,var(--green-dark) 22%,var(--line));border-radius:999px;padding:9px 15px}
+    h1{font-weight:850;line-height:1.01;letter-spacing:-.078em}
+    h1 em{background:linear-gradient(100deg,#527e4e,#87aa56 55%,#b2bd70);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .lead{font-size:18px;line-height:1.8}
+    .stage{border:1px solid color-mix(in srgb,var(--green-dark) 13%,var(--line));border-radius:34px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--green) 40%,var(--stage)),var(--stage) 67%);box-shadow:inset 0 1px #ffffff80,var(--shadow)}
+    .stage:before,.stage:after{border-color:color-mix(in srgb,var(--green-dark) 23%,transparent)}
+    .orb{background:radial-gradient(circle,#d9f3a5,#a9d47b);opacity:.62}
+    .phone{border:5px solid #26382c;background:#101b14;box-shadow:0 32px 65px #14291f55}
+    .screen{box-shadow:inset 0 0 0 1px #ffffff}
+    .stage-note{border:1px solid #ffffffa6;box-shadow:0 12px 35px #18332224;border-radius:999px;padding:12px 17px}
+    .trustline{border-color:var(--line);color:var(--muted)}
+    section{padding:88px 0}
+    .feature{background:var(--card);border-color:var(--line);border-radius:21px;padding:27px;box-shadow:0 8px 28px #17371b07;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .feature:hover{transform:translateY(-4px);box-shadow:0 18px 38px #17371b12;border-color:color-mix(in srgb,var(--green-dark) 28%,var(--line))}
+    .feature-icon{background:color-mix(in srgb,var(--green) 22%,var(--card));color:var(--green-dark);border-radius:14px}
+    .how{background:radial-gradient(circle at 88% 8%,#3b5b392f,transparent 32%),var(--dark)}
+    .step{border-color:#ffffff20;background:#ffffff08;border-radius:19px}
+    .release-section{background:var(--section)}
+    .release-card{background:var(--card);border-color:var(--line);border-radius:20px;box-shadow:0 8px 24px #17371b08}
+    .release-label{color:var(--green-dark)}
+    .release-notes{line-height:1.7}
+    .download-panel{background:linear-gradient(120deg,#d9edb6,#bfe08d 58%,#a9d37b);border:1px solid #9fc56e;border-radius:28px;box-shadow:0 18px 50px #5c87301b}
+    .download-panel .eyebrow{color:#456d3d}
+    details{background:var(--card);border-color:var(--line);border-radius:15px}
+    summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";font-size:22px;color:var(--green-dark);font-weight:500}
+    details[open] summary:after{content:"−"}
+    footer{background:#101d15}
+    @media(max-width:600px){.hero{padding-top:54px;padding-bottom:58px}section{padding:64px 0}.feature{padding:23px}.stage{border-radius:26px}}
+
   </style>
 </head>
 <body>
@@ -186,7 +248,7 @@
           <div class="metric"><small>Router platform</small><b>OpenWrt</b></div>
         </div>
       </div>
-      <div class="stage-note">Illustrative app preview</div>
+      <div class="stage-note">App interface concept</div>
     </div>
   </div>
   <div class="trustline"><div class="wrap"><span>Free to download</span><span>Android application</span><span>GitHub releases</span><span>Independent project</span></div></div>
@@ -205,6 +267,15 @@
         <article class="feature"><div class="feature-icon">▣</div><h3>Application security</h3><p>App lock options include PIN and supported biometric authentication.</p></article>
         <article class="feature"><div class="feature-icon">আ</div><h3>Bengali typography</h3><p>Includes Bengali text display improvements and language-related options.</p></article>
       </div>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="about-openwrt-monitoring">
+    <div class="wrap">
+      <div class="eyebrow">About the app</div>
+      <h2 id="about-openwrt-monitoring">OpenWrt router monitoring from your Android device.</h2>
+      <p class="section-intro">OpenWrt Control Center is an independent Android companion for people who use OpenWrt-powered routers. It brings key connection information into one place, including internet connectivity, WAN details, network traffic and upstream detection for Wi-Fi client or repeater setups. Browse the release notes before installing an update to review version-specific changes.</p>
     </div>
   </section>
 
