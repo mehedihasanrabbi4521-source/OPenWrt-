@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting Started – Connect OpenWrt Control Center to Your Router</title>
+<meta name="description" content="Learn how to prepare an OpenWrt router, connect securely from Android, check compatibility and start using OpenWrt Control Center.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/getting-started.html">
+<link rel="icon" type="image/png" href="assets/app-icon.png">
+<meta name="theme-color" content="#f5f4eb">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenWrt Control Center">
+<meta property="og:title" content="Getting Started – Connect OpenWrt Control Center to Your Router"><meta property="og:description" content="Learn how to install OpenWrt Control Center, connect an Android phone to an OpenWrt router, check compatibility and safely begin managing your network.">
+<meta property="og:url" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/getting-started.html"><meta property="og:image" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/assets/app-icon.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Getting Started – Connect OpenWrt Control Center to Your Router"><meta name="twitter:description" content="Learn how to install OpenWrt Control Center, connect an Android phone to an OpenWrt router, check compatibility and safely begin managing your network.">
+<link rel="preload" href="assets/site.css" as="style"><link rel="stylesheet" href="assets/site.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Getting Started – Connect OpenWrt Control Center to Your Router","description":"Learn how to prepare an OpenWrt router, connect securely from Android, check compatibility and start using OpenWrt Control Center.","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/getting-started.html","isPartOf":{"@type":"WebSite","name":"OpenWrt Control Center","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},{"@type":"ListItem","position":2,"name":"Getting Started – Connect OpenWrt Control Center to Your Router","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/getting-started.html"}]}}</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/app-icon.png" alt="" width="42" height="42"><span>OpenWrt Control Center<small>Independent Android companion</small></span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html" >Home</a><a href="features.html" >Features</a><a href="getting-started.html" aria-current=page>Getting started</a><a href="compatibility.html" >Compatibility</a><a href="hotspot-management.html">Hotspot management</a><a href="payment-gateway.html" >Payment gateway</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a><a href="changelog.html" >Releases</a></nav>
+<a class="nav-cta" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases" rel="noopener">Get the app ↗</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation">Menu</button>
+</div></header>
+<main id="main">
+<section class="wrap page-hero"><div class="crumb"><a href="index.html">Home</a> / Getting started</div><span class="eyebrow">Setup guide</span><h1>Get started with OpenWrt Control Center.</h1><p class="lead">Prepare your router, install the app from a published GitHub release and connect over your local network before enabling advanced features.</p></section>
+<section class="wrap section" style="padding-top:10px"><div class="content">
+<div class="notice"><strong>Before you begin:</strong> This is a router-management app, not a tool that installs OpenWrt onto a router. The Installation Center provides guidance for selected devices, but does not perform firmware flashing.</div>
+<h2>1. Check your router</h2><ul><li>Your device must already be running a compatible OpenWrt installation.</li><li>Have the router's management IP address and an account permitted to use the required ubus/SSH functions.</li><li>Keep a recent OpenWrt configuration backup before making changes.</li><li>Confirm that your phone can reach the router over the local network.</li></ul>
+<h2>2. Download the Android app</h2><p>Use the project's <a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases">GitHub Releases page</a>. Download the APK asset attached to a published release. Check the release notes and version before installing. Android may ask you to allow installation from the browser or file manager you used.</p>
+<h2>3. Connect to your router</h2><div class="steps">
+<div class="step"><h3>Join the router's network</h3><p>Connect your Android phone to the OpenWrt router's Wi-Fi or another network that can reach its management address.</p></div>
+<div class="step"><h3>Enter the router address</h3><p>Use the router's LAN IP address or the connection discovery option provided by the app.</p></div>
+<div class="step"><h3>Authenticate</h3><p>Sign in with a router account that has the permissions needed for the features you intend to use. Use a least-privilege account where your OpenWrt setup supports it.</p></div>
+<div class="step"><h3>Review the dashboard and compatibility status</h3><p>Confirm that the router information is correct. Read warnings before trying features that need extra packages or hardware support.</p></div>
+</div>
+<h2>4. Start with read-only checks</h2><p>Begin with Dashboard, Devices, Wi-Fi status, Usage, Health and diagnostic tools. Understand what each feature reads or changes before applying configuration changes.</p>
+<h2>5. Back up before configuration changes</h2><p>Use the backup/restore-point options where available. Review the before/after change preview and confirm that you have a recovery path. A router configuration mistake can interrupt connectivity and lock you out of remote management.</p>
+<h2>6. Enable advanced features only when required</h2><ul><li>Install optional packages only after checking available flash and RAM.</li><li>Remote access may require IPv6, VPN/overlay networking, relay hosting or third-party accounts.</li><li>Hotspot voucher features require a compatible captive portal setup.</li><li>Online payment features require a separately hosted payment backend with public HTTPS and provider credentials.</li></ul>
+<h2>Important safety notes</h2><ul><li>Do not run terminal commands you do not understand.</li><li>Do not expose SSH or router administration directly to the public Internet without a carefully designed security setup.</li><li>Do not share router passwords, API tokens, private keys or payment credentials in bug reports.</li><li>Firmware upgrades can permanently damage a device if the image or procedure is wrong. Follow official device-specific instructions.</li></ul>
+<p><a class="btn btn-primary" href="compatibility.html">Review compatibility & limitations →</a></p>
+</div></section></main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><div class="footer-brand">OpenWrt Control Center</div><p>An independent Android companion for managing OpenWrt routers. Not affiliated with or endorsed by the OpenWrt project.</p><p><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-" rel="noopener">Source code on GitHub ↗</a></p></div>
+<div><strong>Explore</strong><a href="features.html">Features</a><a href="getting-started.html">Getting started</a><a href="compatibility.html">Compatibility & limitations</a><a href="hotspot-management.html">Hotspot management</a><a href="changelog.html">Release history</a></div>
+<div><strong>Help & transparency</strong><a href="security.html">Security notes</a><a href="payment-gateway.html">Payment Gateway</a><a href="faq.html">Frequently asked questions</a><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues" rel="noopener">Report a bug / request a feature ↗</a></div>
+</div><div class="copyright"><span>© OpenWrt Control Center project. Independent third-party software.</span><span>Built for clarity, safety and informed use.</span></div>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWrt Control Center Payment Gateway – Hotspot Online Payments</title>
+<meta name="description" content="Learn how the optional payment backend connects supported payment providers to hotspot voucher sales, including setup, security and provider limitations.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/payment-gateway.html">
+<link rel="icon" type="image/png" href="assets/app-icon.png">
+<meta name="theme-color" content="#f5f4eb">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenWrt Control Center">
+<meta property="og:title" content="OpenWrt Control Center Payment Gateway – Hotspot Online Payments"><meta property="og:description" content="Learn how the OpenWrt Control Center v6.1.1 Payment Gateway works, supported provider adapters, hosted backend requirements, voucher fulfilment and testing limitations.">
+<meta property="og:url" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/payment-gateway.html"><meta property="og:image" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/assets/app-icon.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="OpenWrt Control Center Payment Gateway – Hotspot Online Payments"><meta name="twitter:description" content="Learn how the OpenWrt Control Center v6.1.1 Payment Gateway works, supported provider adapters, hosted backend requirements, voucher fulfilment and testing limitations.">
+<link rel="preload" href="assets/site.css" as="style"><link rel="stylesheet" href="assets/site.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenWrt Control Center Payment Gateway – Hotspot Online Payments","description":"Learn how the optional payment backend connects supported payment providers to hotspot voucher sales, including setup, security and provider limitations.","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/payment-gateway.html","isPartOf":{"@type":"WebSite","name":"OpenWrt Control Center","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},{"@type":"ListItem","position":2,"name":"OpenWrt Control Center Payment Gateway – Hotspot Online Payments","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/payment-gateway.html"}]}}</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/app-icon.png" alt="" width="42" height="42"><span>OpenWrt Control Center<small>Independent Android companion</small></span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html" >Home</a><a href="features.html" >Features</a><a href="getting-started.html" >Getting started</a><a href="compatibility.html" >Compatibility</a><a href="hotspot-management.html">Hotspot management</a><a href="payment-gateway.html" aria-current=page>Payment gateway</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a><a href="changelog.html" >Releases</a></nav>
+<a class="nav-cta" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases" rel="noopener">Get the app ↗</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation">Menu</button>
+</div></header>
+<main id="main">
+<section class="wrap page-hero"><div class="crumb"><a href="index.html">Home</a> / Payment Gateway</div><span class="eyebrow">v6.1.1 · Hotspot business tools</span><h1>Online payments for compatible OpenWrt hotspot voucher workflows.</h1><p class="lead">The Payment Gateway feature connects a hotspot owner's app to a separately hosted payment backend. Customers can open a public storefront, choose a package and complete checkout through a supported provider.</p></section>
+<section class="wrap section" style="padding-top:10px"><div class="content">
+<div class="notice red"><strong>Testing limitation:</strong> The v6.1.1 release notes state that provider adapters were mock-tested only. No real provider sandbox or live payment was processed. Do not advertise this as production-verified payment integration until each intended provider has been tested end-to-end.</div>
+<h2>How the workflow is designed</h2><div class="steps">
+<div class="step"><h3>Host the payment backend</h3><p>Deploy the included Node.js/SQLite backend on a publicly reachable server with HTTPS. The documented requirement is Node.js 22.13 or later.</p></div>
+<div class="step"><h3>Connect the app</h3><p>Register the hotspot owner in the backend and connect from Payment Gateway using its public HTTPS address.</p></div>
+<div class="step"><h3>Configure a payment provider</h3><p>Choose country, currency, provider and credentials. Keep Sandbox and Live credentials separate; test in sandbox before enabling live mode.</p></div>
+<div class="step"><h3>Configure packages and voucher stock</h3><p>Choose which hotspot packages can be sold online, set prices/currencies and reserve voucher codes in the backend fulfilment pool.</p></div>
+<div class="step"><h3>Publish the storefront</h3><p>Share the public store URL or QR code through messaging and social platforms supported by the app.</p></div>
+<div class="step"><h3>Verify orders and fulfil vouchers</h3><p>The backend is designed to verify payment server-to-server before settling an order and assigning a reserved voucher. Review the order ledger and audit trail.</p></div>
+</div>
+<h2>Provider adapters included in the source</h2><p>Stripe, PayPal, Paystack, Flutterwave, Razorpay, Mollie, SSLCommerz, aamarPay, bKash, ShurjoPay, Mercado Pago, Square and a Custom REST/JSON/XML adapter.</p>
+<h2>Not implemented as dedicated adapters</h2><p>Nagad, Rocket, Upay, PortWallet, 2Checkout/Verifone and Adyen are listed as not implemented in the source documentation. A custom adapter or aggregator may be an option, but must be assessed and tested separately.</p>
+<h2>Refund support differs by provider</h2><p>The source notes automated refund support for Stripe, PayPal, Paystack, Flutterwave, Razorpay, Mollie, Square, Mercado Pago and bKash. SSLCommerz, aamarPay and ShurjoPay refunds are recorded manually in the current implementation.</p>
+<h2>Backend security design</h2><ul><li>Gateway credentials are encrypted with AES-256-GCM using a server master key.</li><li>Webhooks use signature checks where supported and replay protection.</li><li>Order settlement requires server-side provider verification and is designed to be idempotent.</li><li>Hosted checkout means card/wallet details are entered on the provider's page, not stored by this backend.</li><li>Rate limits, CSP nonces, owner scoping, audit logs and an SSRF guard for custom provider URLs are documented.</li></ul>
+<h2>Operational responsibilities</h2><ul><li>You must operate and secure the backend host, domain, HTTPS, database backups and master key.</li><li>Keep the master key separate from database backups; losing it can make stored gateway credentials unrecoverable.</li><li>Use sandbox credentials until real end-to-end testing is complete.</li><li>Test payment success, failure, duplicate callbacks, late payments, voucher stock exhaustion and refunds for each provider.</li></ul>
+<p><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/tree/main/backend" rel="noopener">Review backend source and deployment guide on GitHub ↗</a></p>
+</div></section></main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><div class="footer-brand">OpenWrt Control Center</div><p>An independent Android companion for managing OpenWrt routers. Not affiliated with or endorsed by the OpenWrt project.</p><p><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-" rel="noopener">Source code on GitHub ↗</a></p></div>
+<div><strong>Explore</strong><a href="features.html">Features</a><a href="getting-started.html">Getting started</a><a href="compatibility.html">Compatibility & limitations</a><a href="hotspot-management.html">Hotspot management</a><a href="changelog.html">Release history</a></div>
+<div><strong>Help & transparency</strong><a href="security.html">Security notes</a><a href="payment-gateway.html">Payment Gateway</a><a href="faq.html">Frequently asked questions</a><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues" rel="noopener">Report a bug / request a feature ↗</a></div>
+</div><div class="copyright"><span>© OpenWrt Control Center project. Independent third-party software.</span><span>Built for clarity, safety and informed use.</span></div>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body></html>

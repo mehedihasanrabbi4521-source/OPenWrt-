@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWrt Control Center Compatibility – Supported Checks &amp; Limitations</title>
+<meta name="description" content="Understand OpenWrt Control Center compatibility checks, firmware assumptions, required router tools and hardware-testing limitations before making changes.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/compatibility.html">
+<link rel="icon" type="image/png" href="assets/app-icon.png">
+<meta name="theme-color" content="#f5f4eb">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OpenWrt Control Center">
+<meta property="og:title" content="OpenWrt Control Center Compatibility – Supported Checks & Limitations"><meta property="og:description" content="Understand OpenWrt Control Center router compatibility checks, OpenWrt release adapters, package requirements and real-device testing limitations.">
+<meta property="og:url" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/compatibility.html"><meta property="og:image" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/assets/app-icon.png">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="OpenWrt Control Center Compatibility – Supported Checks & Limitations"><meta name="twitter:description" content="Understand OpenWrt Control Center router compatibility checks, OpenWrt release adapters, package requirements and real-device testing limitations.">
+<link rel="preload" href="assets/site.css" as="style"><link rel="stylesheet" href="assets/site.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenWrt Control Center Compatibility – Supported Checks & Limitations","description":"Understand OpenWrt Control Center compatibility checks, firmware assumptions, required router tools and hardware-testing limitations before making changes.","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/compatibility.html","isPartOf":{"@type":"WebSite","name":"OpenWrt Control Center","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},{"@type":"ListItem","position":2,"name":"OpenWrt Control Center Compatibility – Supported Checks & Limitations","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/compatibility.html"}]}}</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/app-icon.png" alt="" width="42" height="42"><span>OpenWrt Control Center<small>Independent Android companion</small></span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html" >Home</a><a href="features.html" >Features</a><a href="getting-started.html" >Getting started</a><a href="compatibility.html" aria-current=page>Compatibility</a><a href="hotspot-management.html">Hotspot management</a><a href="payment-gateway.html" >Payment gateway</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a><a href="changelog.html" >Releases</a></nav>
+<a class="nav-cta" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases" rel="noopener">Get the app ↗</a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation">Menu</button>
+</div></header>
+<main id="main">
+<section class="wrap page-hero"><div class="crumb"><a href="index.html">Home</a> / Compatibility</div><span class="eyebrow">Compatibility & honest limitations</span><h1>Compatibility depends on your router, firmware and installed tools.</h1><p class="lead">No single compatibility list can guarantee every feature on every OpenWrt device. Use the in-app checks as guidance and verify important operations on your own hardware.</p></section>
+<section class="wrap section" style="padding-top:10px"><div class="content">
+<div class="notice red"><strong>Current evidence from the supplied v6.1.1 source:</strong> The compatibility documentation describes release-family adapters for OpenWrt 21–25 as target ranges, not verified support claims. The real-router VERIFIED list is empty. The adapters mainly determine status messages and do not yet change how all app pages communicate with the router.</div>
+<h2>What the compatibility check examines</h2><ul><li>Router board and OpenWrt release information.</li><li>Kernel and architecture details.</li><li>Firewall generation (fw3/fw4).</li><li>Presence of selected command-line tools and packages.</li><li>Wi-Fi radio information and interface count.</li></ul>
+<h2>How to interpret the results</h2>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th><th>What to do</th></tr></thead><tbody>
+<tr><td><span class="pill">Suitable</span></td><td>The basic checks suggest that required conditions may be present.</td><td>Proceed carefully; this is not proof of real-hardware validation.</td></tr>
+<tr><td><span class="pill warn">Partially supported / Untested</span></td><td>Known adapter or incomplete information; a package, driver or hardware check may be missing.</td><td>Read the reason and test on a backup/recoverable setup.</td></tr>
+<tr><td><span class="pill red">Unsupported</span></td><td>A required interface such as UCI, ubus or SSH capability is absent.</td><td>Do not expect the relevant feature to work until the requirement is addressed.</td></tr>
+</tbody></table></div>
+<h2>Why features vary</h2><p>OpenWrt devices differ in CPU architecture, flash storage, RAM, wireless chipsets, kernel drivers, firewall version and installed packages. A feature such as Tailscale, SMB, DLNA, traffic shaping or captive-portal management may need additional storage, memory, kernel modules or router-side services.</p>
+<h2>Known validation gaps in this source package</h2><ul><li>Most feature suites use mock-router responses and synthetic data.</li><li>Real Android device testing and APK build status are not established by the source ZIP itself.</li><li>Native Java changes in older project notes were not always compiled or device-tested.</li><li>Some router-side actions—such as failover, scheduled Wi-Fi, speed shaping, captive-portal behavior and remote access—need real-router validation.</li><li>Topology discovery cannot necessarily see devices hidden behind switches or other access points.</li><li>Usage and latency history depend on measurement being enabled and may not represent complete historical network activity.</li></ul>
+<h2>Installation Center is guidance, not automatic flashing</h2><p>The Installation Center can guide selected installation methods and link to official images and device information. It does not install OpenWrt or flash firmware automatically. Always confirm the exact model and hardware revision using official OpenWrt device documentation.</p>
+<p><a class="btn btn-primary" href="getting-started.html">Read the setup guide →</a></p>
+</div></section></main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><div class="footer-brand">OpenWrt Control Center</div><p>An independent Android companion for managing OpenWrt routers. Not affiliated with or endorsed by the OpenWrt project.</p><p><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-" rel="noopener">Source code on GitHub ↗</a></p></div>
+<div><strong>Explore</strong><a href="features.html">Features</a><a href="getting-started.html">Getting started</a><a href="compatibility.html">Compatibility & limitations</a><a href="hotspot-management.html">Hotspot management</a><a href="changelog.html">Release history</a></div>
+<div><strong>Help & transparency</strong><a href="security.html">Security notes</a><a href="payment-gateway.html">Payment Gateway</a><a href="faq.html">Frequently asked questions</a><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues" rel="noopener">Report a bug / request a feature ↗</a></div>
+</div><div class="copyright"><span>© OpenWrt Control Center project. Independent third-party software.</span><span>Built for clarity, safety and informed use.</span></div>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body></html>
