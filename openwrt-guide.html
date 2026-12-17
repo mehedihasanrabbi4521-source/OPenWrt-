@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenWrt Guide: Router Firmware, Setup & Support</title>
+<meta name="description" content="Learn what OpenWrt is, how router support works, where to get firmware and how to install it safely on a supported device.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/openwrt-guide.html">
+<meta name="theme-color" content="#f5f4eb">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OpenWrt Control Center">
+<meta property="og:title" content="OpenWrt Guide: Router Firmware, Setup & Support"><meta property="og:description" content="A beginner-friendly guide to OpenWrt router firmware, supported devices, official downloads and safe installation.">
+<meta property="og:url" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/openwrt-guide.html">
+<link rel="icon" href="assets/app-icon.png"><link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"OpenWrt Guide: Router Firmware, Setup and Support","description":"Learn what OpenWrt is, how to check router support, find official firmware and install it safely.","mainEntityOfPage":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/openwrt-guide.html"}</script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/app-icon.png" alt="" width="42" height="42"><span>OpenWrt Control Center<small>Independent Android companion</small></span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html">Home</a><a href="openwrt-guide.html" aria-current="page">OpenWrt guide</a><a href="features.html">Features</a><a href="android-app.html">Android APK</a><a href="router-finder.html">Router finder</a><a href="install-openwrt.html">Install OpenWrt</a><a href="getting-started.html">Getting started</a><a href="faq.html">FAQ</a></nav>
+<a class="nav-cta" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases" rel="noopener">Get the app ↗</a><button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation">Menu</button>
+</div></header>
+<main id="main">
+<section class="wrap page-hero"><div class="crumb"><a href="index.html">Home</a> / OpenWrt guide</div><span class="eyebrow">Open-source router firmware · Beginner guide</span>
+<h1>OpenWrt guide: understand router firmware, support and installation</h1>
+<p class="lead">OpenWrt is a Linux-based, open-source operating system for supported routers and embedded network devices. This guide explains what it does, how to check whether your router can run it, where to get official firmware and what to know before installation.</p></section>
+<section class="wrap section" style="padding-top:10px"><div class="content">
+<div class="notice red"><strong>Important:</strong> OpenWrt does not run on every router. Never flash firmware until you have verified the exact model and hardware revision and read its official device-specific installation instructions.</div>
+<h2>What is OpenWrt?</h2>
+<p>OpenWrt is a customizable Linux-based firmware distribution designed for routers, access points and other supported network devices. It replaces or supplements the manufacturer's firmware on supported hardware and provides a configurable network operating system with package management, firewall and routing features.</p>
+<p>People use OpenWrt for advanced network configuration, VLANs, VPNs, guest Wi-Fi, traffic management, network monitoring and other tasks. Which functions are available depends on the router's hardware, OpenWrt release, drivers, storage, memory and installed packages.</p>
+<h2>What can you do with OpenWrt?</h2>
+<ul><li>Configure wired and wireless networks, access points, guest networks and VLANs.</li><li>Manage firewall rules, routing, DHCP and DNS services.</li><li>Install supported packages for VPN, monitoring, traffic management and other network needs.</li><li>Build custom network setups and automate selected router tasks.</li></ul>
+<p>Not every feature works on every device. Wireless capabilities, hardware acceleration, modem support and package availability can vary by model and release.</p>
+<h2>Does my router support OpenWrt?</h2>
+<p>Check the complete manufacturer name, exact model number, hardware revision and regional suffix. A router family can contain multiple hardware versions with different chipsets or flash layouts. Support for one version does not prove support for another.</p>
+<p>Use the <a href="router-finder.html">OpenWrt Router Finder</a> to search for your model, then open and read the matching entry in the official <a href="https://toh.openwrt.org/" rel="noopener">OpenWrt Table of Hardware</a>. Review supported releases, installation notes, known issues and recovery instructions. If the exact revision is not confirmed, treat it as unverified.</p>
+<h2>How to install OpenWrt</h2>
+<p>There is no universal installation method. The correct process depends on the exact device and may use the manufacturer's web interface, a bootloader recovery method, TFTP, serial access or another documented procedure.</p>
+<ol><li>Identify the exact model, hardware revision and region.</li><li>Confirm that the exact device is supported and read its installation page.</li><li>Use the official Firmware Selector to choose the correct image for that device.</li><li>Understand whether the device requires a factory image, sysupgrade image or a special recovery file.</li><li>Prepare a backup and recovery plan, then follow the device-specific instructions exactly.</li></ol>
+<p><a class="btn btn-primary" href="install-openwrt.html">Read the complete OpenWrt installation guide →</a></p>
+<h2>Where can I download OpenWrt firmware?</h2>
+<p>Use the official <a href="https://firmware-selector.openwrt.org/" rel="noopener">OpenWrt Firmware Selector</a> and select the exact supported device. Confirm the target and image description, verify the downloaded file as recommended by the official documentation, and do not use firmware intended for a different model or hardware revision.</p>
+<h2>Factory image vs sysupgrade image</h2>
+<p>A factory image is generally intended for first-time installation from vendor firmware when the device's instructions specify it. A sysupgrade image is generally intended to upgrade an existing OpenWrt installation. These labels are not interchangeable. Always follow the matching device page because some devices use special image types or procedures.</p>
+<h2>Is OpenWrt safe to install?</h2>
+<p>OpenWrt is a widely used open-source firmware project, but flashing always carries device-specific risk. An incorrect image or interrupted installation can make a router unusable. Read known issues, use a reliable power source, keep recovery information available and do not improvise commands or bootloader changes.</p>
+<h2>OpenWrt vs an Android router-management app</h2>
+<p>OpenWrt is the router firmware. OpenWrt Control Center is an independent Android companion app that can manage a compatible router after OpenWrt is already installed and configured. The app does not install OpenWrt, unlock unsupported routers or flash firmware.</p>
+<p><a href="android-app.html">Learn about the OpenWrt Control Center Android app and APK →</a></p>
+<h2>Official OpenWrt resources</h2>
+<ul><li><a href="https://openwrt.org/" rel="noopener">OpenWrt official website ↗</a></li><li><a href="https://openwrt.org/supported_devices" rel="noopener">Supported devices and hardware guidance ↗</a></li><li><a href="https://toh.openwrt.org/" rel="noopener">Table of Hardware ↗</a></li><li><a href="https://firmware-selector.openwrt.org/" rel="noopener">Firmware Selector ↗</a></li><li><a href="https://openwrt.org/docs/guide-user/installation/generic.flashing" rel="noopener">Official flashing documentation ↗</a></li></ul>
+<p class="notice">This is an independent educational guide. OpenWrt Control Center is not affiliated with or endorsed by the OpenWrt project. Official device documentation takes priority over this summary.</p>
+</div></section></main>
+<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">OpenWrt Control Center</div><p>An independent Android companion for managing compatible OpenWrt routers. Not affiliated with or endorsed by the OpenWrt project.</p><p><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-" rel="noopener">Source code on GitHub ↗</a></p></div><div><strong>OpenWrt resources</strong><a href="openwrt-guide.html">OpenWrt guide</a><a href="router-finder.html">Check router support</a><a href="install-openwrt.html">Installation guide</a></div><div><strong>App</strong><a href="android-app.html">Android APK</a><a href="features.html">Features</a><a href="getting-started.html">Getting started</a></div></div><div class="copyright"><span>© OpenWrt Control Center project. Independent third-party software.</span><span>Verify exact device support before flashing.</span></div></div></footer>
+<script src="assets/site.js" defer></script></body></html>
