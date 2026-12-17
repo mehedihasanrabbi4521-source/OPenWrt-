@@ -1,159 +1,316 @@
-OpenWrt Control Center – Android App
+OpenWrt Control Center v6.2.0
 
-A Free Android App for OpenWrt Router Management, Network Monitoring, and Internet Connection Detection.
+Your OpenWrt Network. Clearly in Control.
 
-OpenWrt Control Center is a free Android application designed to help users manage and monitor OpenWrt routers through a mobile-friendly interface.
+A powerful, free and open-source Android application for managing OpenWrt routers, monitoring network performance, controlling Wi-Fi, managing hotspot businesses, and administering network infrastructure from one place.
 
-The application includes router connectivity monitoring, WAN status detection, network traffic information, customizable themes, language settings, application security, and improved navigation.
+Developer: Mehedi Hasan
+Current Source Version: 6.2.0
+Platform: Android
+Technology: Capacitor 6, JavaScript, Java, Node.js, SQLite
+License: See repository license information.
 
-Download Latest APK
+"Official Website" (https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
 
-[![Download Latest APK](https://img.shields.io/badge/Download-Latest%20APK-brightgreen?style=for-the-badge&logo=android)](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+"GitHub Repository" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-)
 
-Current Version: v5.5.2
-
-- Free to download.
-- Direct APK download from GitHub.
-- Open-source project.
-
-What's New
-
-v5.5.2 – Network Detection Improvements
-
-The latest release improves how the application identifies the active internet connection.
-
-Key Improvements
-
-- Default Route Detection: Internet status now follows the network connection carrying the system's default route.
-- Correct WAN Address: WAN address detection follows the actual upstream connection.
-- Accurate Traffic Monitoring: Traffic information follows the connection carrying the default route.
-- Wi-Fi Repeater Support: Correctly handles a Wi-Fi client (repeater) uplink as the upstream connection.
-- VPN Handling: VPN tunnels are not incorrectly treated as the upstream internet connection.
-
-These changes improve internet status and WAN information when the router uses a Wi-Fi client connection as its upstream.
-
-Testing: Tested with simulated router replies, not on a real router.
-
-v5.5.1 – Navigation, Security & Personalization
-
-Improved Navigation
-
-- Unified navigation history for the phone's Back button and in-app Back arrow.
-- Pages opened from More return to More.
-- In-page tabs, folders, and setup steps navigate backward individually.
-- The application closes only on an explicit exit.
-
-Theme & Language Settings
-
-- New Theme and Language section under More.
-- Light and Dark theme variants.
-- Language selection.
-- Display customization options.
-- 10 bundled fonts.
-- Improved Bengali font rendering using the phone's Bengali font.
-
-Application Security
-
-- New App Security section under More.
-- PIN-based application lock.
-- Fingerprint and face authentication.
-- Existing security settings are preserved after moving the settings section.
-- Router Security Audit remains unchanged.
-
-Family & Device Management
-
-- Family section displays the user's devices.
-- Opens the same parental-control editor available through Devices.
-
-Additional Improvement
-
-- Neutral and improved wording in the Hotspot description.
-
-Main Capabilities
-
-- OpenWrt router connectivity monitoring.
-- Internet connection status detection.
-- WAN address information.
-- Network traffic monitoring.
-- Wi-Fi client/repeater upstream detection.
-- VPN-aware upstream identification.
-- Application security settings.
-- PIN and biometric authentication.
-- Customizable Light and Dark themes.
-- Language and font customization.
-- Bengali typography support.
-- Improved application navigation.
-- Family device management interface.
-
-Installation Guide
-
-1. Visit the official GitHub Releases page.
-2. Download the latest APK from the Assets section.
-3. Open the downloaded APK on your Android device.
-4. Allow installation from the requested source if necessary.
-5. Install and launch the application.
-
-"Download OpenWrt Control Center v5.5.2" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/tag/v5.5.2)
-
-Version History
-
-Version| Main Changes
-v5.5.2| Default route-based internet, WAN address and traffic detection; Wi-Fi repeater upstream support; VPN upstream handling
-v5.5.1| Back navigation, themes, language settings, 10 fonts, app security, family device list
-
-"View All Releases" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases)
-
-Testing & Compatibility
-
-The v5.5.1 release was tested against a mock router in a desktop browser. It was not tested on a real phone or OpenWrt router, and its Java code had not been compiled at that point.
-
-The v5.5.2 network detection changes were tested using simulated router replies, not a real router.
-
-Actual functionality may depend on router configuration, firmware, network interfaces, and available permissions.
-
-Frequently Asked Questions
-
-Is OpenWrt Control Center free?
-
-Yes. The application is free to download.
-
-Does it support Wi-Fi repeater connections?
-
-Version 5.5.2 improves upstream detection when the router uses a Wi-Fi client (repeater) connection.
-
-Does it recognize VPN tunnels as the internet upstream?
-
-No. Version 5.5.2 specifically excludes VPN tunnels from upstream connection identification.
-
-Does it support Bengali?
-
-Version 5.5.1 includes Bengali typography improvements and uses the phone's Bengali font.
-
-Where can I download the latest version?
-
-Visit the official GitHub Releases page:
-
-https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest
-
-Bug Reports & Contributions
-
-Found a problem or have a suggestion?
-
-- "Report a Bug" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues)
-- "View Source Code" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-)
-- "Explore Releases" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases)
-- "Star the Repository" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/stargazers)
-
-Feedback, suggestions, and contributions are welcome.
-
-Disclaimer
-
-OpenWrt Control Center is an independent third-party application and is not an official OpenWrt project or officially endorsed by the OpenWrt community.
-
-The v5.5.1 APK is debug-signed. Review release notes for testing information before installing.
+"Download Latest Release" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
 
 ---
 
-OpenWrt Control Center – Smarter OpenWrt Router Monitoring on Android.
+What's New in v6.2.0
 
-Developed by "Mehedi Hasan" (https://github.com/mehedihasanrabbi4521-source).
+Version 6.2.0 introduces major improvements to router compatibility, network reliability, speed testing, dashboard personalization and hotspot payments.
+
+1. Compatibility Center
+
+- Automatic router model and hardware detection.
+- OpenWrt firmware and kernel identification.
+- CPU architecture, RAM and storage analysis.
+- opkg and apk package manager detection.
+- Firewall and kernel module detection.
+- Feature-specific compatibility assessment.
+- Pre-installation dependency checks.
+- Safe package installation with verification.
+- Automatic rollback of packages installed during a failed operation.
+- Offline IPK/APK package installation.
+- Compatibility report export.
+- Light and Full performance profiles.
+
+2. Wi-Fi Client Internet Failover
+
+- Automatic primary and backup internet switching.
+- Multiple ping health checks.
+- DNS and HTTP connectivity verification.
+- Failure and recovery thresholds.
+- Route metric management.
+- Backup connection verification.
+- Switching loop protection.
+- Automatic rollback on failure.
+- Manual failover controls.
+- Event history.
+- AP+STA hardware compatibility warnings.
+
+3. Improved Speed Test
+
+- Verified download and upload measurements.
+- Adaptive download chunks.
+- Ping, jitter and packet loss.
+- Interface selection.
+- Server latency ranking.
+- BDIX server identification.
+- Fast.com token discovery with fallback.
+- Cloudflare upload measurement.
+- Test cancellation.
+- Historical results with status information.
+- Partial-result detection when other traffic affects measurements.
+
+4. Smart Router Dashboard
+
+- Automatic router manufacturer and model identification.
+- Verified manufacturer-hosted product images.
+- Custom router photo support.
+- Permanent image caching.
+- Offline image availability.
+- Live internet status indicator.
+- Per-radio Wi-Fi signal indicators.
+- Failover status monitoring.
+
+5. Additional Improvements
+
+- Just Breathe and Aspire fonts.
+- Import custom font files.
+- Nagad manual payment verification.
+- Upay manual payment verification.
+- Rocket manual payment verification.
+
+---
+
+Main Features
+
+Router Management
+
+- Router dashboard and system monitoring.
+- CPU, RAM and storage monitoring.
+- Network traffic monitoring.
+- Connected device management.
+- DHCP and static IP management.
+- DNS and firewall configuration.
+- Network interfaces and routing.
+- Wi-Fi and guest network management.
+- Router services and package management.
+- Configuration backup and restore.
+- Firmware management and installation guidance.
+
+Network Intelligence
+
+- Network topology.
+- Latency monitoring and heatmaps.
+- Internet quality monitoring.
+- Wi-Fi environment analysis.
+- Per-device usage analytics.
+- Router health monitoring.
+- Security auditing.
+- Network diagnostics.
+- Network Toolkit with 43 tools.
+- Router Compatibility Engine.
+
+VPN & Remote Access
+
+- WireGuard configuration import.
+- VPN Kill Switch.
+- DNS over TLS.
+- IPv6 management.
+- WAN MAC cloning.
+- MTU configuration.
+- Cloudflare relay.
+- ZeroTier integration.
+- Remote connectivity management.
+- Telegram integration.
+
+Smart Automation
+
+- Scheduled reboot.
+- Automatic backups.
+- Custom automation rules.
+- Webhook and MQTT integration.
+- Router Assistant.
+- Configuration verification.
+- Rollback and restore.
+- Signed declarative plugin system.
+- Read-only mode.
+- Multi-router Fleet Management.
+- Audit logs and support bundles.
+
+Hotspot Management
+
+- Separate guest hotspot network.
+- Captive portal integration.
+- Custom voucher packages.
+- Voucher generation and management.
+- Multi-device vouchers.
+- Free trials.
+- Customer blocking.
+- Voucher pause and resume.
+- Online session management.
+- Quick Sell.
+- Printable voucher cards.
+- Sales reports and analytics.
+- Customer management.
+- CSV exports.
+
+Payment Gateway
+
+- Separate Node.js payment backend.
+- Multi-tenant architecture.
+- Hosted payment storefront.
+- Sandbox and Live credentials.
+- Gateway configuration wizard.
+- Online package pricing.
+- Reserved voucher inventory.
+- Order management.
+- Server-side payment verification.
+- Webhook validation.
+- Refund workflows.
+- Revenue reports.
+- Audit trails.
+
+Supported automated payment adapters include Stripe, PayPal, Paystack, Flutterwave, Razorpay, Mollie, SSLCommerz, aamarPay, bKash, ShurjoPay, Mercado Pago and Square, along with a Custom REST/JSON/XML adapter.
+
+Nagad, Upay and Rocket are available through owner-verified manual payment workflows, not automated merchant APIs.
+
+User Experience
+
+- Light and Dark themes.
+- Nothing OS theme.
+- Liquid Glass 2.0.
+- Orbit theme.
+- Custom fonts.
+- Bengali typography support.
+- Multilingual interface.
+- Tablet and foldable layouts.
+- PIN and biometric application security.
+- Improved Android Back navigation.
+- Instructions Center with searchable guides.
+
+---
+
+Compatibility
+
+OpenWrt Control Center uses capability-based compatibility detection.
+
+Actual feature availability depends on:
+
+- Router hardware.
+- Firmware version.
+- Installed packages.
+- Available storage and memory.
+- Kernel modules.
+- Firewall backend.
+- Router permissions.
+
+Compatibility reports are guidance, not certification. Untested hardware should not be considered fully supported.
+
+---
+
+Installation
+
+1. Visit the GitHub Releases page.
+2. Download the latest APK.
+3. Install it on your Android device.
+4. Connect your phone to the router or use a supported remote connection.
+5. Enter your router address and login credentials.
+6. Explore the available management features.
+
+Important: The v6.2.0 source package must first pass the Android build workflow before its APK can be published.
+
+---
+
+Payment Backend Deployment
+
+The payment backend requires Node.js 22.13 or newer.
+
+Docker deployment is supported.
+
+Refer to:
+
+"backend/README.md"
+
+Configure the required environment variables, HTTPS domain and master encryption key before enabling live payments.
+
+---
+
+Testing & Verification
+
+The v6.2.0 source includes automated unit and browser tests.
+
+- 23 unit test suites reported passing.
+- 22/22 new v6.2.0 browser checks passed.
+- Router-side scripts tested against mock router environments.
+- Payment backend tested using mock providers.
+- JavaScript syntax validation completed.
+
+Testing Limitations
+
+The following have not been verified:
+
+- Physical OpenWrt router operation.
+- Real Android device testing.
+- Android APK compilation for this release.
+- Live payment processing.
+- Real provider sandbox transactions.
+- Real hardware failover behaviour.
+- Live manufacturer image discovery.
+
+Two pre-existing browser regression failures are documented in "docs/TEST_REPORT_6.2.0.md".
+
+---
+
+Security & Privacy
+
+- Router credentials are protected using Android Keystore integration.
+- Payment gateway credentials use AES-256-GCM encryption on the backend.
+- Payment verification is performed server-side.
+- Read-only mode restricts app-side write operations.
+- Plugin manifests require signature verification.
+- Support bundles include sensitive-data redaction.
+
+Read "docs/SECURITY.md" for further information.
+
+---
+
+Project Documentation
+
+File| Description
+RELEASE_NOTES.md| Version history
+BUILD_INSTRUCTIONS.md| Android build instructions
+docs/ARCHITECTURE.md| Application architecture
+docs/ROUTER_COMPATIBILITY.md| Compatibility engine
+docs/TEST_REPORT_6.2.0.md| Test results
+docs/SECURITY.md| Security documentation
+docs/API_REFERENCE.md| API reference
+backend/README.md| Payment backend deployment
+
+---
+
+Disclaimer
+
+OpenWrt Control Center is an independent third-party application.
+
+It is not affiliated with, endorsed by, or officially supported by the OpenWrt project.
+
+Router configuration changes can affect connectivity. Always maintain a backup before performing important operations.
+
+---
+
+Developer
+
+Mehedi Hasan
+
+GitHub: https://github.com/mehedihasanrabbi4521-source
+
+Website: https://mehedihasanrabbi4521-source.github.io/OPenWrt-/
+
+Feedback, bug reports, feature requests and contributions are welcome.
+
+OpenWrt Control Center — One App. Complete Router Control.
