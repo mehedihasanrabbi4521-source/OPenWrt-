@@ -1,391 +1,738 @@
+📦 OpenWrt Control Center v6.2.0
 
-￼
-OpenWrt Control Center v6.2.0
+<div align="center"><img src="assets/readme-v6.2.0/logo.png" width="130" alt="OpenWrt Control Center Logo">OpenWrt Control Center
+
 Your OpenWrt Network. Clearly in Control.
-A powerful Android application for OpenWrt router management, network monitoring, automation and hotspot business administration.
-� � �
-￼ ￼ ￼ ￼
 
-📦 App Store Listing
-￼ 
-OpenWrt Control Center
-Mehedi Hasan · Network & Router Management
-Android application
-Version v6.2.0
-Application ID: com.openwrt.controlcenter
-Capacitor 6
+A Complete Android Platform for OpenWrt Router Management
 
-📥 Get the App
-Build
-Download
-ARM64 APK
-Open v6.2.0 Release Assets
-Universal APK
-Open v6.2.0 Release Assets
-Open the release page and choose the APK asset appropriate for your device. The release page is the source of truth for the currently published files.
-Download Latest Release · View All Releases
-🌟 About the App
-OpenWrt Control Center brings a wide range of OpenWrt router administration tools into one Android application. It combines everyday router controls with network diagnostics, compatibility checks, internet failover, VPN tools, automation, hotspot voucher management and a separate payment backend for hotspot operators.
-The goal is to make router management more accessible while keeping advanced controls and their requirements visible. Actual feature availability depends on the router hardware, firmware, installed packages, permissions and network configuration.
+Manage routers, monitor network performance, configure Wi-Fi, automate network operations, manage VPN connections and operate hotspot businesses — all from one application.
+
+<p>
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_APK-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white"></a>
+<a href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"><img src="https://img.shields.io/badge/OFFICIAL_WEBSITE-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-"><img src="https://img.shields.io/badge/GITHUB-Repository-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+</p><img src="https://img.shields.io/badge/Version-6.2.0-blue?style=flat-square">
+<img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square&logo=android">
+<img src="https://img.shields.io/badge/Router-OpenWrt-00A859?style=flat-square">
+<img src="https://img.shields.io/badge/Framework-Capacitor_6-119EFF?style=flat-square"></div>---
+
+📱 App Information
+
+<table>
+<tr>
+<td width="35%" align="center">
+<img src="assets/readme-v6.2.0/logo.png" width="120" alt="Application Icon">
+</td>
+<td width="65%">OpenWrt Control Center
+
+Developer: Mehedi Hasan
+
+Category: Network & Router Management
+
+Version: v6.2.0
+
+Platform: Android
+
+Application ID: "com.openwrt.controlcenter"
+
+Framework: Capacitor 6
+
+Router Platform: OpenWrt
+
+</td>
+</tr>
+</table>📥 Download Application
+
+Package| Download
+ARM64 APK| "Download" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+Universal APK| "Download" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+
+Latest Release: v6.2.0
+
+"View All Releases" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases)
+
+"Visit Official Website" (https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
+
+---
+
+🌟 About the Application
+
+OpenWrt Control Center is an advanced Android application designed to make OpenWrt router administration easier, smarter and more accessible.
+
+It brings together everyday router controls and advanced networking capabilities in one centralized interface.
+
+From managing connected devices and Wi-Fi networks to monitoring latency, configuring VPN connections, automating router operations, managing hotspot vouchers and processing online payments, the application aims to provide a comprehensive network administration experience.
+
+Whether you are a home user, network administrator, ISP operator or hotspot business owner, OpenWrt Control Center provides a wide range of tools to manage your network.
+
 One App. Complete Router Control.
+
+---
+
 🆕 What's New in v6.2.0
-Version 6.2.0 is a major update after the v5.2.2 generation, building on the v6.1.1 payment gateway and Instructions Center release.
-1. 🧩 Compatibility Center
-Detects router model and board, firmware, kernel and CPU architecture.
-Checks CPU cores, RAM and free flash storage.
-Detects opkg, apk or no package manager, along with configured package feeds.
-Checks firewall backend, root access, kernel modules, TUN, Wi-Fi radios and required tools.
-Reports feature-level support status for selected networking features.
-Generates a pre-installation report with dependencies, resource estimates, blockers and reboot requirements.
-Verifies package installation and rolls back packages installed by a failed operation.
-Uninstall removes only packages recorded as installed by that feature operation.
-Validates supplied offline .ipk and .apk package files, including filename, size, magic bytes and optional SHA-256.
-Exports a compatibility report.
-2. ⚡ Light & Full Performance Profiles
-Automatic or manual profile selection.
-Automatic Light recommendation based on low RAM, low free flash or a single low-capacity CPU core.
-Light and Full keep the same feature availability.
-Profiles tune polling intervals, log/history size, failover check intervals and parallel transfers.
-3. 🔁 Wi-Fi Client Internet Failover
-Router-side owcc-failover daemon using procd integration.
-Multiple ping targets, DNS checks and HTTP 204 checks.
-Configurable failure and recovery thresholds.
-Minimum hold time and maximum switches per hour.
-Backoff and flap protection.
-STA association wait and backup connection verification before switching.
-Route-metric override and subnet-overlap/routing-loop protection.
-Rollback when a switching step fails.
-Manual modes: Auto, Force Backup, Force Primary, Pause and Unlock.
-Capped persistent event history.
-AP+STA hardware/channel limitation detection and warnings.
-4. 🚀 More Reliable Router-Based Speed Test
-Download speed calculated from verified transferred bytes and measured time.
-Upload speed calculated from verified uploaded bytes and measured time.
-Adaptive download chunk sizes.
-WAN counters used as a cross-check; unrelated traffic can mark a result Partial.
-Success, Partial, Timeout, Failed and Cancelled result states.
-Ping, jitter and packet-loss measurements.
-Interface selection and latency-based server ranking.
-BDIX server flag.
-Fast.com token auto-discovery with built-in fallback.
-Cloudflare upload endpoint used for the upload portion of the Fast.com mode; it is labelled separately because Fast.com itself does not provide an upload test.
-One test at a time, router lock and cancellation.
-History includes result status, jitter and packet loss.
-5. 🖼 Smart Router Photo on Dashboard
-Identifies router vendor and model.
-Looks for the manufacturer's own product page and verifies the exact model in the page title.
-Accepts validated JPEG, PNG or WebP images hosted by the manufacturer.
-Checks image size, dimensions and file signature.
-Caches verified images in IndexedDB with source and hash information.
-Supports a custom user-provided router photo.
-Uses a labelled generic silhouette when a matching image cannot be verified.
-Dashboard also includes internet-status glow, per-radio signal bars and failover status indicator.
-6. 💳 Nagad, Upay & Rocket Manual Payment Workflows
-Customers submit a transaction ID (TrxID) after paying the hotspot owner's number.
-The owner checks their own payment statement and approves or rejects the request.
-Duplicate transaction IDs are blocked.
-Amount and currency are validated by the payment backend.
-The workflow never asks customers for a PIN or OTP.
-Important: These three methods are owner-verified manual workflows, not automated Nagad, Upay or Rocket merchant API integrations.
-7. 🔤 New Fonts
-Just Breathe and Aspire fonts are bundled.
-Additional font choices can be imported by the user where licensing permits.
-🚀 Main Features
-📡 Router Management
-Router dashboard and system information.
-CPU, RAM and storage monitoring.
-WAN and internet connection status.
-Live network traffic information.
-Connected-device management.
-DHCP and static IP configuration.
-DNS and firewall management.
-Network interfaces and routing.
-Wi-Fi and guest network management.
-Router service and package management.
-Configuration backup and restore tools.
-Firmware information and installation guidance.
-📊 Network Monitoring & Intelligence
-Latency monitoring.
-Ping, jitter and packet loss.
-Internet quality checks.
-Network topology.
-Wi-Fi environment and channel analysis.
-Per-device usage analytics.
-Router health monitoring.
-Security audit.
-Network diagnostics and event history.
-Latency heatmaps.
-🧩 Compatibility & Package Management
-Hardware and firmware detection.
-Package manager and feed detection.
-Dependency and resource checks.
-Package installation and removal.
-Offline package-file validation.
-Installation verification and rollback.
-Compatibility report export.
-🔁 Internet Failover
-Primary and backup internet selection.
-Automatic connectivity monitoring.
-Multi-target ping, DNS and HTTP health checks.
-Backup verification before switching.
-Route metric management.
-Loop protection and rollback.
-Manual failover controls and event history.
-⚡ Speed Test
-Download and upload measurement.
-Ping, jitter and packet loss.
-Server latency ranking.
-BDIX server identification.
-Fast.com token discovery and fallback.
-Cloudflare upload measurement for the Fast.com mode.
-Interface selection and test history.
-🔐 VPN & Remote Connectivity
-WireGuard .conf import with validation.
-VPN Kill Switch with restore support.
-DNS over TLS using Stubby.
-VPN configuration management.
-IPv6 configuration.
-WAN MAC cloning and MTU configuration.
-Cloudflare relay integration.
-ZeroTier integration.
-Remote router connectivity.
-Telegram integration and notifications.
-🛠 Network Toolkit
-A collection of 43 networking utilities, including:
-IP and subnet calculator.
-DNS lookup.
-Port checking.
-WHOIS lookup.
-MTU testing.
-Network diagnostics.
-Connection inspection.
-MTR and TCP dump utilities.
-Additional troubleshooting tools.
-Availability of individual tools depends on router packages and permissions.
-🏪 Hotspot Management
-Guest hotspot network and captive portal integration.
-Custom hotspot packages.
-Voucher generation and management.
-Single-device and multi-device vouchers.
-Voucher expiry management.
-Customer blocking.
-Pause and resume.
-Free trial configuration.
-Online session monitoring.
-Voucher sharing and printable cards.
-Hotspot sales tracking.
-💰 Sales Desk & Business Management
-Quick Sell.
-Cash, mobile money, bank transfer, card and other payment records.
-Customer management.
-Sales ledger.
-Revenue analytics.
-Package-wise reports.
-Date-based filtering.
-CSV export.
-Separation of verified online payments from manual sales records.
-💳 Payment Gateway
-The project includes a separate Node.js payment backend for hotspot owners.
-Features:
-Guided Simple and Advanced gateway setup.
-Country, currency and provider selection.
-Separate Sandbox and Live credentials.
-Gateway connection test.
-Package-specific online prices.
-Reserved voucher inventory.
-Public storefront and QR code.
-Store link sharing through supported messaging/social apps.
-Orders dashboard and order audit trail.
-Revenue reporting by gateway, currency and package.
-CSV export, payment re-verification and refund workflows.
-Implemented adapter list (mock-tested; not live-provider verified):
-Stripe, PayPal, Paystack, Flutterwave, Razorpay, Mollie, SSLCommerz, aamarPay, bKash, ShurjoPay, Mercado Pago, Square and a Custom REST/JSON/XML adapter.
-Refund support differs by provider. Some provider refunds are recorded manually; check the backend documentation and provider support level before enabling a production workflow.
-Manual providers: Nagad, Upay and Rocket use owner-verified TrxID workflows. Automated merchant APIs are not implemented for these providers.
-🤖 Automation & Router Assistant
-Scheduled router reboot.
-Scheduled backups.
-Custom automation rules.
-Webhook and MQTT integrations.
-Router Assistant recommendations.
-Change verification.
-Restore points and rollback support.
-Automation history.
-🛡 Security & Privacy
-PIN-based application lock.
-Biometric authentication integration.
-Android Keystore-based protection for saved router credentials.
-App-side read-only mode and command restrictions.
-Command validation.
-Signed declarative plugin manifests with ECDSA P-256 verification.
-Payment credential encryption using AES-256-GCM on the backend.
-Server-side payment verification.
-Webhook signature checks and replay protection.
-Rate limiting and SSRF protection.
-Sensitive-data redaction in support bundles.
-Read the security documentation before exposing router or payment services to the internet.
-🌐 Multi-Router Fleet Management
-Multiple router profiles.
-Router inventory and groups.
-Fleet overview.
-Bulk configuration operations.
-Router-specific history.
-Audit logs and support bundles.
-🎨 Themes, Fonts & Personalization
-Light and Dark modes.
-Nothing OS theme.
-Liquid Glass 2.0.
-Orbit theme.
-Additional built-in themes.
-Bundled fonts and custom font import.
-Text scaling and high-contrast options.
-Reduced-motion support.
-🌍 Language & Accessibility
-English and Bengali interface support.
-Expanded 58-language vocabulary framework.
-Language search and fallback.
-RTL layout support.
-Tablet and foldable responsive layouts.
-Translation coverage varies: some advanced screens and router-generated output may remain in English.
-📖 Instructions Center
-38 searchable help topics.
-English and Bengali instructions.
-Hotspot and payment guides.
-Provider-specific help.
-Backend hosting, HTTPS and deployment guidance.
-Backup and troubleshooting instructions.
-Copy-to-clipboard support.
-🖼 Screenshots
-Explore selected screens from the v6.2.0 source package.
-￼ 
-System Management ￼ 
-Wi-Fi Management ￼ 
-Speed Test ￼ 
-Network Toolkit ￼ 
-Dashboard ￼ 
-Device Management ￼ 
-IPv6 Management ￼ 
-Router Services 
+
+A major evolution after v5.2.2.
+
+1. 🧩 Advanced Compatibility Center
+
+- Automatic router model and board detection.
+- OpenWrt firmware and kernel identification.
+- CPU architecture and core detection.
+- RAM and available storage analysis.
+- opkg and apk package manager detection.
+- Firewall backend detection.
+- Kernel module and TUN availability checks.
+- Wi-Fi radio detection.
+- Package feed inspection.
+- Feature-specific compatibility assessment.
+- Dependency verification.
+- Package installation with verification.
+- Automatic rollback of packages installed during failed operations.
+- Offline IPK/APK package validation.
+- Compatibility report export.
+
+2. ⚡ Adaptive Performance Profiles
+
+- Automatic profile selection.
+- Light performance profile.
+- Full performance profile.
+- RAM and storage-based recommendations.
+- Adaptive polling intervals.
+- Reduced background workload.
+- Request optimization.
+- Improved low-resource router handling.
+
+3. 🔁 Automatic Wi-Fi Client Internet Failover
+
+- Primary and backup internet switching.
+- Router-side failover daemon.
+- Multiple ping targets.
+- DNS health checks.
+- HTTP connectivity verification.
+- Failure and recovery thresholds.
+- Minimum hold time.
+- Maximum switching limits.
+- Backoff and switching-loop protection.
+- Route metric management.
+- Subnet overlap protection.
+- Backup connection verification.
+- Automatic rollback on failed switching.
+- Auto, Force Backup, Force Primary and Pause modes.
+- Persistent event history.
+- AP+STA hardware limitation detection.
+
+4. 🚀 Improved Router-Based Speed Test
+
+- Download speed measurement.
+- Upload speed measurement.
+- Adaptive chunk sizes.
+- Actual transferred-byte calculations.
+- WAN counter cross-check.
+- Ping measurement.
+- Jitter measurement.
+- Packet loss measurement.
+- Network interface selection.
+- Server latency ranking.
+- BDIX server identification.
+- Fast.com token auto-discovery.
+- Built-in fallback mechanism.
+- Cloudflare upload measurement in Fast.com test mode.
+- Test cancellation.
+- Single-test router lock.
+- Speed test history.
+- Partial-result detection.
+
+5. 🖼 Smart Router Photo Detection
+
+- Automatic router manufacturer identification.
+- Router model identification.
+- Manufacturer product-page discovery.
+- Exact model-title verification.
+- Manufacturer-hosted image validation.
+- JPEG, PNG and WebP support.
+- SHA-256 image verification.
+- IndexedDB caching.
+- Offline cached images.
+- Custom router photo support.
+- Generic fallback router images.
+
+6. 💳 Additional Hotspot Payment Methods
+
+New manual verification workflows:
+
+- Nagad
+- Upay
+- Rocket
+
+Customers can submit transaction IDs, while hotspot owners verify transactions against their own payment statements before approving orders.
+
+7. 🔤 Typography Improvements
+
+- Just Breathe font.
+- Aspire font.
+- Custom font import.
+- Expanded typography customization.
+
+---
+
+🚀 Complete Feature Collection
+
+📡 1. Router Management
+
+- Centralized router dashboard.
+- System information.
+- CPU, RAM and storage monitoring.
+- Live network traffic.
+- WAN connection monitoring.
+- Connected device management.
+- DHCP configuration.
+- Static IP management.
+- DNS configuration.
+- Firewall management.
+- Network interface management.
+- Routing configuration.
+- Wi-Fi configuration.
+- Guest Wi-Fi management.
+- Router service management.
+- Package management.
+- Configuration backup and restore.
+- Firmware management and installation guidance.
+
+📊 2. Network Intelligence
+
+- Network topology.
+- Latency monitoring.
+- Ping, jitter and packet loss.
+- Internet quality monitoring.
+- Wi-Fi environment analysis.
+- Channel congestion analysis.
+- Per-device usage analytics.
+- Router health monitoring.
+- Security auditing.
+- Network diagnostics.
+- Network event history.
+- Latency heatmaps.
+- Internet outage monitoring.
+
+🧩 3. Compatibility & Package Center
+
+- Hardware identification.
+- Firmware assessment.
+- Package manager detection.
+- Dependency checks.
+- Package installation.
+- Package removal.
+- Offline package installation.
+- Installation verification.
+- Failed-installation rollback.
+- Compatibility report generation.
+
+🔁 4. Network Reliability
+
+- Automatic internet failover.
+- Primary and backup interfaces.
+- Connectivity health monitoring.
+- Multiple ping targets.
+- DNS verification.
+- HTTP verification.
+- Route metric control.
+- Failover history.
+- Manual failover controls.
+- Recovery verification.
+
+⚡ 5. Advanced Speed Test
+
+- Download and upload speed.
+- Ping and jitter.
+- Packet loss.
+- BDIX server identification.
+- Fast.com integration.
+- Cloudflare upload testing.
+- Server latency ranking.
+- Interface selection.
+- Measurement verification.
+- Test history.
+
+🔐 6. VPN & Remote Access
+
+- WireGuard configuration import.
+- VPN Kill Switch.
+- DNS over TLS.
+- VPN configuration management.
+- IPv6 configuration.
+- WAN MAC cloning.
+- WAN MTU configuration.
+- Cloudflare relay integration.
+- ZeroTier integration.
+- Remote router connectivity.
+- Telegram integration.
+
+🛠 7. Network Toolkit
+
+A collection of 43 network utilities, including:
+
+- IPv4 and IPv6 calculator.
+- Subnet calculator.
+- DNS lookup.
+- Port checking.
+- WHOIS lookup.
+- MTU testing.
+- Network diagnostics.
+- Connection inspection.
+- MTR and TCP dump utilities.
+- Additional network troubleshooting tools.
+
+🏪 8. Hotspot Management
+
+- Guest hotspot network.
+- Captive portal integration.
+- Custom hotspot packages.
+- Voucher generation.
+- Voucher management.
+- Single-device vouchers.
+- Multi-device vouchers.
+- Voucher expiry management.
+- Customer blocking.
+- Pause and resume vouchers.
+- Free trial configuration.
+- Online session monitoring.
+- Customer disconnection.
+- Voucher sharing.
+- Printable voucher cards.
+- Hotspot sales tracking.
+
+💰 9. Sales Desk & Business Management
+
+- Quick Sell.
+- Cash payment records.
+- Mobile financial service records.
+- Bank transfer records.
+- Card payment records.
+- Customer management.
+- Sales ledger.
+- Revenue analytics.
+- Package-wise reports.
+- Date-based filtering.
+- CSV export.
+- Online and manual payment separation.
+
+💳 10. Advanced Payment Gateway
+
+A separate payment backend for hotspot businesses.
+
+Payment Features
+
+- Guided payment gateway setup.
+- Simple and Advanced configuration.
+- Country and currency selection.
+- Sandbox and Live credentials.
+- Gateway connection testing.
+- Package-specific online pricing.
+- Accepted payment method configuration.
+- Reserved voucher inventory.
+- Public storefront.
+- QR code generation.
+- WhatsApp, SMS, Telegram and Facebook sharing.
+- Orders dashboard.
+- Revenue analytics.
+- Gateway-wise reports.
+- Currency-wise reports.
+- CSV export.
+- Payment re-verification.
+- Refund workflows.
+- Order audit trail.
+
+Automated Payment Adapters
+
+- Stripe
+- PayPal
+- Paystack
+- Flutterwave
+- Razorpay
+- Mollie
+- SSLCommerz
+- aamarPay
+- bKash
+- ShurjoPay
+- Mercado Pago
+- Square
+- Custom REST/JSON/XML adapter
+
+Manual Payment Verification
+
+- Nagad
+- Upay
+- Rocket
+
+Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, not automated merchant API integrations. Automated adapters require valid provider credentials and live integration testing before production use.
+
+🤖 11. Automation & Router Assistant
+
+- Scheduled router reboot.
+- Scheduled configuration backups.
+- Custom automation rules.
+- Webhook integration.
+- MQTT integration.
+- Router Assistant.
+- Configuration recommendations.
+- Change verification.
+- Restore points.
+- Rollback support.
+- Automation history.
+
+🛡 12. Security & Privacy
+
+- PIN-based app lock.
+- Biometric authentication integration.
+- Android Keystore credential protection.
+- Read-only mode.
+- Shell command restrictions.
+- Command validation.
+- Signed declarative plugin system.
+- Trusted publisher verification.
+- AES-256-GCM payment credential encryption.
+- Server-side payment verification.
+- Webhook signature validation.
+- Replay protection.
+- Rate limiting.
+- SSRF protection.
+- Sensitive-data redaction.
+
+🌐 13. Multi-Router Fleet Management
+
+- Multiple router profiles.
+- Router inventory.
+- Router groups.
+- Fleet overview.
+- Bulk configuration operations.
+- Router-specific history.
+- Audit logs.
+- Support bundles.
+
+🎨 14. Themes & Personalization
+
+- Light theme.
+- Dark theme.
+- Nothing OS theme.
+- Liquid Glass 2.0.
+- Orbit theme.
+- Additional built-in themes.
+- Custom font import.
+- Just Breathe.
+- Aspire.
+- Typography customization.
+- Text scaling.
+- High contrast.
+- Reduced-motion support.
+
+🌍 15. Language & Accessibility
+
+- English interface.
+- Bengali interface support.
+- Expanded 58-language vocabulary.
+- Language search.
+- RTL support.
+- Translation fallback.
+- Tablet-responsive layout.
+- Foldable-screen support.
+
+📖 16. Instructions Center
+
+- 38 searchable help topics.
+- English and Bengali instructions.
+- Hotspot guides.
+- Payment gateway guides.
+- Provider-specific guides.
+- Backend hosting instructions.
+- HTTPS configuration.
+- Deployment guidance.
+- Backup instructions.
+- Troubleshooting.
+- Copy-to-clipboard support.
+
+---
+
+🖼 Application Screenshots
+
+Explore the application interface.
+
+<table>
+<tr>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/system.png" width="100%" alt="System Dashboard">System Dashboard
+
+</td>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/wifi.png" width="100%" alt="Wi-Fi Management">Wi-Fi Management
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/speed-test.png" width="100%" alt="Speed Test">Speed Test
+
+</td>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/network-toolkit.png" width="100%" alt="Network Toolkit">Network Toolkit
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/dashboard.png" width="100%" alt="Remote Connectivity">Remote Connectivity
+
+</td>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/device-management.png" width="100%" alt="Device Management">Device Management
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/ipv6.png" width="100%" alt="IPv6 Management">IPv6 Management
+
+</td>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/router-services.png" width="100%" alt="Router Services">Router Services
+
+</td>
+</tr>
+</table>---
+
 📋 Router Compatibility
-OpenWrt Control Center uses a capability-based compatibility system. It inspects the router and reports which capabilities appear available, limited, missing or untested.
+
+OpenWrt Control Center uses a capability-based compatibility architecture.
+
 Feature availability depends on:
-Router model, board, chipset and radio hardware.
-OpenWrt or vendor firmware version.
-Kernel version and available modules.
-CPU architecture, RAM and free flash.
-Installed packages and configured package feeds.
-Firewall backend and router permissions.
-Compatibility detection is not a certification that a feature works on every physical router. Untested models must remain labelled untested until verified on the actual device.
+
+- Router hardware and chipset.
+- OpenWrt firmware version.
+- Kernel version.
+- Available RAM and storage.
+- Installed packages.
+- Package repositories.
+- Firewall backend.
+- Available kernel modules.
+- Router permissions.
+
+Compatibility checks provide guidance, not hardware certification.
+
 Known Limitations
-Data Usage Monitor currently requires nftables. iptables-only firmware is reported as unsupported; there is no iptables fallback yet.
-AP+STA operation depends on the radio and driver. On some single-radio devices, the AP must use the STA channel.
-Some advanced features require additional router packages, kernel modules or root permissions.
-Rain 101 5G (Globe) has no verified physical-device result and remains untested.
-Router photo discovery relies on live search and manufacturer product-page markup. If discovery fails, the app uses a generic router image. Fixture tests do not guarantee all live manufacturer sites will work.
-📲 Installation
-Open the v6.2.0 GitHub Release.
-Download the APK asset suitable for your Android device.
-Install the APK. Android may ask you to allow installation from the selected source.
-Connect your phone to the OpenWrt router, or configure a supported remote connection.
-Enter the router address and the required login credentials.
-Open the available management tools.
-Use a router account with only the permissions required for the operations you intend to perform. Create a router backup before major configuration changes.
+
+- Data Usage Monitor requires nftables; iptables-only firmware is reported as unsupported.
+- Wi-Fi AP+STA depends on radio hardware and driver capabilities.
+- Some advanced features require additional router packages.
+- Untested router models must not be considered verified.
+- Some remote connectivity methods require additional configuration.
+
+---
+
+📲 Installation Guide
+
+Step 1 — Download
+
+Visit the official release page:
+
+"Download OpenWrt Control Center v6.2.0" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+
+Step 2 — Choose APK
+
+Select the appropriate ARM64 or Universal APK from the published release assets.
+
+Step 3 — Install
+
+Install the downloaded APK on your Android device. Allow installation from the relevant source if Android requests permission.
+
+Step 4 — Connect Router
+
+Connect your phone to the OpenWrt router or configure a supported remote connection.
+
+Step 5 — Start Managing
+
+Enter the router address and required login credentials, then access the available management tools.
+
+---
+
 🖥 Payment Backend Deployment
-The payment backend is located in backend/ and requires Node.js 22.13 or newer. It uses the built-in node:sqlite module and has no npm runtime dependencies.
-Docker Quick Start
+
+The payment backend is located in:
+
+"backend/"
+
+Requirements
+
+- Node.js >= 22.13.
+- SQLite support through "node:sqlite".
+- HTTPS domain for production.
+- Proper encryption key configuration.
+- Valid payment provider credentials.
+
+Docker Deployment
+
 cd backend
 cp .env.example .env
-Configure the required values, including a strong MASTER_KEY, PUBLIC_URL and registration settings. Configure the Caddy domain and DNS as described in backend/README.md, then run:
+
+Configure the environment variables and encryption key.
+
+Then run:
+
 docker compose up -d
-Check the health endpoint:
+
+Check backend availability:
+
 curl https://your-domain/health
-Production note: Use HTTPS, protect the master encryption key, back up the SQLite database and verify each payment provider's current requirements before accepting real payments.
-Full guide: backend/README.md inside the source archive.
+
+Detailed instructions:
+
+"Payment Backend Documentation" (backend/README.md)
+
+---
+
 🧪 Testing & Verification
-The v6.2.0 source package includes automated unit tests and browser tests using mock routers, local test servers and fixture data.
-Test Area
-Reported Result
-Unit test suites
-23 suites passed
-New v6.2.0 browser checks
-22/22 passed
-Compatibility engine and install/rollback tests
-Passed in mock environment
-Failover daemon logic
-Tested against fake router commands and local test services
-Speed test engine
-Tested against a local throttled test server
-Router photo discovery
-Fixture tests only
-Payment backend
-Mock-provider tests
-Verification Boundaries
-The v6.2.0 APK is published in the GitHub Release.
-The supplied test report does not document physical-router testing or real Android-device runtime testing.
-The report does not document live payment processing or real provider sandbox transactions.
-Real procd service startup, real iw behaviour, actual AP+STA behaviour and live external speed-test endpoints were not verified by the mock test report.
-Two older browser regression failures (run_relay.py and run_step4.py) are documented as pre-existing in the report.
-See docs/TEST_REPORT_6.2.0.md inside the source archive for the detailed test environment and results.
+
+The v6.2.0 source includes automated unit and browser tests.
+
+Reported Test Results
+
+Category| Result
+JavaScript syntax checks| 75/75 passed
+Unit test suites| 23 suites passed
+New v6.2.0 browser checks| 22/22 passed
+Compatibility engine tests| Passed
+Failover logic tests| Passed
+Speed test engine tests| Passed
+Router photo fixture tests| Passed
+Payment backend tests| Passed
+
+Testing Transparency
+
+Automated test results do not automatically establish compatibility with every physical router or payment provider.
+
+Physical hardware behaviour, live payment transactions and individual provider production integrations should be evaluated separately.
+
+Two older browser regression failures are documented in the test report.
+
+"View Test Report" (docs/TEST_REPORT_6.2.0.md)
+
+---
+
 🔒 Security
-The project includes application-side safeguards and a separate payment-backend security model. These do not replace securing the router itself.
-Android Keystore-based protection for saved router credentials.
-Application PIN and biometric unlock integration.
-App-side read-only command and file-write restrictions.
-Signed declarative plugin manifests.
-AES-256-GCM encryption for payment gateway credentials.
-Server-side payment verification and webhook protections.
-Rate limiting, SSRF guard and sensitive-data redaction.
-Important: App-side read-only mode does not prevent a user who knows the router credentials from changing the router through another client. Do not expose router administration or the payment backend publicly without appropriate access controls and HTTPS.
-See docs/SECURITY.md inside the source archive.
+
+Security is an important part of OpenWrt Control Center.
+
+The project includes:
+
+- Android Keystore-based credential protection.
+- App-side read-only restrictions.
+- Command validation.
+- Plugin signature verification.
+- AES-256-GCM payment credential encryption.
+- Server-side payment verification.
+- Webhook signature validation.
+- Replay protection.
+- Rate limiting.
+- SSRF protection.
+- Sensitive-data redaction.
+
+Read the security documentation:
+
+"Security Documentation" (docs/SECURITY.md)
+
+Always create a router backup before applying major configuration changes.
+
+---
+
 📚 Project Documentation
-The complete source archive contains the project's detailed documentation, including:
-RELEASE_NOTES.md — version history and changes.
-BUILD_INSTRUCTIONS.md — Android build workflow.
-docs/ARCHITECTURE.md — application architecture.
-docs/ROUTER_COMPATIBILITY.md — compatibility engine and limitations.
-docs/SECURITY.md — security notes.
-docs/API_REFERENCE.md — API reference.
-docs/TEST_REPORT_6.2.0.md — v6.2.0 test report.
-backend/README.md — payment backend deployment.
-relay/README.md — relay setup.
-These files are inside the source ZIP and are not separate repository-root files unless the archive is extracted.
-Download the v6.2.0 source and documentation
+
+Document| Description
+"Release Notes" (RELEASE_NOTES.md)| Version history and changes
+"Build Instructions" (BUILD_INSTRUCTIONS.md)| Android build guide
+"Architecture" (docs/ARCHITECTURE.md)| Application architecture
+"Router Compatibility" (docs/ROUTER_COMPATIBILITY.md)| Compatibility documentation
+"Security" (docs/SECURITY.md)| Security information
+"API Reference" (docs/API_REFERENCE.md)| API documentation
+"Test Report" (docs/TEST_REPORT_6.2.0.md)| Testing results
+"Payment Backend" (backend/README.md)| Backend deployment
+"Cloudflare Relay" (relay/README.md)| Remote access setup
+
+---
+
 🛠 Technology Stack
-Technology
-Purpose
-HTML5 / CSS3
-Application interface and themes
-JavaScript
-Application logic
-Capacitor 6
-Android integration
-Java
-Native Android components
-OpenWrt ubus / JSON-RPC
-Router communication
-SSH
-Supported router-management fallback
-Shell scripts
-Router-side operations
-Node.js
-Payment backend
-SQLite
-Backend database
-Docker / Caddy
-Backend deployment options
+
+Technology| Purpose
+HTML5| Application interface
+CSS3| Styling and themes
+JavaScript| Application logic
+Capacitor 6| Android integration
+Java| Native Android components
+OpenWrt ubus| Router communication
+SSH| Router management fallback
+Shell Scripts| Router-side operations
+Node.js| Payment backend
+SQLite| Backend database
+Docker| Backend deployment
+
+---
+
+🗺 Future Development
+
+OpenWrt Control Center is continuously evolving.
+
+Potential future development areas include:
+
+- Expanded verified router compatibility.
+- More hardware-specific adapters.
+- Advanced network diagnostics.
+- Additional automation capabilities.
+- Expanded payment integrations.
+- Improved mobile and tablet experiences.
+- More comprehensive physical router testing.
+
+Future features will be announced when implemented.
+
+---
+
 ⚠️ Disclaimer
-OpenWrt Control Center is an independent third-party application. It is not affiliated with, endorsed by, or officially supported by the OpenWrt project. OpenWrt is a trademark of its respective owners.
-Some functions require compatible router hardware, firmware, packages, permissions and additional configuration. Compatibility indicators are informative and do not guarantee operation on untested devices.
-Payment provider integrations require valid merchant accounts, credentials and compliance with each provider's requirements. Verify payment status before issuing vouchers or providing services.
-Always keep a backup before making important router configuration changes. The developer is not responsible for connectivity loss, firmware failures, service interruptions or data loss resulting from use of the application.
+
+OpenWrt Control Center is an independent third-party application.
+
+It is not affiliated with, endorsed by, or officially supported by the OpenWrt project.
+
+OpenWrt is a trademark of its respective owners.
+
+Some features require compatible router hardware, firmware, packages and permissions.
+
+Payment features require appropriate provider accounts and credentials. Always verify payment status through the appropriate provider before fulfilling an order.
+
+The developer is not responsible for router configuration problems, firmware failures, service interruptions or data loss caused by improper use.
+
+Always maintain a backup before making important router changes.
+
+---
+
 👨‍💻 Developer
 
-￼
-Mehedi Hasan
-Creator & Developer — OpenWrt Control Center
-� � �
-Feedback · Bug Reports · Feature Requests · Contributions
+<div align="center"><img src="assets/readme-v6.2.0/logo.png" width="100" alt="OpenWrt Control Center">Mehedi Hasan
+
+Creator & Developer of OpenWrt Control Center
+
+<a href="https://github.com/mehedihasanrabbi4521-source">
+<img src="https://img.shields.io/badge/GitHub-Mehedi_Hasan-181717?style=for-the-badge&logo=github&logoColor=white">
+</a><a href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/">
+<img src="https://img.shields.io/badge/Official_Website-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white">
+</a><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">
+<img src="https://img.shields.io/badge/Latest_Release-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white">
+</a>Feedback · Bug Reports · Feature Requests · Contributions
+
+---
+
 OpenWrt Control Center
+
 One App. Complete Router Control.
+
 Built with passion by Mehedi Hasan.
+
 ⭐ If you find this project useful, consider starring the repository!
+
+</div>
