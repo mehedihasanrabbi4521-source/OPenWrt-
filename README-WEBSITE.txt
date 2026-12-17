@@ -10,7 +10,7 @@ https://mehedihasanrabbi4521-source.github.io/OPenWrt-/
 
 Pages
 -----
-index.html, features.html, getting-started.html, compatibility.html,
+index.html, features.html, install-openwrt.html, getting-started.html, compatibility.html,
 hotspot-management.html, payment-gateway.html, security.html, faq.html,
 changelog.html, and 404.html.
 
@@ -32,7 +32,7 @@ and browser connectivity may temporarily affect live release data.
 
 Content accuracy
 ----------------
-The supplied Android source is version 6.1.1. This website describes documented
+The supplied Android source is version 6.2.0. This website describes documented
 features and explicitly distinguishes mock-tested software from real hardware
 or payment-provider verification. It does not claim that v6.1.1 is a published
 APK release. The app is an independent third-party Android application and is

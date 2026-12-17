@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OpenWrt Hotspot Management – Vouchers, Captive Portal & Sales</title>
+<title>OpenWrt Hotspot Management | Vouchers &amp; Sales</title>
 <meta name="description" content="Explore hotspot management in OpenWrt Control Center: isolated guest Wi-Fi, captive portal, voucher packages, sales, device sessions, trial access and reporting.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/hotspot-management.html">
 <link rel="icon" type="image/png" href="assets/app-icon.png">
 <meta name="theme-color" content="#f5f4eb">
 <meta property="og:type" content="article"><meta property="og:site_name" content="OpenWrt Control Center">
-<meta property="og:title" content="OpenWrt Hotspot Management – Vouchers, Captive Portal & Sales">
+<meta property="og:title" content="OpenWrt Hotspot Management | Vouchers & Sales">
 <meta property="og:description" content="Understand guest Wi-Fi, voucher packages, captive portal sessions and hotspot sales workflows.">
 <meta property="og:url" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/hotspot-management.html"><meta property="og:image" content="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/assets/app-icon.png">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="OpenWrt Hotspot Management">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="OpenWrt Hotspot Management | Vouchers & Sales">
 <meta name="twitter:description" content="Guest Wi-Fi, voucher packages, captive portal sessions and hotspot sales workflows.">
 <link rel="preload" href="assets/site.css" as="style"><link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"OpenWrt Hotspot Management \u2013 Vouchers, Captive Portal & Sales","description":"Explore hotspot management in OpenWrt Control Center: isolated guest Wi-Fi, captive portal, voucher packages, sales, device sessions, trial access and reporting.","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/hotspot-management.html","isPartOf":{"@type":"WebSite","name":"OpenWrt Control Center","url":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"},{"@type":"ListItem","position":2,"name":"Hotspot management","item":"https://mehedihasanrabbi4521-source.github.io/OPenWrt-/hotspot-management.html"}]}}</script>
@@ -20,7 +20,7 @@
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="index.html"><img src="assets/app-icon.png" alt="" width="42" height="42"><span>OpenWrt Control Center<small>Independent Android companion</small></span></a>
-<nav class="navlinks" aria-label="Main navigation"><a href="index.html" >Home</a><a href="features.html" >Features</a><a href="getting-started.html" >Getting started</a><a href="compatibility.html" aria-current=page>Compatibility</a><a href="hotspot-management.html">Hotspot management</a><a href="payment-gateway.html" >Payment gateway</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a><a href="changelog.html" >Releases</a></nav>
+<nav class="navlinks" aria-label="Main navigation"><a href="index.html" >Home</a><a href="features.html" >Features</a><a href="install-openwrt.html">Install OpenWrt</a><a href="getting-started.html" >Getting started</a><a href="compatibility.html" aria-current=page>Compatibility</a><a href="hotspot-management.html">Hotspot management</a><a href="payment-gateway.html" >Payment gateway</a><a href="security.html" >Security</a><a href="faq.html" >FAQ</a><a href="changelog.html" >Releases</a></nav>
 <a class="nav-cta" href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases" rel="noopener">Get the app ↗</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation">Menu</button>
 </div></header>
@@ -44,7 +44,7 @@
 <h2>How the hotspot workflow works</h2>
 <ol><li>Run the router fit check and confirm the required firmware tools and available resources.</li><li>Create a restore point or backup before changing network and firewall configuration.</li><li>Configure the isolated hotspot network and captive portal.</li><li>Define packages, generate voucher codes and share them with customers.</li><li>Monitor online sessions, voucher status and sales insights from the app.</li></ol>
 <h2>Known limitations and prerequisites</h2>
-<ul><li>The documented hotspot implementation targets OpenWrt 24/25 and uses NoDogSplash. The app source explicitly says it is not expected to work on OpenWrt 21.02.</li><li>Speed limits depend on NoDogSplash traffic shaping; some routers may need additional packages.</li><li>The router clock must be correct for voucher expiry and login timing.</li><li>Network changes can briefly interrupt connectivity.</li><li>Real-router validation of the NoDogSplash binauth/login integration is not claimed by the source documentation; mock-router and script tests are not a substitute for hardware testing.</li><li>Voucher data is stored separately under <code>/etc/owcc-voucher</code>; restore points for <code>/etc/config</code> do not include voucher records.</li></ul>
+<ul><li>The documented hotspot implementation targets OpenWrt 24/25 and uses NoDogSplash. Check the current Compatibility Center and NoDogSplash requirements for your router and firmware before configuring a hotspot.</li><li>Speed limits depend on NoDogSplash traffic shaping; some routers may need additional packages.</li><li>The router clock must be correct for voucher expiry and login timing.</li><li>Network changes can briefly interrupt connectivity.</li><li>The v6.2.0 release reports planned physical-router tests passed, but this does not certify every NoDogSplash version, router model or custom network layout.</li><li>Voucher data is stored separately under <code>/etc/owcc-voucher</code>; restore points for <code>/etc/config</code> do not include voucher records.</li></ul>
 <h2>Manual payment versus online payment</h2>
 <p>Voucher sales can be handled manually. The optional Payment Gateway feature adds a separate backend integration for online payments, hosted checkout, webhooks and voucher fulfilment from reserved stock. Provider adapters in the supplied v6.1.1 source are mock-tested; real provider sandbox or live transactions are not verified.</p>
 <p><a href="payment-gateway.html">Read the Payment Gateway guide</a> · <a href="compatibility.html">Review compatibility and limitations</a> · <a href="security.html">Read security notes</a>.</p>

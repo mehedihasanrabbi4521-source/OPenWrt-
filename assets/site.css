@@ -13,3 +13,11 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 :focus-visible{outline:3px solid #7a9f4b;outline-offset:3px;border-radius:4px}.menu-toggle:focus-visible,.btn:focus-visible,.nav-cta:focus-visible{outline-offset:4px}
+
+/* v6.2.0 website additions */
+.screenshot-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.screenshot-grid figure{margin:0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 28px #1c37220a}
+.screenshot-grid img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:11px;background:var(--surface-2)}
+.screenshot-grid figcaption{padding:10px 2px 2px;font-size:12px;font-weight:800;color:var(--muted)}
+@media(max-width:900px){.screenshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.screenshot-grid{gap:10px}.screenshot-grid figure{padding:8px}}
