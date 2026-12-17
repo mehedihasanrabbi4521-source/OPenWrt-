@@ -21,3 +21,12 @@
 .screenshot-grid figcaption{padding:10px 2px 2px;font-size:12px;font-weight:800;color:var(--muted)}
 @media(max-width:900px){.screenshot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.screenshot-grid{gap:10px}.screenshot-grid figure{padding:8px}}
+
+/* Keep the expanded navigation usable on tablets and narrow desktop screens. */
+@media(max-width:1000px){
+ .menu-toggle{display:block}
+ .navlinks{display:none;position:absolute;top:65px;left:12px;right:12px;background:#fffef9;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);align-items:stretch;flex-direction:column;gap:0}
+ .navlinks.open{display:flex}
+ .navlinks a{padding:10px 9px;font-size:14px}
+ .nav-cta{display:none}
+}
