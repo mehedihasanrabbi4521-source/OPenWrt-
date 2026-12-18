@@ -1,0 +1,135 @@
+name: Website SEO and Link Check
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'android-app.html'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - '.github/workflows/seo-check.yml'
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-seo-check
+  cancel-in-progress: true
+
+jobs:
+  seo-smoke-test:
+    name: Check public website SEO basics
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check pages, metadata, robots and sitemap
+        run: |
+          python - <<'PY'
+          import sys
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+
+          BASE = "https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"
+          REPO = "https://github.com/mehedihasanrabbi4521-source/OPenWrt-"
+          URLS = [BASE, BASE + "android-app.html"]
+          errors = []
+
+          class SEOParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title = False
+                  self.title_text = []
+                  self.description = False
+                  self.canonical = False
+                  self.robots = ""
+                  self.links = []
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == "title":
+                      self.title = True
+                  if tag == "meta":
+                      name = attrs.get("name", "").lower()
+                      if name == "description":
+                          self.description = bool(attrs.get("content", "").strip())
+                      if name == "robots":
+                          self.robots = attrs.get("content", "").lower()
+                  if tag == "link" and attrs.get("rel", "").lower() == "canonical":
+                      self.canonical = bool(attrs.get("href", "").strip())
+                  if tag == "a":
+                      self.links.append(attrs.get("href", ""))
+
+              def handle_endtag(self, tag):
+                  if tag == "title":
+                      self.title = False
+
+              def handle_data(self, data):
+                  if self.title:
+                      self.title_text.append(data.strip())
+
+          def fetch(url):
+              request = urllib.request.Request(
+                  url, headers={"User-Agent": "OpenWrt-Control-Center-SEO-Check/1.0"}
+              )
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return response.read().decode("utf-8", errors="replace")
+
+          for url in URLS:
+              try:
+                  html = fetch(url)
+                  parser = SEOParser()
+                  parser.feed(html)
+                  title = " ".join(parser.title_text).strip()
+                  if not title:
+                      errors.append(f"Missing title: {url}")
+                  if not parser.description:
+                      errors.append(f"Missing meta description: {url}")
+                  if not parser.canonical:
+                      errors.append(f"Missing canonical link: {url}")
+                  if "noindex" in parser.robots:
+                      errors.append(f"Page is marked noindex: {url}")
+                  if REPO not in parser.links:
+                      errors.append(f"Missing GitHub repository link: {url}")
+                  print(f"PASS page: {url} | title={title!r}")
+              except Exception as exc:
+                  errors.append(f"Page check failed: {url} ({exc})")
+
+          try:
+              robots = fetch(BASE + "robots.txt")
+              if "sitemap.xml" not in robots.lower():
+                  errors.append("robots.txt does not reference sitemap.xml")
+              print("PASS robots.txt")
+          except Exception as exc:
+              errors.append(f"robots.txt check failed: {exc}")
+
+          try:
+              sitemap = fetch(BASE + "sitemap.xml")
+              root = ET.fromstring(sitemap)
+              locs = {
+                  node.text.strip()
+                  for node in root.iter()
+                  if node.tag.endswith("loc") and node.text
+              }
+              for required in URLS:
+                  if required not in locs:
+                      errors.append(f"Sitemap is missing URL: {required}")
+              print(f"PASS sitemap.xml ({len(locs)} URLs)")
+          except Exception as exc:
+              errors.append(f"Sitemap check failed: {exc}")
+
+          if errors:
+              print("\nSEO CHECK FAILED:")
+              for error in errors:
+                  print(f" - {error}")
+              sys.exit(1)
+
+          print("\nAll website SEO smoke checks passed.")
+          PY
