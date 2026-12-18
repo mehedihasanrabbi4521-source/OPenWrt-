@@ -10,6 +10,7 @@ This repository contains the Android app project files, documentation, and offic
 - **Official project website:** [OpenWrt Control Center](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
 - **Android app information:** [Features, setup and APK details](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/android-app.html)
 - **Source code and documentation:** browse this repository below.
+- **OpenWrt Android app source code on GitHub:** [OpenWrt Control Center repository](https://github.com/mehedihasanrabbi4521-source/OPenWrt-).
 
 **Topics:** OpenWrt Android app, OpenWrt router management, Wi-Fi management, network monitoring, router diagnostics, hotspot management, VPN management.
 
