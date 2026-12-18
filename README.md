@@ -1,6 +1,6 @@
-# OpenWrt Control Center: OpenWrt Router Management App for Android
+# OpenWrt Android App on GitHub: OpenWrt Control Center
 
-**OpenWrt Control Center** is an independent **OpenWrt Android app** for managing compatible routers from an Android phone or tablet. This GitHub repository is the project's source-code and documentation home for OpenWrt router management, Wi-Fi administration, connected-device monitoring, network diagnostics, and supported VPN, remote-access, and hotspot workflows.
+**OpenWrt Control Center** is an independent **OpenWrt Android app on GitHub** for managing compatible routers from an Android phone or tablet. This repository is the source-code home for an **OpenWrt router management app**, with documentation for Wi-Fi administration, connected-device monitoring, network diagnostics, and supported VPN, remote-access, and hotspot workflows.
 
 If you are searching GitHub for an **OpenWrt Android app**, **OpenWrt router management app**, **OpenWrt Wi-Fi management tool**, or **Android app to manage an OpenWrt router**, this is the repository for OpenWrt Control Center. It is a router-management application—not an OpenWrt firmware distribution—and it does not install or flash OpenWrt. Available features depend on router hardware, OpenWrt version, installed packages, network access, and permissions.
 
@@ -11,8 +11,6 @@ Use this repository to explore the app project and documentation, or visit GitHu
 - **Android app information:** [Features, setup and APK details](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/android-app.html)
 - **Source code and documentation:** browse this repository below.
 - **OpenWrt Android app source code on GitHub:** [OpenWrt Control Center repository](https://github.com/mehedihasanrabbi4521-source/OPenWrt-).
-
-**Topics:** OpenWrt Android app, OpenWrt router management, Wi-Fi management, network monitoring, router diagnostics, hotspot management, VPN management.
 
 
 ## OpenWrt Android Router Management: Quick Answers
