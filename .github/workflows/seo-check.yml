@@ -22,11 +22,11 @@ concurrency:
 
 jobs:
   seo-smoke-test:
-    name: Check public website SEO basics
+    name: Check every indexed website page
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Check pages, metadata, robots and sitemap
+      - name: Check sitemap, robots and SEO metadata on every sitemap page
         run: |
           python - <<'PY'
           import sys
@@ -41,69 +41,47 @@ jobs:
           class SEOParser(HTMLParser):
               def __init__(self):
                   super().__init__()
-                  self.title = False
+                  self.in_title = False
                   self.title_text = []
                   self.description = False
-                  self.canonical = False
-                  self.twitter_card = False
+                  self.canonical = ""
                   self.robots = ""
+                  self.twitter_card = False
                   self.links = []
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
                   if tag == "title":
-                      self.title = True
+                      self.in_title = True
                   if tag == "meta":
                       name = attrs.get("name", "").lower()
                       if name == "description":
                           self.description = bool(attrs.get("content", "").strip())
-                      if name == "robots":
+                      elif name == "robots":
                           self.robots = attrs.get("content", "").lower()
-                      if name == "twitter:card":
+                      elif name == "twitter:card":
                           self.twitter_card = bool(attrs.get("content", "").strip())
                   if tag == "link" and attrs.get("rel", "").lower() == "canonical":
-                      self.canonical = bool(attrs.get("href", "").strip())
+                      self.canonical = attrs.get("href", "")
                   if tag == "a":
                       self.links.append(attrs.get("href", ""))
 
               def handle_endtag(self, tag):
                   if tag == "title":
-                      self.title = False
+                      self.in_title = False
 
               def handle_data(self, data):
-                  if self.title:
+                  if self.in_title:
                       self.title_text.append(data.strip())
 
           def fetch(url):
               request = urllib.request.Request(
-                  url, headers={"User-Agent": "OpenWrt-Control-Center-SEO-Check/1.0"}
+                  url, headers={"User-Agent": "OpenWrt-Control-Center-SEO-Check/2.0"}
               )
               with urllib.request.urlopen(request, timeout=20) as response:
                   if response.status != 200:
                       raise RuntimeError(f"HTTP {response.status}: {url}")
                   return response.read().decode("utf-8", errors="replace")
-
-          for url in URLS:
-              try:
-                  html = fetch(url)
-                  parser = SEOParser()
-                  parser.feed(html)
-                  title = " ".join(parser.title_text).strip()
-                  if not title:
-                      errors.append(f"Missing title: {url}")
-                  if not parser.description:
-                      errors.append(f"Missing meta description: {url}")
-                  if not parser.canonical:
-                      errors.append(f"Missing canonical link: {url}")
-                  if not parser.twitter_card:
-                      errors.append(f"Missing Twitter card metadata: {url}")
-                  if "noindex" in parser.robots:
-                      errors.append(f"Page is marked noindex: {url}")
-                  if REPO not in parser.links:
-                      errors.append(f"Missing GitHub repository link: {url}")
-                  print(f"PASS page: {url} | title={title!r}")
-              except Exception as exc:
-                  errors.append(f"Page check failed: {url} ({exc})")
 
           try:
               robots = fetch(BASE + "robots.txt")
@@ -116,16 +94,17 @@ jobs:
           try:
               sitemap = fetch(BASE + "sitemap.xml")
               root = ET.fromstring(sitemap)
-              locs = sorted({
+              urls = sorted({
                   node.text.strip()
                   for node in root.iter()
                   if node.tag.endswith("loc") and node.text
               })
-              if not locs:
+              if not urls:
                   errors.append("Sitemap contains no URLs")
-              if BASE not in locs:
+              if BASE not in urls:
                   errors.append(f"Sitemap is missing homepage: {BASE}")
-              for url in locs:
+
+              for url in urls:
                   if not url.startswith(BASE):
                       errors.append(f"Unexpected off-site sitemap URL: {url}")
                       continue
@@ -140,22 +119,26 @@ jobs:
                           errors.append(f"Missing meta description: {url}")
                       if not parser.canonical:
                           errors.append(f"Missing canonical link: {url}")
+                      elif parser.canonical != url:
+                          errors.append(f"Canonical mismatch: {url} declares {parser.canonical}")
                       if "noindex" in parser.robots:
                           errors.append(f"Sitemap page is marked noindex: {url}")
                       if not parser.twitter_card:
                           errors.append(f"Missing Twitter card metadata: {url}")
-                      print(f"PASS sitemap page: {url} | title={title!r}")
+                      if url in (BASE, BASE + "android-app.html") and REPO not in parser.links:
+                          errors.append(f"Missing GitHub repository link: {url}")
+                      print(f"PASS page: {url} | title={title!r}")
                   except Exception as exc:
-                      errors.append(f"Sitemap page check failed: {url} ({exc})")
-              print(f"PASS sitemap.xml ({len(locs)} URLs)")
+                      errors.append(f"Page check failed: {url} ({exc})")
+              print(f"PASS sitemap.xml ({len(urls)} URLs)")
           except Exception as exc:
               errors.append(f"Sitemap check failed: {exc}")
 
           if errors:
-              print("\nSEO CHECK FAILED:")
+              print("\\nSEO CHECK FAILED:")
               for error in errors:
                   print(f" - {error}")
               sys.exit(1)
 
-          print("\nAll website SEO smoke checks passed.")
+          print("\\nAll sitemap-page SEO checks passed.")
           PY
