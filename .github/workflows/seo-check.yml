@@ -5,8 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'index.html'
-      - 'android-app.html'
+      - '**.html'
       - 'sitemap.xml'
       - 'robots.txt'
       - '.github/workflows/seo-check.yml'
@@ -37,7 +36,6 @@ jobs:
 
           BASE = "https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"
           REPO = "https://github.com/mehedihasanrabbi4521-source/OPenWrt-"
-          URLS = [BASE, BASE + "android-app.html"]
           errors = []
 
           class SEOParser(HTMLParser):
@@ -47,6 +45,7 @@ jobs:
                   self.title_text = []
                   self.description = False
                   self.canonical = False
+                  self.twitter_card = False
                   self.robots = ""
                   self.links = []
 
@@ -60,6 +59,8 @@ jobs:
                           self.description = bool(attrs.get("content", "").strip())
                       if name == "robots":
                           self.robots = attrs.get("content", "").lower()
+                      if name == "twitter:card":
+                          self.twitter_card = bool(attrs.get("content", "").strip())
                   if tag == "link" and attrs.get("rel", "").lower() == "canonical":
                       self.canonical = bool(attrs.get("href", "").strip())
                   if tag == "a":
@@ -94,6 +95,8 @@ jobs:
                       errors.append(f"Missing meta description: {url}")
                   if not parser.canonical:
                       errors.append(f"Missing canonical link: {url}")
+                  if not parser.twitter_card:
+                      errors.append(f"Missing Twitter card metadata: {url}")
                   if "noindex" in parser.robots:
                       errors.append(f"Page is marked noindex: {url}")
                   if REPO not in parser.links:
@@ -113,14 +116,37 @@ jobs:
           try:
               sitemap = fetch(BASE + "sitemap.xml")
               root = ET.fromstring(sitemap)
-              locs = {
+              locs = sorted({
                   node.text.strip()
                   for node in root.iter()
                   if node.tag.endswith("loc") and node.text
-              }
-              for required in URLS:
-                  if required not in locs:
-                      errors.append(f"Sitemap is missing URL: {required}")
+              })
+              if not locs:
+                  errors.append("Sitemap contains no URLs")
+              if BASE not in locs:
+                  errors.append(f"Sitemap is missing homepage: {BASE}")
+              for url in locs:
+                  if not url.startswith(BASE):
+                      errors.append(f"Unexpected off-site sitemap URL: {url}")
+                      continue
+                  try:
+                      html = fetch(url)
+                      parser = SEOParser()
+                      parser.feed(html)
+                      title = " ".join(parser.title_text).strip()
+                      if not title:
+                          errors.append(f"Missing title: {url}")
+                      if not parser.description:
+                          errors.append(f"Missing meta description: {url}")
+                      if not parser.canonical:
+                          errors.append(f"Missing canonical link: {url}")
+                      if "noindex" in parser.robots:
+                          errors.append(f"Sitemap page is marked noindex: {url}")
+                      if not parser.twitter_card:
+                          errors.append(f"Missing Twitter card metadata: {url}")
+                      print(f"PASS sitemap page: {url} | title={title!r}")
+                  except Exception as exc:
+                      errors.append(f"Sitemap page check failed: {url} ({exc})")
               print(f"PASS sitemap.xml ({len(locs)} URLs)")
           except Exception as exc:
               errors.append(f"Sitemap check failed: {exc}")
