@@ -1,5 +1,7 @@
 # OpenWrt Android App on GitHub: OpenWrt Control Center
 
+![OpenWrt Control Center: Android app to manage compatible OpenWrt routers](assets/social-preview.png)
+
 **OpenWrt Control Center** is an independent **OpenWrt Android app on GitHub** for managing compatible routers from an Android phone or tablet. This repository is the source-code home for an **OpenWrt router management app**, with documentation for Wi-Fi administration, connected-device monitoring, network diagnostics, and supported VPN, remote-access, and hotspot workflows.
 
 If you are searching GitHub for an **OpenWrt Android app**, **OpenWrt router management app**, **OpenWrt Wi-Fi management tool**, or **Android app to manage an OpenWrt router**, this is the repository for OpenWrt Control Center. It is a router-management application—not an OpenWrt firmware distribution—and it does not install or flash OpenWrt. Available features depend on router hardware, OpenWrt version, installed packages, network access, and permissions.
@@ -41,63 +43,79 @@ No. OpenWrt Control Center is an independent third-party project and is not affi
 
 
 
-<div align="center"><img src="assets/readme-v6.2.0/logo.png" width="130" alt="OpenWrt Control Center Logo">OpenWrt Control Center
+<div align="center">
 
-Your OpenWrt Network. Clearly in Control.
+<img src="assets/readme-v6.2.0/logo.png" width="130" alt="OpenWrt Control Center Logo">
 
-A Complete Android Platform for OpenWrt Router Management
+**OpenWrt Control Center**
+
+*Your OpenWrt Network. Clearly in Control.*
+
+<h2 align="center">A Complete Android Platform for OpenWrt Router Management</h2>
 
 Manage routers, monitor network performance, configure Wi-Fi, automate network operations, manage VPN connections and operate hotspot businesses — all from one application.
 
 <p>
-<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_APK-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white"></a>
-<a href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"><img src="https://img.shields.io/badge/OFFICIAL_WEBSITE-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-"><img src="https://img.shields.io/badge/GITHUB-Repository-181717?style=for-the-badge&logo=github&logoColor=white"></a>
-</p><img src="https://img.shields.io/badge/Version-6.2.0-blue?style=flat-square">
-<img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square&logo=android">
-<img src="https://img.shields.io/badge/Router-OpenWrt-00A859?style=flat-square">
-<img src="https://img.shields.io/badge/Framework-Capacitor_6-119EFF?style=flat-square"></div>---
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_APK-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download the OpenWrt Control Center APK v6.2.0"></a>
+<a href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"><img src="https://img.shields.io/badge/OFFICIAL_WEBSITE-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit the official OpenWrt Control Center website"></a>
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-"><img src="https://img.shields.io/badge/GITHUB-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="OpenWrt Control Center GitHub repository"></a>
+</p>
 
-📱 App Information
+<img src="https://img.shields.io/badge/Version-6.2.0-blue?style=flat-square" alt="Version 6.2.0">
+<img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square&logo=android" alt="Platform Android">
+<img src="https://img.shields.io/badge/Router-OpenWrt-00A859?style=flat-square" alt="Router platform OpenWrt">
+<img src="https://img.shields.io/badge/Framework-Capacitor_6-119EFF?style=flat-square" alt="Framework Capacitor 6">
+
+</div>
+
+---
+
+
+## 📱 App Information
 
 <table>
 <tr>
 <td width="35%" align="center">
 <img src="assets/readme-v6.2.0/logo.png" width="120" alt="Application Icon">
 </td>
-<td width="65%">OpenWrt Control Center
+<td width="65%">
 
-Developer: Mehedi Hasan
+**OpenWrt Control Center**
 
-Category: Network & Router Management
+**Developer:** Mehedi Hasan
 
-Version: v6.2.0
+**Category:** Network & Router Management
 
-Platform: Android
+**Version:** v6.2.0
 
-Application ID: "com.openwrt.controlcenter"
+**Platform:** Android
 
-Framework: Capacitor 6
+**Application ID:** `com.openwrt.controlcenter`
 
-Router Platform: OpenWrt
+**Framework:** Capacitor 6
+
+**Router Platform:** OpenWrt
 
 </td>
 </tr>
-</table>📥 Download Application
+</table>
 
-Package| Download
-ARM64 APK| "Download" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
-Universal APK| "Download" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+## 📥 Download Application
 
-Latest Release: v6.2.0
+| Package | Download |
+|---|---|
+| ARM64 APK | [Download](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest) |
+| Universal APK | [Download](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest) |
 
-"View All Releases" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases)
+**Latest Release:** v6.2.0
 
-"Visit Official Website" (https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
+[View All Releases](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases)
+
+[Visit Official Website](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
 
 ---
 
-🌟 About the Application
+## 🌟 About the Application
 
 OpenWrt Control Center is an advanced Android application designed to make OpenWrt router administration easier, smarter and more accessible.
 
@@ -111,11 +129,11 @@ One App. Complete Router Control.
 
 ---
 
-🆕 What's New in v6.2.0
+## 🆕 What's New in v6.2.0
 
 A major evolution after v5.2.2.
 
-1. 🧩 Advanced Compatibility Center
+#### 1. 🧩 Advanced Compatibility Center
 
 - Automatic router model and board detection.
 - OpenWrt firmware and kernel identification.
@@ -133,7 +151,7 @@ A major evolution after v5.2.2.
 - Offline IPK/APK package validation.
 - Compatibility report export.
 
-2. ⚡ Adaptive Performance Profiles
+#### 2. ⚡ Adaptive Performance Profiles
 
 - Automatic profile selection.
 - Light performance profile.
@@ -144,7 +162,7 @@ A major evolution after v5.2.2.
 - Request optimization.
 - Improved low-resource router handling.
 
-3. 🔁 Automatic Wi-Fi Client Internet Failover
+#### 3. 🔁 Automatic Wi-Fi Client Internet Failover
 
 - Primary and backup internet switching.
 - Router-side failover daemon.
@@ -163,7 +181,7 @@ A major evolution after v5.2.2.
 - Persistent event history.
 - AP+STA hardware limitation detection.
 
-4. 🚀 Improved Router-Based Speed Test
+#### 4. 🚀 Improved Router-Based Speed Test
 
 - Download speed measurement.
 - Upload speed measurement.
@@ -184,7 +202,7 @@ A major evolution after v5.2.2.
 - Speed test history.
 - Partial-result detection.
 
-5. 🖼 Smart Router Photo Detection
+#### 5. 🖼 Smart Router Photo Detection
 
 - Automatic router manufacturer identification.
 - Router model identification.
@@ -198,7 +216,7 @@ A major evolution after v5.2.2.
 - Custom router photo support.
 - Generic fallback router images.
 
-6. 💳 Additional Hotspot Payment Methods
+#### 6. 💳 Additional Hotspot Payment Methods
 
 New manual verification workflows:
 
@@ -208,7 +226,7 @@ New manual verification workflows:
 
 Customers can submit transaction IDs, while hotspot owners verify transactions against their own payment statements before approving orders.
 
-7. 🔤 Typography Improvements
+#### 7. 🔤 Typography Improvements
 
 - Just Breathe font.
 - Aspire font.
@@ -217,9 +235,9 @@ Customers can submit transaction IDs, while hotspot owners verify transactions a
 
 ---
 
-🚀 Complete Feature Collection
+## 🚀 Complete Feature Collection
 
-📡 1. Router Management
+### 📡 1. Router Management
 
 - Centralized router dashboard.
 - System information.
@@ -240,7 +258,7 @@ Customers can submit transaction IDs, while hotspot owners verify transactions a
 - Configuration backup and restore.
 - Firmware management and installation guidance.
 
-📊 2. Network Intelligence
+### 📊 2. Network Intelligence
 
 - Network topology.
 - Latency monitoring.
@@ -256,7 +274,7 @@ Customers can submit transaction IDs, while hotspot owners verify transactions a
 - Latency heatmaps.
 - Internet outage monitoring.
 
-🧩 3. Compatibility & Package Center
+### 🧩 3. Compatibility & Package Center
 
 - Hardware identification.
 - Firmware assessment.
@@ -269,7 +287,7 @@ Customers can submit transaction IDs, while hotspot owners verify transactions a
 - Failed-installation rollback.
 - Compatibility report generation.
 
-🔁 4. Network Reliability
+### 🔁 4. Network Reliability
 
 - Automatic internet failover.
 - Primary and backup interfaces.
@@ -282,7 +300,7 @@ Customers can submit transaction IDs, while hotspot owners verify transactions a
 - Manual failover controls.
 - Recovery verification.
 
-⚡ 5. Advanced Speed Test
+### ⚡ 5. Advanced Speed Test
 
 - Download and upload speed.
 - Ping and jitter.
@@ -295,7 +313,7 @@ Customers can submit transaction IDs, while hotspot owners verify transactions a
 - Measurement verification.
 - Test history.
 
-🔐 6. VPN & Remote Access
+### 🔐 6. VPN & Remote Access
 
 - WireGuard configuration import.
 - VPN Kill Switch.
@@ -309,7 +327,7 @@ Customers can submit transaction IDs, while hotspot owners verify transactions a
 - Remote router connectivity.
 - Telegram integration.
 
-🛠 7. Network Toolkit
+### 🛠 7. Network Toolkit
 
 A collection of 43 network utilities, including:
 
@@ -324,7 +342,7 @@ A collection of 43 network utilities, including:
 - MTR and TCP dump utilities.
 - Additional network troubleshooting tools.
 
-🏪 8. Hotspot Management
+### 🏪 8. Hotspot Management
 
 - Guest hotspot network.
 - Captive portal integration.
@@ -343,7 +361,7 @@ A collection of 43 network utilities, including:
 - Printable voucher cards.
 - Hotspot sales tracking.
 
-💰 9. Sales Desk & Business Management
+### 💰 9. Sales Desk & Business Management
 
 - Quick Sell.
 - Cash payment records.
@@ -358,11 +376,11 @@ A collection of 43 network utilities, including:
 - CSV export.
 - Online and manual payment separation.
 
-💳 10. Advanced Payment Gateway
+### 💳 10. Advanced Payment Gateway
 
 A separate payment backend for hotspot businesses.
 
-Payment Features
+#### Payment Features
 
 - Guided payment gateway setup.
 - Simple and Advanced configuration.
@@ -384,7 +402,7 @@ Payment Features
 - Refund workflows.
 - Order audit trail.
 
-Automated Payment Adapters
+#### Automated Payment Adapters
 
 - Stripe
 - PayPal
@@ -400,7 +418,7 @@ Automated Payment Adapters
 - Square
 - Custom REST/JSON/XML adapter
 
-Manual Payment Verification
+#### Manual Payment Verification
 
 - Nagad
 - Upay
@@ -408,7 +426,7 @@ Manual Payment Verification
 
 Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, not automated merchant API integrations. Automated adapters require valid provider credentials and live integration testing before production use.
 
-🤖 11. Automation & Router Assistant
+### 🤖 11. Automation & Router Assistant
 
 - Scheduled router reboot.
 - Scheduled configuration backups.
@@ -422,7 +440,7 @@ Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, n
 - Rollback support.
 - Automation history.
 
-🛡 12. Security & Privacy
+### 🛡 12. Security & Privacy
 
 - PIN-based app lock.
 - Biometric authentication integration.
@@ -440,7 +458,7 @@ Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, n
 - SSRF protection.
 - Sensitive-data redaction.
 
-🌐 13. Multi-Router Fleet Management
+### 🌐 13. Multi-Router Fleet Management
 
 - Multiple router profiles.
 - Router inventory.
@@ -451,7 +469,7 @@ Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, n
 - Audit logs.
 - Support bundles.
 
-🎨 14. Themes & Personalization
+### 🎨 14. Themes & Personalization
 
 - Light theme.
 - Dark theme.
@@ -467,7 +485,7 @@ Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, n
 - High contrast.
 - Reduced-motion support.
 
-🌍 15. Language & Accessibility
+### 🌍 15. Language & Accessibility
 
 - English interface.
 - Bengali interface support.
@@ -478,7 +496,7 @@ Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, n
 - Tablet-responsive layout.
 - Foldable-screen support.
 
-📖 16. Instructions Center
+### 📖 16. Instructions Center
 
 - 38 searchable help topics.
 - English and Bengali instructions.
@@ -494,38 +512,38 @@ Important: Nagad, Upay and Rocket use owner-verified transaction ID workflows, n
 
 ---
 
-🖼 Application Screenshots
+## 🖼 Application Screenshots
 
 Explore the application interface.
 
 <table>
 <tr>
 <td width="50%" align="center">
-<img src="assets/readme-v6.2.0/screenshots/system.png" width="100%" alt="System Dashboard">System Dashboard
+<img src="assets/readme-v6.2.0/screenshots/system.png" width="100%" alt="System Dashboard"><br>System Dashboard
 
 </td>
 <td width="50%" align="center">
-<img src="assets/readme-v6.2.0/screenshots/wifi.png" width="100%" alt="Wi-Fi Management">Wi-Fi Management
-
-</td>
-</tr>
-<tr>
-<td width="50%" align="center">
-<img src="assets/readme-v6.2.0/screenshots/speed-test.png" width="100%" alt="Speed Test">Speed Test
-
-</td>
-<td width="50%" align="center">
-<img src="assets/readme-v6.2.0/screenshots/network-toolkit.png" width="100%" alt="Network Toolkit">Network Toolkit
+<img src="assets/readme-v6.2.0/screenshots/wifi.png" width="100%" alt="Wi-Fi Management"><br>Wi-Fi Management
 
 </td>
 </tr>
 <tr>
 <td width="50%" align="center">
-<img src="assets/readme-v6.2.0/screenshots/dashboard.png" width="100%" alt="Remote Connectivity">Remote Connectivity
+<img src="assets/readme-v6.2.0/screenshots/speed-test.png" width="100%" alt="Speed Test"><br>Speed Test
 
 </td>
 <td width="50%" align="center">
-<img src="assets/readme-v6.2.0/screenshots/device-management.png" width="100%" alt="Device Management">Device Management
+<img src="assets/readme-v6.2.0/screenshots/network-toolkit.png" width="100%" alt="Network Toolkit"><br>Network Toolkit
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/dashboard.png" width="100%" alt="Remote Connectivity"><br>Remote Connectivity
+
+</td>
+<td width="50%" align="center">
+<img src="assets/readme-v6.2.0/screenshots/device-management.png" width="100%" alt="Device Management"><br>Device Management
 
 </td>
 </tr>
@@ -535,13 +553,15 @@ Explore the application interface.
 
 </td>
 <td width="50%" align="center">
-<img src="assets/readme-v6.2.0/screenshots/router-services.png" width="100%" alt="Router Services">Router Services
+<img src="assets/readme-v6.2.0/screenshots/router-services.png" width="100%" alt="Router Services"><br>Router Services
 
 </td>
 </tr>
-</table>---
+</table>
 
-📋 Router Compatibility
+---
+
+## 📋 Router Compatibility
 
 OpenWrt Control Center uses a capability-based compatibility architecture.
 
@@ -559,7 +579,7 @@ Feature availability depends on:
 
 Compatibility checks provide guidance, not hardware certification.
 
-Known Limitations
+### Known Limitations
 
 - Data Usage Monitor requires nftables; iptables-only firmware is reported as unsupported.
 - Wi-Fi AP+STA depends on radio hardware and driver capabilities.
@@ -569,84 +589,91 @@ Known Limitations
 
 ---
 
-📲 Installation Guide
+## 📲 Installation Guide
 
-Step 1 — Download
+### Step 1 — Download
 
 Visit the official release page:
 
-"Download OpenWrt Control Center v6.2.0" (https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+[Download OpenWrt Control Center v6.2.0](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
 
-Step 2 — Choose APK
+### Step 2 — Choose APK
 
 Select the appropriate ARM64 or Universal APK from the published release assets.
 
-Step 3 — Install
+### Step 3 — Install
 
 Install the downloaded APK on your Android device. Allow installation from the relevant source if Android requests permission.
 
-Step 4 — Connect Router
+### Step 4 — Connect Router
 
 Connect your phone to the OpenWrt router or configure a supported remote connection.
 
-Step 5 — Start Managing
+### Step 5 — Start Managing
 
 Enter the router address and required login credentials, then access the available management tools.
 
 ---
 
-🖥 Payment Backend Deployment
+## 🖥 Payment Backend Deployment
 
 The payment backend is located in:
 
-"backend/"
+`backend/`
 
-Requirements
+### Requirements
 
 - Node.js >= 22.13.
-- SQLite support through "node:sqlite".
+- SQLite support through `node:sqlite`.
 - HTTPS domain for production.
 - Proper encryption key configuration.
 - Valid payment provider credentials.
 
-Docker Deployment
+### Docker Deployment
 
+```bash
 cd backend
 cp .env.example .env
+```
 
 Configure the environment variables and encryption key.
 
 Then run:
 
+```bash
 docker compose up -d
+```
 
 Check backend availability:
 
+```bash
 curl https://your-domain/health
+```
 
 Detailed instructions:
 
-"Payment Backend Documentation" (backend/README.md)
+**Payment Backend Documentation** — included in the source ZIP: `backend/README.md`
 
 ---
 
-🧪 Testing & Verification
+## 🧪 Testing & Verification
 
 The v6.2.0 source includes automated unit and browser tests.
 
-Reported Test Results
+### Reported Test Results
 
-Category| Result
-JavaScript syntax checks| 75/75 passed
-Unit test suites| 23 suites passed
-New v6.2.0 browser checks| 22/22 passed
-Compatibility engine tests| Passed
-Failover logic tests| Passed
-Speed test engine tests| Passed
-Router photo fixture tests| Passed
-Payment backend tests| Passed
+| Category | Result |
+|---|---|
+| JavaScript syntax checks | 75/75 passed |
+| Unit test suites | 23 suites passed |
+| New v6.2.0 browser checks | 22/22 passed |
+| Compatibility engine tests | Passed |
+| Failover logic tests | Passed |
+| Speed test engine tests | Passed |
+| Router photo fixture tests | Passed |
+| Payment backend tests | Passed |
 
-Testing Transparency
+### Testing Transparency
 
 Automated test results do not automatically establish compatibility with every physical router or payment provider.
 
@@ -654,11 +681,11 @@ Physical hardware behaviour, live payment transactions and individual provider p
 
 Two older browser regression failures are documented in the test report.
 
-"View Test Report" (docs/TEST_REPORT_6.2.0.md)
+**View Test Report** — included in the source ZIP: `docs/TEST_REPORT_6.2.0.md`
 
 ---
 
-🔒 Security
+## 🔒 Security
 
 Security is an important part of OpenWrt Control Center.
 
@@ -678,45 +705,47 @@ The project includes:
 
 Read the security documentation:
 
-"Security Documentation" (docs/SECURITY.md)
+**Security Documentation** — included in the source ZIP: `docs/SECURITY.md`
 
 Always create a router backup before applying major configuration changes.
 
 ---
 
-📚 Project Documentation
+## 📚 Project Documentation
 
-Document| Description
-"Release Notes" (RELEASE_NOTES.md)| Version history and changes
-"Build Instructions" (BUILD_INSTRUCTIONS.md)| Android build guide
-"Architecture" (docs/ARCHITECTURE.md)| Application architecture
-"Router Compatibility" (docs/ROUTER_COMPATIBILITY.md)| Compatibility documentation
-"Security" (docs/SECURITY.md)| Security information
-"API Reference" (docs/API_REFERENCE.md)| API documentation
-"Test Report" (docs/TEST_REPORT_6.2.0.md)| Testing results
-"Payment Backend" (backend/README.md)| Backend deployment
-"Cloudflare Relay" (relay/README.md)| Remote access setup
-
----
-
-🛠 Technology Stack
-
-Technology| Purpose
-HTML5| Application interface
-CSS3| Styling and themes
-JavaScript| Application logic
-Capacitor 6| Android integration
-Java| Native Android components
-OpenWrt ubus| Router communication
-SSH| Router management fallback
-Shell Scripts| Router-side operations
-Node.js| Payment backend
-SQLite| Backend database
-Docker| Backend deployment
+| Document | Description | Path in the source ZIP |
+|---|---|---|
+| Release Notes | Version history and changes | `RELEASE_NOTES.md` |
+| Build Instructions | Android build guide | `BUILD_INSTRUCTIONS.md` |
+| Architecture | Application architecture | `docs/ARCHITECTURE.md` |
+| Router Compatibility | Compatibility documentation | `docs/ROUTER_COMPATIBILITY.md` |
+| Security | Security information | `docs/SECURITY.md` |
+| API Reference | API documentation | `docs/API_REFERENCE.md` |
+| Test Report | Testing results | `docs/TEST_REPORT_6.2.0.md` |
+| Payment Backend | Backend deployment | `backend/README.md` |
+| Cloudflare Relay | Remote access setup | `relay/README.md` |
 
 ---
 
-🗺 Future Development
+## 🛠 Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application interface |
+| CSS3 | Styling and themes |
+| JavaScript | Application logic |
+| Capacitor 6 | Android integration |
+| Java | Native Android components |
+| OpenWrt ubus | Router communication |
+| SSH | Router management fallback |
+| Shell Scripts | Router-side operations |
+| Node.js | Payment backend |
+| SQLite | Backend database |
+| Docker | Backend deployment |
+
+---
+
+## 🗺 Future Development
 
 OpenWrt Control Center is continuously evolving.
 
@@ -734,7 +763,7 @@ Future features will be announced when implemented.
 
 ---
 
-⚠️ Disclaimer
+## ⚠️ Disclaimer
 
 OpenWrt Control Center is an independent third-party application.
 
@@ -752,23 +781,31 @@ Always maintain a backup before making important router changes.
 
 ---
 
-👨‍💻 Developer
+## 👨‍💻 Developer
 
-<div align="center"><img src="assets/readme-v6.2.0/logo.png" width="100" alt="OpenWrt Control Center">Mehedi Hasan
+<div align="center">
+
+<img src="assets/readme-v6.2.0/logo.png" width="100" alt="OpenWrt Control Center">
+
+**Mehedi Hasan**
 
 Creator & Developer of OpenWrt Control Center
 
 <a href="https://github.com/mehedihasanrabbi4521-source">
-<img src="https://img.shields.io/badge/GitHub-Mehedi_Hasan-181717?style=for-the-badge&logo=github&logoColor=white">
-</a><a href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/">
-<img src="https://img.shields.io/badge/Official_Website-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white">
-</a><a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">
-<img src="https://img.shields.io/badge/Latest_Release-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white">
-</a>Feedback · Bug Reports · Feature Requests · Contributions
+<img src="https://img.shields.io/badge/GitHub-Mehedi_Hasan-181717?style=for-the-badge&logo=github&logoColor=white" alt="Mehedi Hasan on GitHub">
+</a>
+<a href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/">
+<img src="https://img.shields.io/badge/Official_Website-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official website">
+</a>
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">
+<img src="https://img.shields.io/badge/Latest_Release-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Latest release v6.2.0">
+</a>
+
+Feedback · Bug Reports · Feature Requests · Contributions — [open an issue](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues)
 
 ---
 
-OpenWrt Control Center
+**OpenWrt Control Center**
 
 One App. Complete Router Control.
 
