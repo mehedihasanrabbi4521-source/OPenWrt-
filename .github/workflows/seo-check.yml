@@ -33,6 +33,7 @@ jobs:
       - name: Validate SEO metadata, sitemap and public pages
         run: |
           python - <<'PY'
+          import json
           import sys
           import urllib.request
           import xml.etree.ElementTree as ET
@@ -53,12 +54,18 @@ jobs:
                   self.robots = ""
                   self.twitter_card = False
                   self.og_title = False
+                  self.og_image = False
+                  self.in_ld = False
+                  self.ld_blocks = []
                   self.links = []
 
               def handle_starttag(self, tag, attrs):
                   attrs = dict(attrs)
                   if tag == "title":
                       self.in_title = True
+                  if tag == "script" and attrs.get("type") == "application/ld+json":
+                      self.in_ld = True
+                      self.ld_blocks.append("")
                   if tag == "meta":
                       name = attrs.get("name", "").lower()
                       prop = attrs.get("property", "").lower()
@@ -70,6 +77,8 @@ jobs:
                           self.twitter_card = bool(attrs.get("content", "").strip())
                       if prop == "og:title":
                           self.og_title = bool(attrs.get("content", "").strip())
+                      if prop == "og:image":
+                          self.og_image = attrs.get("content", "").startswith("https://")
                   if tag == "link" and attrs.get("rel", "").lower() == "canonical":
                       self.canonical = attrs.get("href", "")
                   if tag == "a":
@@ -78,10 +87,14 @@ jobs:
               def handle_endtag(self, tag):
                   if tag == "title":
                       self.in_title = False
+                  if tag == "script":
+                      self.in_ld = False
 
               def handle_data(self, data):
                   if self.in_title:
                       self.title_text.append(data.strip())
+                  if self.in_ld and self.ld_blocks:
+                      self.ld_blocks[-1] += data
 
           def fetch(url):
               request = urllib.request.Request(
@@ -136,6 +149,15 @@ jobs:
                           errors.append(f"Missing Twitter card metadata: {path}")
                       if not parser.og_title:
                           errors.append(f"Missing Open Graph title: {path}")
+                      if not parser.og_image:
+                          errors.append(f"Missing absolute Open Graph image: {path}")
+                      if not parser.ld_blocks:
+                          errors.append(f"Missing JSON-LD structured data: {path}")
+                      for block in parser.ld_blocks:
+                          try:
+                              json.loads(block)
+                          except ValueError as exc:
+                              errors.append(f"Invalid JSON-LD in {path}: {exc}")
                       if url in (BASE, BASE + "android-app.html") and REPO not in parser.links:
                           errors.append(f"Missing GitHub repository link: {path}")
                       try:
