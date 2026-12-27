@@ -15,6 +15,7 @@
   const releasesUrl = `https://github.com/${owner}/${repo}/releases`;
   const apiUrl = `https://api.github.com/repos/${owner}/${repo}/releases?per_page=100`;
   const latestBoxes = document.querySelectorAll("[data-latest-release]");
+  const appVersions = document.querySelectorAll("[data-app-version]");
   const releaseBoxes = document.querySelectorAll("[data-release-list]");
   const historyBoxes = document.querySelectorAll("[data-release-history]");
   const fmtDate = value => {
@@ -72,6 +73,7 @@
       const stable = payload.filter(stableRelease).sort((a,b) =>
         new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
       const latest = stable[0];
+      if (latest) appVersions.forEach(box => {box.textContent = latest.tag_name || latest.name || "Latest release";});
 
       latestBoxes.forEach(box => {
         box.innerHTML = latest
