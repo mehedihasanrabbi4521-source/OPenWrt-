@@ -8,12 +8,32 @@ If you are searching GitHub for an **OpenWrt Android app**, **OpenWrt router man
 
 Use this repository to explore the app project and documentation, or visit GitHub Releases to download the published Android APK.
 
+> 💻 **Need to install OpenWrt first?** Use **[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)**, our OpenWrt firmware installer for Windows, then manage the router with this Android app.
+
 - **Download the latest Android APK:** [GitHub Releases](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
 - **Official project website:** [OpenWrt Control Center](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
 - **Android app information:** [Features, setup and APK details](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/android-app.html)
 - **Source code and documentation:** browse this repository below.
 - **OpenWrt Android app source code on GitHub:** [OpenWrt Control Center repository](https://github.com/mehedihasanrabbi4521-source/OPenWrt-).
 
+
+## 💻 Install OpenWrt from Windows: OpenWrt Universal Flasher
+
+[![OpenWrt Universal Flasher: OpenWrt firmware installer for Windows 10 and 11](https://raw.githubusercontent.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/main/assets/banner.svg)](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)
+
+**[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)** is a Windows 10/11 app that helps you **identify your router, download official OpenWrt firmware and install it**, with safety checks, backup and recovery guidance.
+
+| Step | App | Platform | What it does |
+|---|---|---|---|
+| 1. Install OpenWrt | **[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)** | Windows | Flash, upgrade, back up and recover your router |
+| 2. Manage the router | **OpenWrt Control Center** (this repository) | Android | Wi-Fi, devices, hotspot, VPN and speed tests |
+
+- ⬇️ **[Download OpenWrt Universal Flasher v7.9.7 for Windows](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.7)** (pre-release)
+- 📚 **[Router install guides: 532 models, English and বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md)**
+- 🔍 **[Check if your router is listed](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/ALL_ROUTERS.md)**
+- 🧯 **Flashing errors and fixes:** [English](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-en.md) · [বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-bn.md)
+
+> ⚠️ OpenWrt Universal Flasher has not been tested on real router hardware. Being listed is not a guarantee, and a wrong flash can permanently brick a router. Match the exact model and hardware revision first.
 
 ## Low-RAM OpenWrt Hotspot and Router Optimization (v6.5.3)
 
@@ -45,7 +65,10 @@ Depending on router capabilities and installed packages, it can monitor system a
 Often, yes. Use **Low-RAM router setup** on the Hotspot page. The router still needs internet access and enough free storage to install nodogsplash.
 
 **Does this app install or flash OpenWrt firmware?**  
-No. It is a router-management app, not a firmware installer or flasher. Install and configure OpenWrt on the router separately before connecting the app.
+No. It is a router-management app, not a firmware installer or flasher. Install and configure OpenWrt on the router separately before connecting the app. On a Windows PC, you can use [OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher) for that step.
+
+**How do I install OpenWrt on my router from Windows?**  
+Download [OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.7), then follow the [install guide for your router model](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md). Check the hardware revision on the router label before flashing.
 
 **Where can I download the OpenWrt Android APK?**  
 Download the latest published APK from the [OpenWrt Control Center GitHub Releases](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest). Read setup instructions and feature details on the [official Android app page](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/android-app.html).
@@ -114,6 +137,8 @@ Manage routers, monitor network performance, configure Wi-Fi, automate network o
 </td>
 </tr>
 </table>
+
+> Router not running OpenWrt yet? Start with [OpenWrt Universal Flasher for Windows](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher).
 
 ## 📥 Download OpenWrt Control Center APK
 
@@ -539,6 +564,8 @@ Install the APK and allow installation from that source if Android asks. If Andr
 
 Connect your phone to the OpenWrt router or configure a supported remote connection.
 
+The router must already run OpenWrt. If it does not, see the [OpenWrt installation guides](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md).
+
 ### Step 5 — Start Managing
 
 Enter the router address and required login credentials, then access the available management tools.
@@ -684,6 +711,13 @@ Payment features require appropriate provider accounts and credentials. Always v
 The developer is not responsible for router configuration problems, firmware failures, service interruptions or data loss caused by improper use.
 
 Always maintain a backup before making important router changes.
+
+---
+
+## 🔗 Related Project
+
+**[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)**: OpenWrt installer and router firmware flashing tool for Windows.
+[Download](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.7) · [Install guides](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md) · [Report an issue](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/issues)
 
 ---
 
