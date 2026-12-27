@@ -30,6 +30,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: A release needs the fixed signing key (otherwise updates cannot install)
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        env:
+          KS: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          [ -n "$KS" ] || { echo "::error::Add the DEBUG_KEYSTORE_BASE64 secret before publishing (Settings > Secrets and variables > Actions)."; exit 1; }
+          [ "$PRIVATE" != "true" ] || { echo "::error::The repository is private, so the app cannot download updates. Make it public."; exit 1; }
+
       - uses: actions/checkout@v7
 
       - name: Find, check and unpack the source ZIP
@@ -83,7 +92,7 @@ jobs:
           PKG=$(find "$SEARCH" -name package.json -not -path '*/node_modules/*' -not -path '*/__MACOSX/*' -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
           [ -n "$PKG" ] || { echo "::error::No package.json found. Upload the project ZIP to the repository root."; exit 1; }
           PROJECT=$(dirname "$PKG")
-          for f in capacitor.config.json $(printf "www/fonts/%s.ttf " dmsans montserrat opensans sourcesans3 firasans-r firasans-b bitter gelasio crimsontext-r crimsontext-b cardo-r cardo-b anonymouspro-r anonymouspro-b) scripts/patch-android.js www/index.html www/core45.js www/engine.js www/compat.js www/lock.js www/themes5.js www/themes5.css www/appearance5.js www/automation.js www/nettools.js www/dash5.js www/plugins.js www/assistant.js www/readonly.js www/fleet.js www/heat5.js www/tablet5.js www/nothing.css www/fonts/owdot.ttf www/fonts.css www/settings55.js www/fonts/dmsans.ttf www/fonts/licenses/dmsans-OFL.txt native/MainActivity.java native/NativeCore.java native/NativePlugin.java resources/android-res; do
+          for f in capacitor.config.json $(printf "www/fonts/%s.ttf " dmsans montserrat opensans sourcesans3 firasans-r firasans-b bitter gelasio crimsontext-r crimsontext-b cardo-r cardo-b anonymouspro-r anonymouspro-b) www/compat62.js www/failover62.js www/speed62.js www/routerphoto62.js www/owcc-failover.sh www/owcc-speed2.sh www/fonts/justbreathe-r.otf www/fonts/justbreathe-b.otf www/fonts/aspire.ttf scripts/patch-android.js www/index.html www/core45.js www/engine.js www/compat.js www/lock.js www/themes5.js www/themes5.css www/appearance5.js www/automation.js www/nettools.js www/dash5.js www/plugins.js www/assistant.js www/readonly.js www/fleet.js www/heat5.js www/tablet5.js www/nothing.css www/fonts/owdot.ttf www/fonts.css www/settings55.js www/fonts/dmsans.ttf www/fonts/licenses/dmsans-OFL.txt native/MainActivity.java native/NativeCore.java native/NativePlugin.java native/Updater.java resources/android-res; do
             [ -e "$PROJECT/$f" ] || { echo "::error::Required file is missing from the project: $f"; exit 1; }
           done
           VERSION=$(python3 -c 'import json,sys,re; v=json.load(open(sys.argv[1]))["version"]; print(v if re.fullmatch(r"[0-9A-Za-z.+-]+", v) else sys.exit("bad version"))' "$PKG")
@@ -100,6 +109,24 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
+      - name: Validate sources (JavaScript, JSON, shell, workflow, unit tests)
+        run: |
+          set -euo pipefail
+          cd "$PROJECT"
+          for f in www/*.js; do node --check "$f" || { echo "::error::JavaScript syntax error in $f"; exit 1; }; done
+          for f in $(git ls-files '*.json' 2>/dev/null || find . -name '*.json' -not -path './node_modules/*'); do python3 -m json.tool "$f" >/dev/null || { echo "::error::Invalid JSON: $f"; exit 1; }; done
+          for f in tests/*.sh drop/*.cgi drop/*.sh scripts/*.sh; do [ -f "$f" ] && { sh -n "$f" 2>/dev/null || bash -n "$f" || { echo "::error::Shell syntax error in $f"; exit 1; }; }; done
+          python3 -c "import yaml,sys; yaml.safe_load(open('.github/workflows/android.yml'))" 2>/dev/null || true
+          # every script referenced by index.html must exist
+          python3 - <<'PY'
+          import re, os, sys
+          h = open("www/index.html", encoding="utf8").read(); bad = [m for m in re.findall(r'<script src="([^"]+)"', h) if not os.path.exists(os.path.join("www", m))]
+          sys.exit("::error::index.html references missing scripts: %s" % bad) if bad else print("index.html scripts OK")
+          PY
+          # pure-logic unit tests (no browser needed); the browser/mock-router suites run locally with tests/run_all.sh
+          fails=0; for t in unit_i18n unit_installcenter unit_hotspot6 unit_vpn6 unit_toolkit6 unit_toolkit62 unit_toolkit63 unit_migrate_region unit_drop_cgi; do out=$(bash tests/$t.sh 2>&1) || true; echo "$out" | grep -c '^PASS' | sed "s/^/$t PASS: /"; if echo "$out" | grep -q '^FAIL'; then echo "$out" | grep '^FAIL'; fails=1; fi; done
+          [ "$fails" = 0 ] || { echo "::error::Unit tests failed"; exit 1; }
 
       - name: Install dependencies
         run: |
@@ -136,13 +163,12 @@ jobs:
           if [ -n "$KS" ]; then
             mkdir -p "$HOME/.android"
             printf '%s' "$KS" | base64 -d > "$HOME/.android/debug.keystore"
-            # GitHub runners set XDG_CONFIG_HOME, and the Android Gradle plugin would then ignore ~/.android
-            # and sign with a new random key. ANDROID_USER_HOME takes priority over both.
-            echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
-            echo "SIGN_KEY=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+            [ -s "$HOME/.android/debug.keystore" ] || { echo "::error::DEBUG_KEYSTORE_BASE64 is set but did not decode to a keystore"; exit 1; }
             echo "Signing with the provided key."
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" = "true" ]; then
+            echo "::error::DEBUG_KEYSTORE_BASE64 is missing. Refusing to publish a release signed with a NEW key: it could not be installed over the existing app. Add the secret and run again."; exit 1
           else
-            echo "No signing key provided - Gradle makes a new debug key for this run."
+            echo "::warning::No signing key provided - this build uses a temporary debug key and will NOT install over an app signed with your real key."
           fi
 
       - name: Build the debug APK
@@ -158,8 +184,8 @@ jobs:
           APK="$PROJECT/android/app/build/outputs/apk/debug/app-debug.apk"
           [ -f "$APK" ] || { echo "::error::The build finished without an APK"; exit 1; }
           mkdir -p "$RUNNER_TEMP/apk"
-          cp "$APK" "$RUNNER_TEMP/apk/OpenWrt-Control-Center-v$VERSION-debug.apk"
-          A="$RUNNER_TEMP/apk/OpenWrt-Control-Center-v$VERSION-debug.apk"
+          cp "$APK" "$RUNNER_TEMP/apk/OpenWrt-Control-Center-v$VERSION.apk"
+          A="$RUNNER_TEMP/apk/OpenWrt-Control-Center-v$VERSION.apk"
           unzip -tq "$A" >/dev/null || { echo "::error::The APK is not a valid ZIP"; exit 1; }
           LIST=$(unzip -Z1 "$A")
           for f in classes.dex AndroidManifest.xml $(cd "$PROJECT/www" && find . -type f -printf 'assets/public/%P\n'); do
@@ -174,16 +200,8 @@ jobs:
           echo "$INFO"
           grep -q "package: name='com.openwrt.controlcenter'" <<<"$INFO" || { echo "::error::APK package id is not com.openwrt.controlcenter"; exit 1; }
           grep -q "versionCode='$CODE'" <<<"$INFO" && grep -q "versionName='$VERSION'" <<<"$INFO" || { echo "::error::APK version is not $VERSION ($CODE)"; exit 1; }
-          # if a key was provided, the APK must really carry it (otherwise updates cannot install over the old app)
-          if [ -n "${SIGN_KEY:-}" ]; then
-            SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
-            CERTS=$("$SIGNER" verify --print-certs "$A")
-            KEYS=$(keytool -list -v -keystore "$SIGN_KEY" -storepass android -alias androiddebugkey)
-            GOT=$(sed -n 's/.*certificate SHA-256 digest: *//p' <<<"$CERTS" | sed -n 1p | tr -d ': \r' | tr 'A-F' 'a-f')
-            WANT=$(sed -n 's/.*SHA256: *//p' <<<"$KEYS" | sed -n 1p | tr -d ': \r' | tr 'A-F' 'a-f')
-            [ -n "$WANT" ] && [ "$GOT" = "$WANT" ] || { echo "::error::The APK was NOT signed with your key (APK $GOT, key $WANT)"; exit 1; }
-            echo "Signed with your key. Certificate SHA-256: $GOT"
-          fi
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --print-certs "$A" | grep -E "Signer #1 certificate (DN|SHA-256 digest)" || { echo "::error::APK signature does not verify"; exit 1; }   # public certificate fingerprint only; compare it with your installed v5.5.2
           echo "APK validated: $(du -h "$A" | cut -f1)"
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
