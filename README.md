@@ -15,6 +15,18 @@ Use this repository to explore the app project and documentation, or visit GitHu
 - **OpenWrt Android app source code on GitHub:** [OpenWrt Control Center repository](https://github.com/mehedihasanrabbi4521-source/OPenWrt-).
 
 
+## Low-RAM OpenWrt Hotspot and Router Optimization (v6.5.3)
+
+Set up a voucher hotspot with a captive portal and reduce router load from your Android phone, including on small routers such as the Xiaomi Mi Router 4C.
+
+- **Low-RAM OpenWrt hotspot setup:** one button on the Hotspot page for routers with little memory. It checks free storage, frees RAM, installs nodogsplash and uses a lighter client limit. Routers with 64 MB RAM or less get these settings automatically.
+- **Reduce router load:** frees memory cache and temporary files without removing packages; enables software flow offloading when no hotspot or SQM is installed.
+- **OpenWrt speed test fix:** works on routers whose BusyBox has no `timeout` command.
+- **Cleaner Android UI:** fixes vertically broken text in Assistant cards and mixed English/Bangla labels.
+- **Hotspot reliability:** setup turns flow offloading off so clients cannot skip the captive portal.
+
+Results depend on the router, free storage, firmware and internet connection.
+
 ## OpenWrt Android Router Management: Quick Answers
 
 **What is this GitHub repository for?**  
@@ -28,6 +40,9 @@ Yes. OpenWrt Control Center is an Android app for managing compatible routers th
 
 **What can this OpenWrt router management app do?**  
 Depending on router capabilities and installed packages, it can monitor system and network status, manage Wi-Fi and connected devices, run diagnostics and speed tests, manage supported VPN and hotspot workflows, and perform other router-administration tasks.
+
+**Can a low-RAM router run an OpenWrt hotspot?**  
+Often, yes. Use **Low-RAM router setup** on the Hotspot page. The router still needs internet access and enough free storage to install nodogsplash.
 
 **Does this app install or flash OpenWrt firmware?**  
 No. It is a router-management app, not a firmware installer or flasher. Install and configure OpenWrt on the router separately before connecting the app.
@@ -128,6 +143,12 @@ One App. Complete Router Control.
 ---
 
 ## 🆕 What's New in v6.5.3
+
+- **Low-RAM OpenWrt hotspot setup:** one button on the Hotspot page for routers with little memory. It checks free storage, frees RAM, installs nodogsplash and uses a lighter client limit. Routers with 64 MB RAM or less get these settings automatically.
+- **Reduce router load:** frees memory cache and temporary files without removing packages; enables software flow offloading when no hotspot or SQM is installed.
+- **OpenWrt speed test fix:** works on routers whose BusyBox has no `timeout` command.
+- **Cleaner Android UI:** fixes vertically broken text in Assistant cards and mixed English/Bangla labels.
+- **Hotspot reliability:** setup turns flow offloading off so clients cannot skip the captive portal.
 
 **OpenWrt Control Center v6.5.3** brings in-app updates, a read-only mode security fix and many new router management tools added since v6.2.0.
 
