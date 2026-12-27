@@ -164,6 +164,9 @@ jobs:
             mkdir -p "$HOME/.android"
             printf '%s' "$KS" | base64 -d > "$HOME/.android/debug.keystore"
             [ -s "$HOME/.android/debug.keystore" ] || { echo "::error::DEBUG_KEYSTORE_BASE64 is set but did not decode to a keystore"; exit 1; }
+            # GitHub runners set XDG_CONFIG_HOME, so Gradle would ignore ~/.android and sign with a random key
+            echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+            echo "SIGN_KEY=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
             echo "Signing with the provided key."
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" = "true" ]; then
             echo "::error::DEBUG_KEYSTORE_BASE64 is missing. Refusing to publish a release signed with a NEW key: it could not be installed over the existing app. Add the secret and run again."; exit 1
@@ -204,6 +207,12 @@ jobs:
           # the signature check is apksigner's exit code; its text format differs between build-tools versions
           CERTS=$("$APKSIGNER" verify --print-certs "$A") || { echo "::error::APK signature does not verify"; exit 1; }
           grep -E "certificate (DN|SHA-256 digest)" <<<"$CERTS" || echo "$CERTS"   # public certificate fingerprint only
+          if [ -n "${SIGN_KEY:-}" ]; then
+            GOT=$(sed -n 's/.*certificate SHA-256 digest: *//p' <<<"$CERTS" | sed -n 1p | tr -d ': \r' | tr 'A-F' 'a-f')
+            WANT=$(keytool -list -v -keystore "$SIGN_KEY" -storepass android -alias androiddebugkey | sed -n 's/.*SHA256: *//p' | sed -n 1p | tr -d ': \r' | tr 'A-F' 'a-f')
+            [ -n "$WANT" ] && [ "$GOT" = "$WANT" ] || { echo "::error::The APK was NOT signed with your key (APK $GOT, key $WANT)"; exit 1; }
+            echo "Signed with your key."
+          fi
           echo "APK validated: $(du -h "$A" | cut -f1)"
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
