@@ -56,12 +56,12 @@ No. OpenWrt Control Center is an independent third-party project and is not affi
 Manage routers, monitor network performance, configure Wi-Fi, automate network operations, manage VPN connections and operate hotspot businesses — all from one application.
 
 <p>
-<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_APK-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download the OpenWrt Control Center APK v6.2.0"></a>
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_APK-v6.5.3-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Download the OpenWrt Control Center APK v6.5.3"></a>
 <a href="https://mehedihasanrabbi4521-source.github.io/OPenWrt-/"><img src="https://img.shields.io/badge/OFFICIAL_WEBSITE-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Visit the official OpenWrt Control Center website"></a>
 <a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-"><img src="https://img.shields.io/badge/GITHUB-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="OpenWrt Control Center GitHub repository"></a>
 </p>
 
-<img src="https://img.shields.io/badge/Version-6.2.0-blue?style=flat-square" alt="Version 6.2.0">
+<img src="https://img.shields.io/badge/Version-6.5.3-blue?style=flat-square" alt="Version 6.5.3">
 <img src="https://img.shields.io/badge/Platform-Android-green?style=flat-square&logo=android" alt="Platform Android">
 <img src="https://img.shields.io/badge/Router-OpenWrt-00A859?style=flat-square" alt="Router platform OpenWrt">
 <img src="https://img.shields.io/badge/Framework-Capacitor_6-119EFF?style=flat-square" alt="Framework Capacitor 6">
@@ -86,7 +86,7 @@ Manage routers, monitor network performance, configure Wi-Fi, automate network o
 
 **Category:** Network & Router Management
 
-**Version:** v6.2.0
+**Version:** v6.5.3
 
 **Platform:** Android
 
@@ -100,18 +100,16 @@ Manage routers, monitor network performance, configure Wi-Fi, automate network o
 </tr>
 </table>
 
-## 📥 Download Application
+## 📥 Download OpenWrt Control Center APK
 
-| Package | Download |
+**Latest release:** v6.5.3
+
+| File | Download |
 |---|---|
-| ARM64 APK | [Download](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest) |
-| Universal APK | [Download](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest) |
+| `OpenWrt-Control-Center-v6.5.3.apk` | [Download APK](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest) |
+| `SHA256SUMS.txt` (checksum) | [View release assets](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest) |
 
-**Latest Release:** v6.2.0
-
-[View All Releases](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases)
-
-[Visit Official Website](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
+[View all releases](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases) · [Official website](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/)
 
 ---
 
@@ -129,109 +127,20 @@ One App. Complete Router Control.
 
 ---
 
-## 🆕 What's New in v6.2.0
+## 🆕 What's New in v6.5.3
 
-A major evolution after v5.2.2.
+**OpenWrt Control Center v6.5.3** brings in-app updates, a read-only mode security fix and many new router management tools added since v6.2.0.
 
-#### 1. 🧩 Advanced Compatibility Center
+- **In-app update:** checks GitHub Releases, asks before installing and verifies the download checksum when GitHub provides one.
+- **Security fix:** closes ways to bypass read-only mode. Updating is strongly recommended.
+- **Network:** advanced DNS, routing, QoS/SQM, network segmentation, LTE/5G cellular and local network services.
+- **Security and firewall:** adblock, security audit, port-forward checks, access expiry, MAC policy and WPA-Enterprise.
+- **VPN and remote access:** OpenVPN/IPsec status, split routing, temporary SSH keys and exposure checks.
+- **Monitoring and automation:** smart network check, performance analysis, alerts and event-based rules.
+- **System:** encrypted backup and migration, package and firmware intelligence, USB storage and services.
+- **Fleet and business:** live fleet dashboard, configuration templates and a local hotspot business ledger.
 
-- Automatic router model and board detection.
-- OpenWrt firmware and kernel identification.
-- CPU architecture and core detection.
-- RAM and available storage analysis.
-- opkg and apk package manager detection.
-- Firewall backend detection.
-- Kernel module and TUN availability checks.
-- Wi-Fi radio detection.
-- Package feed inspection.
-- Feature-specific compatibility assessment.
-- Dependency verification.
-- Package installation with verification.
-- Automatic rollback of packages installed during failed operations.
-- Offline IPK/APK package validation.
-- Compatibility report export.
-
-#### 2. ⚡ Adaptive Performance Profiles
-
-- Automatic profile selection.
-- Light performance profile.
-- Full performance profile.
-- RAM and storage-based recommendations.
-- Adaptive polling intervals.
-- Reduced background workload.
-- Request optimization.
-- Improved low-resource router handling.
-
-#### 3. 🔁 Automatic Wi-Fi Client Internet Failover
-
-- Primary and backup internet switching.
-- Router-side failover daemon.
-- Multiple ping targets.
-- DNS health checks.
-- HTTP connectivity verification.
-- Failure and recovery thresholds.
-- Minimum hold time.
-- Maximum switching limits.
-- Backoff and switching-loop protection.
-- Route metric management.
-- Subnet overlap protection.
-- Backup connection verification.
-- Automatic rollback on failed switching.
-- Auto, Force Backup, Force Primary and Pause modes.
-- Persistent event history.
-- AP+STA hardware limitation detection.
-
-#### 4. 🚀 Improved Router-Based Speed Test
-
-- Download speed measurement.
-- Upload speed measurement.
-- Adaptive chunk sizes.
-- Actual transferred-byte calculations.
-- WAN counter cross-check.
-- Ping measurement.
-- Jitter measurement.
-- Packet loss measurement.
-- Network interface selection.
-- Server latency ranking.
-- BDIX server identification.
-- Fast.com token auto-discovery.
-- Built-in fallback mechanism.
-- Cloudflare upload measurement in Fast.com test mode.
-- Test cancellation.
-- Single-test router lock.
-- Speed test history.
-- Partial-result detection.
-
-#### 5. 🖼 Smart Router Photo Detection
-
-- Automatic router manufacturer identification.
-- Router model identification.
-- Manufacturer product-page discovery.
-- Exact model-title verification.
-- Manufacturer-hosted image validation.
-- JPEG, PNG and WebP support.
-- SHA-256 image verification.
-- IndexedDB caching.
-- Offline cached images.
-- Custom router photo support.
-- Generic fallback router images.
-
-#### 6. 💳 Additional Hotspot Payment Methods
-
-New manual verification workflows:
-
-- Nagad
-- Upay
-- Rocket
-
-Customers can submit transaction IDs, while hotspot owners verify transactions against their own payment statements before approving orders.
-
-#### 7. 🔤 Typography Improvements
-
-- Just Breathe font.
-- Aspire font.
-- Custom font import.
-- Expanded typography customization.
+> Many newer router features have not yet been tested on physical hardware. Back up your router before applying changes.
 
 ---
 
@@ -595,15 +504,15 @@ Compatibility checks provide guidance, not hardware certification.
 
 Visit the official release page:
 
-[Download OpenWrt Control Center v6.2.0](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
+[Download OpenWrt Control Center v6.5.3](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
 
-### Step 2 — Choose APK
+### Step 2 — Choose the APK
 
-Select the appropriate ARM64 or Universal APK from the published release assets.
+Download `OpenWrt-Control-Center-v6.5.3.apk` from the release assets.
 
 ### Step 3 — Install
 
-Install the downloaded APK on your Android device. Allow installation from the relevant source if Android requests permission.
+Install the APK and allow installation from that source if Android asks. If Android refuses to install it over an older version, export your app data (if your version supports it), uninstall the old app, then install the new one.
 
 ### Step 4 — Connect Router
 
@@ -658,30 +567,7 @@ Detailed instructions:
 
 ## 🧪 Testing & Verification
 
-The v6.2.0 source includes automated unit and browser tests.
-
-### Reported Test Results
-
-| Category | Result |
-|---|---|
-| JavaScript syntax checks | 75/75 passed |
-| Unit test suites | 23 suites passed |
-| New v6.2.0 browser checks | 22/22 passed |
-| Compatibility engine tests | Passed |
-| Failover logic tests | Passed |
-| Speed test engine tests | Passed |
-| Router photo fixture tests | Passed |
-| Payment backend tests | Passed |
-
-### Testing Transparency
-
-Automated test results do not automatically establish compatibility with every physical router or payment provider.
-
-Physical hardware behaviour, live payment transactions and individual provider production integrations should be evaluated separately.
-
-Two older browser regression failures are documented in the test report.
-
-**View Test Report** — included in the source ZIP: `docs/TEST_REPORT_6.2.0.md`
+The source includes automated unit and browser tests in `tests/`. Automated tests do not prove compatibility with every physical router or payment provider.
 
 ---
 
@@ -721,7 +607,6 @@ Always create a router backup before applying major configuration changes.
 | Router Compatibility | Compatibility documentation | `docs/ROUTER_COMPATIBILITY.md` |
 | Security | Security information | `docs/SECURITY.md` |
 | API Reference | API documentation | `docs/API_REFERENCE.md` |
-| Test Report | Testing results | `docs/TEST_REPORT_6.2.0.md` |
 | Payment Backend | Backend deployment | `backend/README.md` |
 | Cloudflare Relay | Remote access setup | `relay/README.md` |
 
@@ -798,7 +683,7 @@ Creator & Developer of OpenWrt Control Center
 <img src="https://img.shields.io/badge/Official_Website-Visit-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Official website">
 </a>
 <a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest">
-<img src="https://img.shields.io/badge/Latest_Release-v6.2.0-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Latest release v6.2.0">
+<img src="https://img.shields.io/badge/Latest_Release-v6.5.3-16A34A?style=for-the-badge&logo=android&logoColor=white" alt="Latest release v6.5.3">
 </a>
 
 Feedback · Bug Reports · Feature Requests · Contributions — [open an issue](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues)
