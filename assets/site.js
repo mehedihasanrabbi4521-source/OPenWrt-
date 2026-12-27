@@ -96,4 +96,33 @@
     }
   }
   loadReleases();
+
+  // The Windows Flasher has a separate release feed; never mix its assets with Android APKs.
+  const flasherBoxes = document.querySelectorAll("[data-flasher-download]");
+  const flasherVersions = document.querySelectorAll("[data-flasher-version]");
+  async function loadFlasherRelease() {
+    if (!(flasherBoxes.length || flasherVersions.length)) return;
+    const releaseUrl = "https://api.github.com/repos/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/latest";
+    const fallback = '<a class="btn btn-dark" href="https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/latest" rel="noopener">Open latest Flasher release ↗</a>';
+    try {
+      const response = await fetch(releaseUrl, {headers:{"Accept":"application/vnd.github+json"},cache:"no-cache"});
+      if (!response.ok) throw new Error("GitHub release lookup failed");
+      const release = await response.json();
+      if (!release || release.draft || !release.tag_name) throw new Error("No published release");
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const setup = assets.find(a => /-Setup\.exe$/i.test(a.name) && a.state === "uploaded");
+      const portable = assets.find(a => /-Portable\.zip$/i.test(a.name) && a.state === "uploaded");
+      flasherVersions.forEach(box => {box.textContent = release.tag_name;});
+      const links = [];
+      if (setup) links.push('<a class="btn btn-dark" href="' + esc(setup.browser_download_url) + '" rel="noopener">Download Setup.exe ↗</a>');
+      if (portable) links.push('<a class="btn btn-light" href="' + esc(portable.browser_download_url) + '" rel="noopener">Portable ZIP ↗</a>');
+      links.push('<a class="text-link" href="' + esc(release.html_url) + '" rel="noopener">Release notes & checksums ↗</a>');
+      const html = links.join("");
+      flasherBoxes.forEach(box => {box.innerHTML = html || fallback;});
+    } catch (error) {
+      flasherBoxes.forEach(box => {box.innerHTML = fallback;});
+    }
+  }
+  loadFlasherRelease();
+
 })();
