@@ -1,7 +1,8 @@
 name: Build Android APK
 
 # Upload openwrt-control-center-vX.Y.Z.zip (do not unpack it) to the repository root; this file must be at .github/workflows/android.yml.
-# The workflow unpacks the ZIP itself and builds a debug APK (Actions tab > run > Artifacts).
+# A push with a NEW version builds the router .apk/.ipk, puts them in the app, and publishes a GitHub Release;
+# installed apps see that release and offer the update. Old ZIPs can stay: the highest version wins.
 
 on:
   push:
@@ -13,7 +14,7 @@ on:
         required: false
         default: ""
       publish:
-        description: "Publish the APK to GitHub Releases as tag v<version> (fails if that release already exists)"
+        description: "Publish the APK to GitHub Releases as tag v<version>"
         type: boolean
         required: false
         default: true
@@ -26,12 +27,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  micro-pkg:   # builds the OpenWrt 25.12 .apk of owcc-micro-remote with the official SDK
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - uses: actions/checkout@v7
+      - name: Collect the package source (from the folder or the source ZIP)
+        env:
+          WANTED: ${{ inputs.zip }}
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE"
+          case "$WANTED" in */*) echo "::error::Give only the file name"; exit 1;; esac
+          ZIP="${WANTED:-$(find . -maxdepth 1 -type f -iname '*.zip' -printf '%f\n' | python3 -c 'import re,sys; k=lambda n: (tuple(map(int,m.groups())) if (m:=re.search(r"(\d+)[._-](\d+)[._-](\d+)",n)) else (0,0,0), n); print(max(sys.stdin.read().splitlines(), key=k, default=""))')}"
+          if [ -n "$ZIP" ]; then mkdir -p "$RUNNER_TEMP/src"; unzip -q "$ZIP" -d "$RUNNER_TEMP/src"; SRC="$RUNNER_TEMP/src"; fi
+          MK=$(find "$SRC" -path '*packages/owcc-micro-remote/Makefile' | head -n 1)
+          [ -n "$MK" ] || { echo "::error::packages/owcc-micro-remote is missing"; exit 1; }
+          mkdir -p feed && cp -R "$(dirname "$MK")" feed/owcc-micro-remote
+      - uses: openwrt/gh-action-sdk@v11
+        env:
+          ARCH: x86_64-25.12.7   # the package is shell only (PKGARCH all), so one build fits every router
+          FEED_DIR: ${{ github.workspace }}/feed
+          FEEDNAME: owcc
+          PACKAGES: owcc-micro-remote
+      - uses: actions/upload-artifact@v7
+        with:
+          name: owcc-micro-remote-apk
+          path: bin/packages/**/owcc-micro-remote*.apk
+          if-no-files-found: error
+
+  build:
+    needs: micro-pkg
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}   # push = release automatically
+    steps:
       - name: A release needs the fixed signing key (otherwise updates cannot install)
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: env.PUBLISH == 'true'
         env:
           KS: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
           PRIVATE: ${{ github.event.repository.private }}
@@ -135,6 +169,25 @@ jobs:
           if [ -f package-lock.json ]; then CMD="npm ci"; else CMD="npm install --no-audit --no-fund"; fi
           $CMD 2>&1 | tee "$RUNNER_TEMP/logs/npm.log"
 
+      - uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          name: owcc-micro-remote-apk
+          path: micro-apk
+
+      - name: Put the router packages inside the app
+        run: |
+          set -euo pipefail
+          APK=$(find "$GITHUB_WORKSPACE/micro-apk" -name '*.apk' 2>/dev/null | head -n 1 || true)
+          rm -rf "$PROJECT/packages/owcc-micro-remote/dist"
+          sh "$PROJECT/packages/owcc-micro-remote/build-ipk.sh"
+          IPK=$(find "$PROJECT/packages/owcc-micro-remote/dist" -name '*.ipk' | head -n 1)
+          if [ -z "$APK" ]; then
+            [ "$PUBLISH" != "true" ] || { echo "::error::The router .apk was not built (see the micro-pkg job). Not releasing an app without it - use 'Re-run all jobs'."; exit 1; }
+            echo "::warning::The router .apk was not built - this app build cannot install the package on OpenWrt 25.12+"
+          fi
+          python3 "$PROJECT/tools/make_micro_pkg.py" $IPK $APK
+
       - name: Minify web assets (smaller APK; skipped with a warning if it fails)
         run: |
           cd "$PROJECT"
@@ -168,7 +221,7 @@ jobs:
             echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
             echo "SIGN_KEY=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
             echo "Signing with the provided key."
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" = "true" ]; then
+          elif [ "$PUBLISH" = "true" ]; then
             echo "::error::DEBUG_KEYSTORE_BASE64 is missing. Refusing to publish a release signed with a NEW key: it could not be installed over the existing app. Add the secret and run again."; exit 1
           else
             echo "::warning::No signing key provided - this build uses a temporary debug key and will NOT install over an app signed with your real key."
@@ -217,14 +270,14 @@ jobs:
           (cd "$RUNNER_TEMP/apk" && sha256sum ./*.apk | tee SHA256SUMS.txt)
 
       - name: Publish to GitHub Releases
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: env.PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           TAG="v$VERSION"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "::error::Release $TAG already exists. Raise the version in package.json (or delete that release yourself) - it is never overwritten automatically."; exit 1
+            echo "::notice::Release $TAG already exists - nothing new to publish. Upload a ZIP with a higher version to release an update."; exit 0
           fi
           NOTES="$RUNNER_TEMP/notes.md"
           if [ -f "$PROJECT/RELEASE_NOTES.md" ]; then cp "$PROJECT/RELEASE_NOTES.md" "$NOTES"; else echo "OpenWrt Control Center $TAG" > "$NOTES"; fi
@@ -232,7 +285,6 @@ jobs:
           gh release create "$TAG" "$RUNNER_TEMP"/apk/*.apk "$RUNNER_TEMP/apk/SHA256SUMS.txt" --title "OpenWrt Control Center $TAG" --notes-file "$NOTES" --target "${GITHUB_SHA}" || { echo "::error::Could not publish the release. Check Settings > Actions > General > Workflow permissions (Read and write)."; exit 1; }
 
       - uses: actions/upload-artifact@v7
-        if: github.event_name != 'workflow_dispatch' || !inputs.publish
         with:
           name: OpenWrt-Control-Center-v${{ env.VERSION }}-apk
           path: ${{ runner.temp }}/apk/
