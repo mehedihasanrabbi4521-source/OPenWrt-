@@ -15,8 +15,27 @@
 
 > This app manages routers that **already run OpenWrt**. It does not flash firmware. To install OpenWrt from Windows, see [OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher).
 
+## Install OpenWrt from Windows: OpenWrt Universal Flasher
+
+[![OpenWrt Universal Flasher: OpenWrt firmware installer for Windows 10 and 11](https://raw.githubusercontent.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/main/assets/banner.svg)](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)
+
+**[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)** is a Windows 10/11 app that helps you identify your router, download official OpenWrt firmware and install it, with safety checks, backup and recovery guidance.
+
+| Step | App | Platform | What it does |
+|---|---|---|---|
+| 1. Install OpenWrt | **[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)** | Windows | Flash, upgrade, back up and recover your router |
+| 2. Manage the router | **OpenWrt Control Center** (this repository) | Android | Wi-Fi, devices, hotspot, VPN and speed tests |
+
+- ⬇️ [Download OpenWrt Universal Flasher v7.9.7 for Windows](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.7) (pre-release)
+- 📚 [Router install guides: 532 models, English and বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md)
+- 🔍 [Check if your router is listed](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/ALL_ROUTERS.md)
+- 🧯 Flashing errors and fixes: [English](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-en.md) · [বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-bn.md)
+
+> ⚠️ OpenWrt Universal Flasher has not been tested on real router hardware. Being listed is not a guarantee, and a wrong flash can permanently brick a router. Match the exact model and hardware revision first.
+
 ## Contents
 
+- [OpenWrt Universal Flasher](#install-openwrt-from-windows-openwrt-universal-flasher)
 - [What's new](#whats-new)
 - [Features](#features)
 - [Screenshots](#screenshots)
@@ -103,7 +122,7 @@ Often, yes. Micro Hotspot is made for low-memory routers and does not need nodog
 Yes, through supported methods such as the Cloudflare relay, Tailscale or ZeroTier. Each needs its own setup.
 
 **Does the app install OpenWrt?**
-No. Use [OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher) and its [router install guides](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md). The flasher has not been tested on real router hardware, and a wrong flash can permanently brick a router.
+No. Use [OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher) and its [router install guides](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md).
 
 **Is this an official OpenWrt project?**
 No. It is an independent project, not affiliated with or endorsed by the OpenWrt project.
