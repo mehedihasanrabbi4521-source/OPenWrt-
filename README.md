@@ -1,9 +1,19 @@
 # OpenWrt Control Center: Android App to Manage OpenWrt Routers
 
-[![Latest release](https://img.shields.io/github/v/release/mehedihasanrabbi4521-source/OPenWrt-?label=Download%20APK&logo=android&logoColor=white&color=16A34A)](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)
-![Platform: Android](https://img.shields.io/badge/Platform-Android-green?logo=android&logoColor=white)
-![Router: OpenWrt](https://img.shields.io/badge/Router-OpenWrt-00A859?logo=openwrt&logoColor=white)
-![Capacitor 6](https://img.shields.io/badge/Capacitor-6-119EFF)
+<p align="center">
+<img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:07152b,50:2563eb,100:059669&text=OpenWrt%20Control%20Center&fontSize=44&fontColor=ffffff&desc=Manage%20your%20OpenWrt%20router%20from%20Android&descSize=18&descAlignY=60" width="100%" alt="OpenWrt Control Center: manage your OpenWrt router from Android">
+</p>
+
+<p align="center">
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest"><img src="https://img.shields.io/github/v/release/mehedihasanrabbi4521-source/OPenWrt-?style=for-the-badge&label=Download%20APK&logo=android&logoColor=white&color=16A34A" alt="Download APK"></a>
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases"><img src="https://img.shields.io/github/downloads/mehedihasanrabbi4521-source/OPenWrt-/total?style=for-the-badge&color=F59E0B" alt="Total downloads"></a>
+<a href="https://github.com/mehedihasanrabbi4521-source/OPenWrt-/stargazers"><img src="https://img.shields.io/github/stars/mehedihasanrabbi4521-source/OPenWrt-?style=for-the-badge&color=7C3AED" alt="GitHub stars"></a>
+<img src="https://img.shields.io/badge/Router-OpenWrt-00A859?style=for-the-badge&logo=openwrt&logoColor=white" alt="OpenWrt">
+</p>
+
+<table align="center"><tr>
+<td align="center">📶<br><b>Wi-Fi</b></td><td align="center">📱<br><b>Devices</b></td><td align="center">⚡<br><b>Speed test</b></td><td align="center">🔐<br><b>VPN</b></td><td align="center">🛡️<br><b>Firewall</b></td><td align="center">🎫<br><b>Hotspot</b></td>
+</tr></table>
 
 ![OpenWrt Control Center Android app for OpenWrt router management](assets/social-preview.png)
 
@@ -26,7 +36,7 @@
 | 1. Install OpenWrt | **[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)** | Windows | Flash, upgrade, back up and recover your router |
 | 2. Manage the router | **OpenWrt Control Center** (this repository) | Android | Wi-Fi, devices, hotspot, VPN and speed tests |
 
-- ⬇️ [Download OpenWrt Universal Flasher v7.9.7 for Windows](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.7) (pre-release)
+- ⬇️ [Download OpenWrt Universal Flasher v7.9.7 for Windows](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.7)
 - 📚 [Router install guides: 532 models, English and বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md)
 - 🔍 [Check if your router is listed](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/ALL_ROUTERS.md)
 - 🧯 Flashing errors and fixes: [English](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-en.md) · [বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-bn.md)
@@ -45,6 +55,12 @@
 - [Documentation](#documentation)
 
 ## What's new
+
+**v6.5.8**
+- Micro Hotspot install retries a step if the router drops the connection, and names the step if it still fails.
+
+**v6.5.7**
+- Fixed the Micro Hotspot and per-device speed limit firewall rules on nftables routers.
 
 **v6.5.6**
 - The update check now works even when the GitHub API is rate limited (common on mobile data).
@@ -92,6 +108,18 @@ A self-hosted backend in `backend/` (Node.js 22.13 or newer) provides adapters f
 | ![OpenWrt remote access from Android](assets/readme-v6.2.0/screenshots/dashboard.png) | ![OpenWrt connected device management](assets/readme-v6.2.0/screenshots/device-management.png) |
 | **IPv6** | **Router services** |
 | ![OpenWrt IPv6 settings](assets/readme-v6.2.0/screenshots/ipv6.png) | ![OpenWrt router services](assets/readme-v6.2.0/screenshots/router-services.png) |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["📱 Android app"] -->|Router Wi-Fi| B["📡 OpenWrt router"]
+    B --> C["📊 Monitor"]
+    B --> D["⚙️ Configure"]
+    B --> E["🎫 Sell hotspot vouchers"]
+    style A fill:#2563eb,color:#fff
+    style B fill:#059669,color:#fff
+```
 
 ## Install
 
