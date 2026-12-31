@@ -36,7 +36,7 @@
 | 1. Install OpenWrt | **[OpenWrt Universal Flasher](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher)** | Windows | Flash, upgrade, back up and recover your router |
 | 2. Manage the router | **OpenWrt Control Center** (this repository) | Android | Wi-Fi, devices, hotspot, VPN and speed tests |
 
-- ⬇️ [Download OpenWrt Universal Flasher v7.9.7 for Windows](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.7)
+- ⬇️ [Download OpenWrt Universal Flasher v7.9.8 for Windows](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/releases/tag/v7.9.8)
 - 📚 [Router install guides: 532 models, English and বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/README.md)
 - 🔍 [Check if your router is listed](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/ALL_ROUTERS.md)
 - 🧯 Flashing errors and fixes: [English](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-en.md) · [বাংলা](https://github.com/mehedihasanrabbi4521-source/Openwrt-universal-flasher/blob/main/guides/troubleshooting-bn.md)
