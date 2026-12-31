@@ -1,0 +1,87 @@
+name: Update README version
+
+on:
+  release:
+    types: [published]
+  schedule:
+    - cron: "23 * * * *"   # releases made by another workflow do not fire "release"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-readme
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Update versions in README
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASES: ${{ runner.temp }}/releases.json
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=20" > "$RELEASES"
+          export FLASHER=$(gh release view --repo mehedihasanrabbi4521-source/Openwrt-universal-flasher --json tagName -q .tagName)
+          python3 - <<'PY'
+          import json, os, re
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          s = open("README.md", encoding="utf-8").read()
+          m = re.search(r"(## What's new\n.*?)(\nFull history:)", s, re.S)
+          if not m:
+              raise SystemExit("'What's new' section or 'Full history:' line not found")
+          section = m.group(1)
+
+          key = lambda v: tuple(map(int, v.split(".")))
+          parts = re.split(r"(?m)^(?=\*\*v\d+\.\d+\.\d+\*\*)", section)
+          head, entries = parts[0], [p.strip() for p in parts[1:]]
+          newest = max((key(re.match(r"\*\*v([\d.]+)", e)[1]) for e in entries), default=(0, 0, 0))
+
+          def notes(body, ver):
+              lines = (body or "").replace("\r", "").split("\n")
+              for i, line in enumerate(lines):
+                  if re.match(r"#+\s*\[?v?" + re.escape(ver) + r"(?![\d.])", line):
+                      lines = lines[i + 1:]
+                      break
+              out = []
+              for line in lines:
+                  if line.startswith("#") and out:
+                      break
+                  b = re.match(r"[-*]\s+(.*)", line)
+                  if b:
+                      out.append("- " + b[1].strip())
+              return out[:6]
+
+          new = []
+          for r in json.load(open(os.environ["RELEASES"], encoding="utf-8")):
+              t = re.fullmatch(r"v?(\d+\.\d+\.\d+)", r["tag_name"])
+              if not t or r["draft"] or r["prerelease"] or key(t[1]) <= newest:
+                  continue
+              link = f"- See the [release notes](https://github.com/{repo}/releases/tag/{r['tag_name']})."
+              new.append((key(t[1]), f"**v{t[1]}**\n" + "\n".join(notes(r["body"], t[1]) or [link])))
+
+          flasher = os.environ["FLASHER"].lstrip("v")
+          if re.fullmatch(r"\d+\.\d+\.\d+", flasher):
+              s = re.sub(r"(Download OpenWrt Universal Flasher v|Openwrt-universal-flasher/releases/tag/v)\d+\.\d+\.\d+",
+                         lambda x: x[1] + flasher, s)
+          original = open("README.md", encoding="utf-8").read()
+
+          if new:
+              new.sort(reverse=True)
+              all_entries = ([e for _, e in new] + entries)
+              s = s[:m.start(1)] + head + "\n\n".join(all_entries) + "\n" + s[m.end(1):]
+              m = None
+          if s != original:
+              open("README.md", "w", encoding="utf-8").write(s)
+          print(f"added {len(new)} release(s)")
+          PY
+          git diff --quiet README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: update README version" README.md
+          git push
