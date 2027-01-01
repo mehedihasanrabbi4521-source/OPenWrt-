@@ -1,0 +1,133 @@
+name: Sync Latest Release Banner
+
+on:
+  release:
+    types: [published, edited]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-latest-release-banner
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Add or refresh the latest-download banner on every published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import urllib.request
+
+          repo = os.environ["GH_REPO"]
+          token = os.environ["GH_TOKEN"]
+          api = f"https://api.github.com/repos/{repo}/releases?per_page=100"
+
+          req = urllib.request.Request(
+              api,
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {token}",
+                  "X-GitHub-Api-Version": "2022-11-28",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as response:
+              releases = json.load(response)
+
+          published = [
+              r for r in releases
+              if not r.get("draft") and not r.get("prerelease")
+          ]
+          if not published:
+              raise SystemExit("No published stable releases found.")
+
+          # GitHub's releases list is newest-first. Use the newest published stable release.
+          latest = published[0]
+          latest_tag = latest["tag_name"]
+          latest_page = latest["html_url"]
+          apk = next(
+              (a for a in latest.get("assets", [])
+               if a.get("name", "").lower().endswith(".apk")),
+              None,
+          )
+          latest_apk = apk["browser_download_url"] if apk else latest_page
+
+          start = "<!-- OWCC-LATEST-BANNER:START -->"
+          end = "<!-- OWCC-LATEST-BANNER:END -->"
+
+          def banner(is_latest):
+              status = (
+                  "YOU ARE VIEWING THE LATEST RELEASE"
+                  if is_latest else "A NEWER VERSION IS AVAILABLE"
+              )
+              status_color = "16A34A" if is_latest else "E11D48"
+              message = (
+                  f"You're already viewing the newest release ({latest_tag})."
+                  if is_latest else
+                  f"This page is an older release. Get the newest version: {latest_tag}."
+              )
+              return "\n".join([
+                  start,
+                  '<div align="center">',
+                  "",
+                  f'![{status}](https://img.shields.io/badge/{status.replace(" ", "%20")}-{status_color}?style=for-the-badge&logo=github&logoColor=white)',
+                  "",
+                  f'![Latest version](https://img.shields.io/badge/LATEST-{latest_tag}-2563EB?style=for-the-badge)',
+                  '![Android](https://img.shields.io/badge/ANDROID-APK-16A34A?style=for-the-badge&logo=android&logoColor=white)',
+                  "",
+                  f"### 🚀 {message}",
+                  "",
+                  f'[![⬇️ DOWNLOAD LATEST APK](https://img.shields.io/badge/⬇️_DOWNLOAD_LATEST_APK-FF6B00?style=for-the-badge&logo=android&logoColor=white)]({latest_apk})',
+                  f'[![VIEW LATEST RELEASE](https://img.shields.io/badge/VIEW_LATEST_RELEASE-7C3AED?style=for-the-badge&logo=github&logoColor=white)]({latest_page})',
+                  "",
+                  "**Important:** Install the latest APK over the existing app. Do not uninstall first, or local app data may be lost.",
+                  "</div>",
+                  "",
+                  "---",
+                  end,
+                  "",
+              ])
+
+          updated = 0
+          for release in published:
+              body = release.get("body") or ""
+              block = banner(release["id"] == latest["id"])
+              if start in body and end in body:
+                  before, rest = body.split(start, 1)
+                  _, after = rest.split(end, 1)
+                  new_body = before.rstrip() + "\n\n" + block + after
+              else:
+                  new_body = block + body.lstrip()
+
+              if new_body == body:
+                  continue
+
+              subprocess.run(
+                  [
+                      "gh", "api", "--method", "PATCH",
+                      f"repos/{repo}/releases/{release['id']}",
+                      "-f", f"body={new_body}",
+                  ],
+                  check=True,
+                  stdout=subprocess.DEVNULL,
+              )
+              updated += 1
+
+          print(
+              f"Latest release: {latest_tag}; "
+              f"updated {updated} of {len(published)} published releases."
+          )
+          PY
