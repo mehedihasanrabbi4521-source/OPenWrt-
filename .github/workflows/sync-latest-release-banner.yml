@@ -1,6 +1,10 @@
 name: Sync Latest Release Banner
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-latest-release-banner.yml"
   release:
     types: [published, edited]
   schedule:
