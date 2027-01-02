@@ -66,9 +66,6 @@
 **v6.5.7**
 - Fixed Micro Hotspot and per-device speed-limit firewall rules on nftables routers.
 
-**v6.5.7**
-- Fixed the Micro Hotspot and per-device speed limit firewall rules on nftables routers.
-
 **v6.5.6**
 - The update check now works even when the GitHub API is rate limited (common on mobile data).
 
