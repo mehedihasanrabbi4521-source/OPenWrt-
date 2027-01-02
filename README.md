@@ -1,4 +1,4 @@
-# OpenWrt Control Center: Android App to Manage OpenWrt Routers
+# OpenWrt Control Center: Android OpenWrt Router Management App, Wi-Fi & Voucher Hotspot
 
 <p align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:07152b,50:2563eb,100:059669&text=OpenWrt%20Control%20Center&fontSize=44&fontColor=ffffff&desc=Manage%20your%20OpenWrt%20router%20from%20Android&descSize=18&descAlignY=60" width="100%" alt="OpenWrt Control Center: manage your OpenWrt router from Android">
@@ -17,7 +17,7 @@
 
 ![OpenWrt Control Center Android app for OpenWrt router management](assets/social-preview.png)
 
-**OpenWrt Control Center** is a free-to-download **OpenWrt Android app** that lets you manage your **OpenWrt router** from a phone or tablet: Wi-Fi settings, connected devices, speed test, firewall, VPN, remote access and a **voucher hotspot**.
+**OpenWrt Control Center** is a free-to-download **Android app for OpenWrt router management**. Manage a compatible router from your phone or tablet with live router and traffic monitoring, Wi-Fi settings, connected devices, network diagnostics, speed testing, firewall and VPN tools, remote connectivity, and two voucher-based Wi-Fi hotspot systems: Standard Hotspot (NoDogSplash) and lightweight Micro Hotspot (uHTTPd and firewall rules).
 
 **[⬇️ Download APK](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/releases/latest)** · [Website](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/) · [Setup and APK details](https://mehedihasanrabbi4521-source.github.io/OPenWrt-/android-app.html) · [Report an issue](https://github.com/mehedihasanrabbi4521-source/OPenWrt-/issues)
 
@@ -57,7 +57,14 @@
 ## What's new
 
 **v6.5.8**
-- Micro Hotspot install retries a step if the router drops the connection, and names the step if it still fails.
+- Improves router connection reliability: keeps the router link alive until you disconnect, including in the background.
+- Automatically reconnects dropped SSH and web sessions.
+- Retries saved home and Internet router addresses when switching between Wi-Fi and mobile data.
+- Shows a reconnecting status in English and Bangla.
+- Retries saved sign-in when the app or network returns after a failed sign-in.
+
+**v6.5.7**
+- Fixed Micro Hotspot and per-device speed-limit firewall rules on nftables routers.
 
 **v6.5.7**
 - Fixed the Micro Hotspot and per-device speed limit firewall rules on nftables routers.
@@ -88,10 +95,20 @@ Full history: [Releases](https://github.com/mehedihasanrabbi4521-source/OPenWrt-
 | **Speed test** | Download, upload, ping, jitter, packet loss, BDIX server identification |
 | **VPN and remote access** | WireGuard import, kill switch, OpenVPN/IPsec status, Tailscale, ZeroTier, Cloudflare relay |
 | **Security** | Firewall, adblock, security audit, app lock, biometric unlock, read-only mode |
-| **Hotspot business** | Captive portal, vouchers, packages, free trial, sales ledger, CSV export |
+| **Hotspot management** | Standard NoDogSplash captive portal and lightweight Micro Hotspot, voucher packages, free trial, sessions, client controls and sales workflows |
+| **Hotspot business** | Voucher sales, customer history, reports, cash reconciliation, QR support and CSV ledger export |
 | **Automation** | Scheduled tasks, event rules, webhook, MQTT, Telegram alerts |
 | **Maintenance** | Encrypted backup, restore, packages, firmware information |
 | **Languages and themes** | English, বাংলা, multiple themes, tablet layout |
+
+### Standard Hotspot and Micro Hotspot
+
+OpenWrt Control Center provides two voucher hotspot approaches for compatible routers:
+
+- **Standard Hotspot:** uses NoDogSplash for a traditional captive portal with voucher authentication, package configuration and client/session management.
+- **Micro Hotspot:** a lightweight captive portal built around OpenWrt uHTTPd and firewall rules (nftables or iptables), without NoDogSplash. It is intended as a lower-resource alternative. Micro Hotspot does not apply package speed limits.
+
+Both systems are router-side features and depend on the OpenWrt build, firewall backend, available resources and permissions. Review the compatibility notes and back up the router before changing network or firewall configuration.
 
 ### Hotspot online payments (optional)
 
